@@ -365,14 +365,14 @@ sources:
       name: informacija.hr
       url: https://informacija.hr/
     organizer: Bajs
-    description: Analitička platforma koja prikazuje dostupnost i kretanje Bajs bicikala na svim stanicama u Zagrebu kroz podatke i vizualizacije.
+    description: "Statistika sustava javnih bicikala Bajs u Zagrebu: dostupnost bicikala po stanicama, česte rute i učinak na okoliš."
     kind: tool
     region: zagreb
     domains:
       - promet
     ways:
       - inform
-      - build
+    checked: 2026-11-26
   - id: zelena-akcija
     title: Zelena Akcija
     url: https://www.zelena-akcija.hr/hr
@@ -408,7 +408,7 @@ sources:
     by:
       name: Sindikat biciklista
       url: https://sindikatbiciklista.hr/
-    description: Organizacija koja zagovara prava biciklista i razvoj biciklističke infrastrukture u hrvatskim gradovima kroz aktivizam i suradnju s vlastima.
+    description: Udruga koja zagovara siguran i udoban promet biciklom u hrvatskim gradovima, uz projekte, dokumente i ciklorejting.
     kind: organisation
     region: croatia
     domains:
@@ -418,6 +418,7 @@ sources:
       - join
     socials:
       facebook: https://web.facebook.com/sindikatbiciklista
+    checked: 2026-11-26
   - id: zet-info
     title: ZET Info
     url: https://zet-info.com/
@@ -436,7 +437,7 @@ sources:
     by:
       name: Ministarstvo mora, prometa i infrastrukture
       url: https://mmpi.gov.hr/
-    description: Digitalno sučelje za prometne podatke koje objedinjuje informacije o stanju na cestama, ITS uslugama i prometnoj infrastrukturi.
+    description: "Nacionalna pristupna točka za prometne podatke: stanje na cestama, DATEX II servisi i podaci o prometnoj infrastrukturi."
     kind: data
     region: croatia
     domains:
@@ -444,6 +445,7 @@ sources:
       - prostor
     ways:
       - build
+    checked: 2026-11-26
   - id: poslovna
     title: Poslovna
     url: https://www.poslovna.hr/

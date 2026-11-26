@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T18:18:22Z",
+  "generatedAt": "2026-11-26T18:49:13Z",
   "domains": [
     {
       "id": "vlast",
@@ -740,7 +740,7 @@
       "id": "bajs-statistika",
       "url": "https://bajs.informacija.hr/",
       "title": "Bajs - statistika korištenja",
-      "description": "Analitička platforma koja prikazuje dostupnost i kretanje Bajs bicikala na svim stanicama u Zagrebu kroz podatke i vizualizacije.",
+      "description": "Statistika sustava javnih bicikala Bajs u Zagrebu: dostupnost bicikala po stanicama, česte rute i učinak na okoliš.",
       "image": "b1a6d068d9309e70c6ff5b3b0a1ee434.jpg",
       "image_og": "https://bajs.informacija.hr/og-image.png",
       "site_name": "",
@@ -748,11 +748,11 @@
         "promet"
       ],
       "ways": [
-        "inform",
-        "build"
+        "inform"
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "informacija.hr",
         "url": "https://informacija.hr/"
@@ -811,7 +811,7 @@
       "id": "sindikat-biciklista",
       "url": "https://sindikatbiciklista.hr/",
       "title": "Sindikat biciklista",
-      "description": "Organizacija koja zagovara prava biciklista i razvoj biciklističke infrastrukture u hrvatskim gradovima kroz aktivizam i suradnju s vlastima.",
+      "description": "Udruga koja zagovara siguran i udoban promet biciklom u hrvatskim gradovima, uz projekte, dokumente i ciklorejting.",
       "image": "1b53c41038d4c490366993cf4cb69223.jpg",
       "image_og": "https://sindikatbiciklista.hr/wp-content/uploads/2023/01/280x280.png",
       "site_name": "Sindikat biciklista",
@@ -824,6 +824,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Sindikat biciklista",
         "url": "https://sindikatbiciklista.hr/"
@@ -858,7 +859,7 @@
       "id": "nacionalna-pristupna-tocka",
       "url": "https://www.promet-info.hr/",
       "title": "Nacionalna Pristupna Točka",
-      "description": "Digitalno sučelje za prometne podatke koje objedinjuje informacije o stanju na cestama, ITS uslugama i prometnoj infrastrukturi.",
+      "description": "Nacionalna pristupna točka za prometne podatke: stanje na cestama, DATEX II servisi i podaci o prometnoj infrastrukturi.",
       "image": "1080d600427385d4cd02d260edb28eee.jpg",
       "image_og": "https://www.promet-info.hr/Data/Sites/-1/media/images/npt_meta_image.png",
       "site_name": "",
@@ -871,6 +872,7 @@
       ],
       "kind": "data",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Ministarstvo mora, prometa i infrastrukture",
         "url": "https://mmpi.gov.hr/"
