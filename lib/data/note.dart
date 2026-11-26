@@ -17,7 +17,7 @@ abstract class Series with _$Series {
 }
 
 /// One project mentioned in a note: either a catalog listing ([id]) or an
-/// outside project ([title] + [url]).
+/// outside project ([title], with an optional [url]).
 @freezed
 abstract class NoteItem with _$NoteItem {
   const NoteItem._();

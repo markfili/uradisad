@@ -42,7 +42,7 @@ def _event(e) -> dict:
         d["image"] = e.image
     d["listings"] = [
         {"id": it.listing_id, "blurb": it.blurb} if it.listing_id
-        else {"title": it.title, "url": it.url, "blurb": it.blurb}
+        else {"title": it.title, **({"url": it.url} if it.url else {}), "blurb": it.blurb}
         for it in e.items
     ]
     return d

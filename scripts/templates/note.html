@@ -12,7 +12,7 @@
       {% include "_listing_card.html" %}
     {% else %}
       <article class="card">
-        <h3><a href="{{ it.url }}" rel="noopener">{{ it.title }} ↗</a></h3>
+        <h3>{% if it.url %}<a href="{{ it.url }}" rel="noopener">{{ it.title }} ↗</a>{% else %}{{ it.title }}{% endif %}</h3>
         <p>{{ it.blurb }}</p>
       </article>
     {% endif %}

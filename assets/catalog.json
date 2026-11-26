@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T19:08:37Z",
+  "generatedAt": "2026-11-26T19:11:41Z",
   "domains": [
     {
       "id": "vlast",
@@ -1059,6 +1059,27 @@
       "seenAt": []
     },
     {
+      "id": "bizradar",
+      "url": "https://bizradar.hr/",
+      "title": "BizRadar – Poduzetnički radar Zagreb",
+      "description": "Analitika otvorenih podataka Grada Zagreba za male poduzetnike, s indeksima zasićenosti tržišta po djelatnostima i lokacijama.",
+      "image": "4a6c1c2d1e0678606dfc6b358915b2f0.jpg",
+      "image_og": "",
+      "site_name": "",
+      "domains": [
+        "novac"
+      ],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "zagreb",
+      "checked": "2026-11-26",
+      "seenAt": [
+        "zgbit-12"
+      ]
+    },
+    {
       "id": "arhium",
       "url": "https://arhium.hr/",
       "title": "Arhium",
@@ -1341,8 +1362,7 @@
       "summary": "Pet kratkih predstavljanja projekata koji koriste javne podatke o Zagrebu: od Službenog glasnika kao AI chata, preko info točke za mlade i karte toplinskih otoka, do analize biciklističke infrastrukture iz otvorenih podataka.",
       "listings": [
         {
-          "title": "BizRadar",
-          "url": "https://bizradar.hr/",
+          "id": "bizradar",
           "blurb": "Poduzetnički radar Zagreba: indeksi zasićenosti tržišta po djelatnostima, sa stručnom interpretacijom i vodičima za pokretanje posla."
         },
         {
@@ -1359,7 +1379,6 @@
         },
         {
           "title": "Otvoreni podaci o biciklističkoj infrastrukturi",
-          "url": "https://www.nipp.hr/",
           "blurb": "Analiza biciklističke infrastrukture Zagreba iz podataka Nacionalne infrastrukture prostornih podataka (nipp.hr), obrađenih u ClickHouseu i R-u."
         }
       ]

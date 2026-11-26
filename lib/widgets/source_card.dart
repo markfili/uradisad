@@ -335,13 +335,19 @@ class SourceImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (source.image.isNotEmpty) {
-      return Image.network(
-        '$kGithubRawBase/assets/screenshots/${source.image}',
+      // Bundled screenshots load offline; a listing added after this build
+      // only exists on GitHub, so fall back to the network copy.
+      return Image.asset(
+        'assets/screenshots/${source.image}',
         fit: BoxFit.cover,
-        errorBuilder: (_, err, stacktrace) {
-          debugPrint(err.toString());
-          return SourcePlaceholder(title: source.title);
-        },
+        errorBuilder: (_, e, s) => Image.network(
+          '$kGithubRawBase/assets/screenshots/${source.image}',
+          fit: BoxFit.cover,
+          errorBuilder: (_, err, stack) {
+            debugPrint(err.toString());
+            return SourcePlaceholder(title: source.title);
+          },
+        ),
       );
     }
     return SourcePlaceholder(title: source.title);

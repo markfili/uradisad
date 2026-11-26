@@ -131,8 +131,8 @@ def validate(catalog) -> list:
                 if it.listing_id in used:
                     errors.append(Error(f, ref, field, f"listing {it.listing_id!r} appears twice"))
                 used.add(it.listing_id)
-            elif not (it.title and it.url):
-                errors.append(Error(f, ref, field, "needs an id, or both title and url"))
+            elif not it.title:
+                errors.append(Error(f, ref, field, "needs an id or a title"))
             if not it.blurb:
                 errors.append(Error(f, ref, field, "empty blurb"))
     return errors

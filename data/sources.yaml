@@ -562,6 +562,17 @@ sources:
     ways:
       - watch
     checked: 2026-11-26
+  - id: bizradar
+    title: BizRadar – Poduzetnički radar Zagreb
+    url: https://bizradar.hr/
+    description: Analitika otvorenih podataka Grada Zagreba za male poduzetnike, s indeksima zasićenosti tržišta po djelatnostima i lokacijama.
+    kind: tool
+    region: zagreb
+    domains:
+      - novac
+    ways:
+      - inform
+    checked: 2026-11-26
   - id: arhium
     title: Arhium
     url: https://arhium.hr/

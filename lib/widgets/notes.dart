@@ -192,7 +192,7 @@ class NoteScreen extends ConsumerWidget {
       final listing = item.isListing ? catalog!.listingById(item.id!) : null;
       final Widget? card = listing != null
           ? NoteListingCard(source: listing, blurb: item.blurb)
-          : (item.title != null && item.url != null)
+          : item.title != null
               ? NoteExternalCard(item: item)
               : null;
       if (card != null) items.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: card));
@@ -291,10 +291,11 @@ class NoteExternalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final url = item.url ?? '';
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => _launch(item.url ?? ''),
+        onTap: url.isEmpty ? null : () => _launch(url),
         borderRadius: BorderRadius.circular(12),
         child: Ink(
           width: double.infinity,
@@ -303,7 +304,7 @@ class NoteExternalCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${item.title} ↗', style: _heading(15)),
+              Text(url.isEmpty ? item.title! : '${item.title} ↗', style: _heading(15)),
               if (item.blurb.isNotEmpty) _Blurb(item.blurb),
             ],
           ),

@@ -48,9 +48,14 @@ def test_dangling_listing(catalog):
     one(catalog, "events/meetup-1.yaml", "meetup-1", "listings[0]")
 
 
-def test_item_without_id_or_url(catalog):
-    catalog.events[0].items.append(EventItem(blurb="x", title="only title"))
+def test_item_without_id_or_title(catalog):
+    catalog.events[0].items.append(EventItem(blurb="x", url="https://example.org/"))
     one(catalog, "events/meetup-1.yaml", "meetup-1", "listings[2]")
+
+
+def test_item_with_title_only_is_valid(catalog):
+    catalog.events[0].items.append(EventItem(blurb="x", title="only title"))
+    assert errs(catalog) == []
 
 
 def test_empty_blurb(catalog):

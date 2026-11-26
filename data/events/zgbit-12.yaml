@@ -8,8 +8,7 @@ summary: >-
   od Službenog glasnika kao AI chata, preko info točke za mlade i karte
   toplinskih otoka, do analize biciklističke infrastrukture iz otvorenih podataka.
 listings:
-  - title: BizRadar
-    url: https://bizradar.hr/
+  - id: bizradar
     blurb: >-
       Poduzetnički radar Zagreba: indeksi zasićenosti tržišta po djelatnostima,
       sa stručnom interpretacijom i vodičima za pokretanje posla.
@@ -32,7 +31,6 @@ listings:
       ozelenjavanje. Najzeleniji otok u gradu je bolnica Blato, zbog krova i
       raslinja oko zgrade.
   - title: Otvoreni podaci o biciklističkoj infrastrukturi
-    url: https://www.nipp.hr/
     blurb: >-
       Analiza biciklističke infrastrukture Zagreba iz podataka Nacionalne
       infrastrukture prostornih podataka (nipp.hr), obrađenih u ClickHouseu i R-u.

@@ -49,3 +49,4 @@ https://www.drzavna-riznica.hr/trosenje_sredstava_DP/ -> assets/screenshots/a4e9
 https://sggz.augment.hr/ -> assets/screenshots/c9266d2fb669b670086f880144108948.jpg
 https://zelena-akcija.hr/hr/pametni-zeleni-telefon -> assets/screenshots/fbb94d1ce9d64f2722448b25fa70ac10.jpg
 https://publiccode.eu/hr/ -> assets/screenshots/351704221f4c7d8174903977a635029e.jpg
+https://bizradar.hr/ -> assets/screenshots/4a6c1c2d1e0678606dfc6b358915b2f0.jpg

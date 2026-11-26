@@ -341,5 +341,12 @@
     "image": "351704221f4c7d8174903977a635029e.jpg",
     "image_og": "https://publiccode.eu/img/share-graphics/why.png",
     "site_name": ""
+  },
+  "https://bizradar.hr/": {
+    "title": "Poduzetnički radar Zagreb — analitika otvorenih podataka",
+    "description": "Analitička platforma otvorenih podataka Grada Zagreba za mikro i male poduzetnike. Donesite informirane odluke o lokaciji, tržištu i prilikama.",
+    "image": "4a6c1c2d1e0678606dfc6b358915b2f0.jpg",
+    "image_og": "",
+    "site_name": ""
   }
 }
