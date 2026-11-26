@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T18:16:59Z",
+  "generatedAt": "2026-11-26T18:18:22Z",
   "domains": [
     {
       "id": "vlast",
@@ -764,7 +764,7 @@
       "id": "zelena-akcija",
       "url": "https://www.zelena-akcija.hr/hr",
       "title": "Zelena Akcija",
-      "description": "Vodeća hrvatska ekološka organizacija koja se bori za zaštitu okoliša, klimatsku pravdu i održivi razvoj kroz aktivizam i zagovaranje politika.",
+      "description": "Ekološka udruga koja štiti okoliš kampanjama i zagovaranjem politika o klimi, fosilnim gorivima i otpadu, uz volonterske aktivnosti.",
       "image": "37885d6e8557ea65e5e11405e0627f57.jpg",
       "image_og": "",
       "site_name": "",
@@ -777,6 +777,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Zelena Akcija",
         "url": "https://www.zelena-akcija.hr/"
@@ -785,10 +786,10 @@
     },
     {
       "id": "pametni-zeleni-telefon",
-      "url": "https://zelena-akcija.hr/hr/vijesti/predstavljena-nova-aplikacija-pametni-zeleni-telefon",
+      "url": "https://zelena-akcija.hr/hr/pametni-zeleni-telefon",
       "title": "Pametni Zeleni Telefon",
-      "description": "Mobilna aplikacija Zelene Akcije za prijavu ekoloških problema i pronalaženje zelenih alternativa u svakodnevnom životu.",
-      "image": "84312bf1e9406b5089b20c0acdf8af7f.jpg",
+      "description": "Mobilna aplikacija Zelene akcije za prijavu onečišćenja okoliša, uz kartu i otvorene podatke o zaprimljenim prijavama.",
+      "image": "fbb94d1ce9d64f2722448b25fa70ac10.jpg",
       "image_og": "",
       "site_name": "",
       "domains": [
@@ -799,6 +800,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Zelena Akcija",
         "url": "https://www.zelena-akcija.hr/"
@@ -1300,7 +1302,7 @@
       "id": "zagreen",
       "url": "https://zagreen.listlabs.net/",
       "title": "ZaGreen",
-      "description": "Karta toplinskih otoka i zelenila u Zagrebu.",
+      "description": "Karta toplinskih otoka Zagreba izračunatih iz lidarskih i satelitskih podataka, s ravnim krovovima pogodnim za ozelenjavanje.",
       "image": "9a8a55541c4bded9d6c7b3025de36b21.jpg",
       "image_og": "",
       "site_name": "",
@@ -1313,6 +1315,7 @@
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "ListLabs",
         "url": "https://listlabs.net/"

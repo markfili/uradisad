@@ -111,13 +111,6 @@
     "image_og": "",
     "site_name": ""
   },
-  "https://zelena-akcija.hr/hr/vijesti/predstavljena-nova-aplikacija-pametni-zeleni-telefon": {
-    "title": "",
-    "description": "",
-    "image": "84312bf1e9406b5089b20c0acdf8af7f.jpg",
-    "image_og": "",
-    "site_name": ""
-  },
   "https://zet-info.com/": {
     "title": "ZET info",
     "description": "ZET info",
@@ -348,5 +341,12 @@
     "image": "c9266d2fb669b670086f880144108948.jpg",
     "image_og": "",
     "site_name": "ZG Legalbot"
+  },
+  "https://zelena-akcija.hr/hr/pametni-zeleni-telefon": {
+    "title": "",
+    "description": "",
+    "image": "fbb94d1ce9d64f2722448b25fa70ac10.jpg",
+    "image_og": "",
+    "site_name": ""
   }
 }

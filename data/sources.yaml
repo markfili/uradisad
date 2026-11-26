@@ -379,7 +379,7 @@ sources:
     by:
       name: Zelena Akcija
       url: https://www.zelena-akcija.hr/
-    description: Vodeća hrvatska ekološka organizacija koja se bori za zaštitu okoliša, klimatsku pravdu i održivi razvoj kroz aktivizam i zagovaranje politika.
+    description: Ekološka udruga koja štiti okoliš kampanjama i zagovaranjem politika o klimi, fosilnim gorivima i otpadu, uz volonterske aktivnosti.
     kind: organisation
     region: croatia
     domains:
@@ -387,19 +387,21 @@ sources:
     ways:
       - join
       - request
+    checked: 2026-11-26
   - id: pametni-zeleni-telefon
     title: Pametni Zeleni Telefon
-    url: https://zelena-akcija.hr/hr/vijesti/predstavljena-nova-aplikacija-pametni-zeleni-telefon
+    url: https://zelena-akcija.hr/hr/pametni-zeleni-telefon
     by:
       name: Zelena Akcija
       url: https://www.zelena-akcija.hr/
-    description: Mobilna aplikacija Zelene Akcije za prijavu ekoloških problema i pronalaženje zelenih alternativa u svakodnevnom životu.
+    description: Mobilna aplikacija Zelene akcije za prijavu onečišćenja okoliša, uz kartu i otvorene podatke o zaprimljenim prijavama.
     kind: tool
     region: croatia
     domains:
       - okolis
     ways:
       - request
+    checked: 2026-11-26
   - id: sindikat-biciklista
     title: Sindikat biciklista
     url: https://sindikatbiciklista.hr/
@@ -703,7 +705,7 @@ sources:
     by:
       name: ListLabs
       url: https://listlabs.net/
-    description: Karta toplinskih otoka i zelenila u Zagrebu.
+    description: Karta toplinskih otoka Zagreba izračunatih iz lidarskih i satelitskih podataka, s ravnim krovovima pogodnim za ozelenjavanje.
     kind: tool
     region: zagreb
     domains:
@@ -711,3 +713,4 @@ sources:
       - prostor
     ways:
       - inform
+    checked: 2026-11-26
