@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T12:12:45Z",
+  "generatedAt": "2026-11-26T12:16:11Z",
   "categories": [
     {
       "id": "public_education",
@@ -234,7 +234,7 @@
       "id": "detektor-imovine",
       "url": "https://www.detektorimovine.hr/",
       "title": "Detektor imovine",
-      "description": "Baza podataka o imovini i prihodima hrvatskih dužnosnika i političara preuzeta iz službenih izvješća.",
+      "description": "Oštrova baza podataka o imovini hrvatskih dužnosnika iz imovinskih kartica, uz istraživanje neprijavljene imovine u zemlji i inozemstvu.",
       "image": "5c51ea324ea7ad4828baae5f6058280c.jpg",
       "image_og": "https://files.detektorimovine.hr/static/images/OG_hr.43b34db837e1.jpg",
       "site_name": "",
@@ -281,7 +281,7 @@
       "id": "kartografija-otpora",
       "url": "https://www.kartografija-otpora.org/hr/",
       "title": "Kartografija otpora",
-      "description": "Interaktivna karta koja dokumentira prosvjede, akcije i organizacije civilnog društva u Hrvatskoj i regiji.",
+      "description": "Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te njihovih korijena u radničkom organiziranju tridesetih godina.",
       "image": "fb8f10026d390324a10ecebdb9706a0b.jpg",
       "image_og": "http://www.kartografija-otpora.org/template/fb2.jpg",
       "site_name": "Kartografija otpora",

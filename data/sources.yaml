@@ -54,7 +54,7 @@ sources:
     by:
       name: GONG
       url: https://gong.hr/
-    description: Baza podataka o imovini i prihodima hrvatskih dužnosnika i političara preuzeta iz službenih izvješća.
+    description: Oštrova baza podataka o imovini hrvatskih dužnosnika iz imovinskih kartica, uz istraživanje neprijavljene imovine u zemlji i inozemstvu.
     type: tool
     region: croatia
     categories:
@@ -83,7 +83,7 @@ sources:
     by:
       name: Kartografija otpora
       url: https://www.kartografija-otpora.org/
-    description: Interaktivna karta koja dokumentira prosvjede, akcije i organizacije civilnog društva u Hrvatskoj i regiji.
+    description: Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te njihovih korijena u radničkom organiziranju tridesetih godina.
     type: tool
     region: croatia
     categories:
