@@ -6,7 +6,7 @@ import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/suggest_form.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 

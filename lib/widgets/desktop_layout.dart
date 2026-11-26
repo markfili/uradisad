@@ -2,7 +2,7 @@ import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/data_freshness_banner.dart';
 import 'package:aktivizam/widgets/filter_panel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class DesktopSidebar extends StatelessWidget {

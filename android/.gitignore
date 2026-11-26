@@ -18,3 +18,4 @@ key.properties
 /fastlane/test_output
 # never commit Play service-account keys
 /fastlane/*.json
+/build/

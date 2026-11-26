@@ -9,7 +9,7 @@ import 'package:aktivizam/data/vocabulary.dart';
 import 'package:aktivizam/providers/notes_provider.dart';
 import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';

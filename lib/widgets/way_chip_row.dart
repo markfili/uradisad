@@ -1,7 +1,7 @@
 import 'package:aktivizam/providers/filter_provider.dart';
 import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/widgets/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// "Sve" plus one chip per way. A horizontal scroller on phones, a [Wrap] on

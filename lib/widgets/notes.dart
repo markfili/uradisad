@@ -4,7 +4,7 @@ import 'package:aktivizam/providers/notes_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/source_card.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
