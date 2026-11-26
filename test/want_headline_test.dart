@@ -84,10 +84,10 @@ void main() {
 
   testWidgets('the pause button stops and resumes the rotation', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Zaustavi promjenu teksta'));
+    await tester.tap(find.byTooltip('Zaustavi promjenu teksta'));
     await tester.pump(const Duration(seconds: 6));
     expect(find.text('Želim saznati'), findsOneWidget);
-    await tester.tap(find.text('Nastavi promjenu teksta'));
+    await tester.tap(find.byTooltip('Nastavi promjenu teksta'));
     await _step(tester);
     expect(find.text('Želim pratiti'), findsOneWidget);
     await _end(tester);

@@ -143,7 +143,7 @@ const headline = (() => {
     const v = voices[idx];
     const reduced = mq.matches;
     prefix.hidden = reduced;
-    pause.hidden = reduced;
+    pause.hidden = reduced || !!selected;
     btn.textContent = reduced ? v.firstPerson : v.headline;
     btn.setAttribute("aria-label", reduced ? v.firstPerson : "Želim " + v.headline);
   };
@@ -173,7 +173,10 @@ const headline = (() => {
   });
   pause.addEventListener("click", () => {
     userPaused = !userPaused;
-    pause.textContent = userPaused ? "Nastavi promjenu teksta" : "Zaustavi promjenu teksta";
+    const label = userPaused ? "Nastavi promjenu teksta" : "Zaustavi promjenu teksta";
+    pause.textContent = userPaused ? "▶\uFE0E" : "⏸\uFE0E";
+    pause.setAttribute("aria-label", label);
+    pause.title = label;
     schedule();
   });
   mq.addEventListener("change", () => { render(); schedule(); });

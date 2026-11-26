@@ -63,6 +63,10 @@ class DesktopSidebar extends StatelessWidget {
             ),
           ),
           const DataFreshnessBanner(),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
+            child: AppVersion(),
+          ),
         ],
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:aktivizam/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class Logo extends StatelessWidget {
   const Logo({super.key});
@@ -130,6 +131,29 @@ class DisclaimerNote extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// "Verzija 1.1.0 (5)" from the installed build; empty until it is read.
+class AppVersion extends StatelessWidget {
+  const AppVersion({super.key});
+
+  static final Future<PackageInfo> _info = PackageInfo.fromPlatform();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<PackageInfo>(
+      future: _info,
+      builder: (context, snap) {
+        final info = snap.data;
+        if (info == null || info.version.isEmpty) return const SizedBox.shrink();
+        final build = info.buildNumber.isEmpty ? '' : ' (${info.buildNumber})';
+        return Text(
+          'Verzija ${info.version}$build',
+          style: const TextStyle(fontSize: 11, color: textSecondary),
+        );
+      },
     );
   }
 }

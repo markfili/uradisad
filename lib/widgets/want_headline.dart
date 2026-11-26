@@ -120,13 +120,14 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
       child: Row(
         children: [
           Expanded(child: Align(alignment: Alignment.centerLeft, child: headline)),
-          if (!reduced)
-            TextButton(
+          if (!reduced && selectedId == null)
+            IconButton(
               onPressed: () => setState(() => _paused = !_paused),
-              child: Text(
-                _paused ? 'Nastavi promjenu teksta' : 'Zaustavi promjenu teksta',
-                style: const TextStyle(fontSize: 12),
-              ),
+              tooltip: _paused ? 'Nastavi promjenu teksta' : 'Zaustavi promjenu teksta',
+              icon: Icon(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
+              color: textSecondary,
+              iconSize: 20,
+              visualDensity: VisualDensity.compact,
             ),
         ],
       ),
