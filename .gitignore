@@ -57,3 +57,6 @@ scripts/.venv/
 scripts/node_modules/
 __pycache__/
 .pytest_cache/
+
+# Brainstorm companion mockups
+.superpowers/
