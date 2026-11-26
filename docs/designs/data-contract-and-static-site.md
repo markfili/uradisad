@@ -12,7 +12,7 @@ HR AKTIVIZAM is a curated directory of Croatian and EU open data, civic tech and
 
 **Terms.** The *curator* (also called the *owner*) is the one person who maintains the catalog and makes the decisions recorded here. A *listing* is one catalog entry; the code calls it a source (`ActivismSource`, `sources.yaml`), and its web path is `/izvori/`.
 
-`concepts_brief.md` orders the work in six steps, each of which can ship on its own:
+`reviews/concepts_brief.md` orders the work in six steps, each of which can ship on its own:
 
 | Step | Content | Covered here |
 | --- | --- | --- |
@@ -70,14 +70,14 @@ This document covers steps 1, 2 and 2a:
 *   **The subdomain.** No subdomain is attached yet. The site launches on `uradisad.vercel.app` (see Open Questions).
 *   **No server code.** No backend, user accounts, comments or form handling. Suggestions stay on email.
 *   **No feeds.** No news feed, RSS, calendar or upcoming-events listing.
-*   **No automated drafting.** No automated LLM pipeline. Note drafting stays a manual session that the curator reviews (see `concepts_brief.md`, "Content workflow").
+*   **No automated drafting.** No automated LLM pipeline. Note drafting stays a manual session that the curator reviews (see `reviews/concepts_brief.md`, "Content workflow").
 
 ## Critical User Journeys (CUJs)
 
 ### CUJ 1: Curator publishes a note after an event
 
 *   **Given**: The curator has raw notes from an event (e.g. ZGBit #12) and a local checkout with the Python environment set up.
-*   **When**: The curator drafts the note and any new listings with an LLM session (see `concepts_brief.md`, "Content workflow"), reviews them, saves them as YAML, runs the single build command, checks the result with the local preview, commits and pushes.
+*   **When**: The curator drafts the note and any new listings with an LLM session (see `reviews/concepts_brief.md`, "Content workflow"), reviews them, saves them as YAML, runs the single build command, checks the result with the local preview, commits and pushes.
 *   **Then**:
     *   The build validates the data. Any bad ID or reference stops it with a message naming the file and entry.
     *   `assets/catalog.json` and `site/` are regenerated.
@@ -297,7 +297,7 @@ The fingerprint answers one question: was the build run after the last change to
 
 ## Alternatives Considered
 
-Some alternatives come from `concepts_brief.md` ("Alternatives Weighed"); the rest are options not chosen in the drafting decisions listed under Open Questions. Only the ones relevant to steps 1, 2 and 2a are listed.
+Some alternatives come from `reviews/concepts_brief.md` ("Alternatives Weighed"); the rest are options not chosen in the drafting decisions listed under Open Questions. Only the ones relevant to steps 1, 2 and 2a are listed.
 
 ### Alternative A: Keep Flutter web as the website
 
