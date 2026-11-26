@@ -6,9 +6,9 @@
   <p>{{ listing.description }}</p>
   <dl>
     <dt>Tema</dt>
-    <dd>{% for d in listing.domains %}{{ domain_by_id[d].name }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    <dd>{% for d in listing.domains %}<a href="/?tema={{ d }}">{{ domain_by_id[d].name }}</a>{{ ", " if not loop.last }}{% endfor %}</dd>
     <dt>Želim</dt>
-    <dd>{% for w in listing.ways %}{{ way_by_id[w].imperative }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    <dd>{% for w in listing.ways %}<a href="/?zelim={{ w }}">{{ way_by_id[w].imperative }}</a>{{ ", " if not loop.last }}{% endfor %}</dd>
     <dt>Vrsta</dt>
     <dd>{{ kind_by_id[listing.kind].name }}</dd>
     <dt>Mjesto</dt>

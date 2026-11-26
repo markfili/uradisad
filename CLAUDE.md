@@ -38,23 +38,22 @@ bash update.sh   # fetch OG → screenshots → build.py (first run creates scri
   - `--check` exits 1 if the fingerprint does not match the inputs.
 - **Tests:** `scripts/.venv/bin/pytest` from the repo root (`pytest.ini` sets `pythonpath = scripts`).
 - **Pre-push hook:** enable once per clone with `git config core.hooksPath scripts/hooks`; it refuses pushes whose `site/` is stale.
-- **Suggest scripts** (`scripts/suggest/`) use the same venv, e.g. `ANTHROPIC_API_KEY=... scripts/.venv/bin/python scripts/suggest/suggest_assignments.py`.
 
 ## Architecture
 
 This is a Flutter app ("HR AKTIVIZAM", Android) plus a static website, both generated from the same curated data — a directory of Croatian and EU open data, civic tech and activism resources.
 
 **Data flow:**
-- `data/sources.yaml` — listings (the code calls them sources). Each has a curator-written slug `id` (never changed once published; it is part of `/izvori/<id>/` URLs), `title`, `url`, `description`, `by`, `organizer`, `type`, `region`, `categories`, `paths`, `socials`.
+- `data/sources.yaml` — listings (the code calls them sources). Each has a curator-written slug `id` (never changed once published; it is part of `/izvori/<id>/` URLs), `title`, `url`, `description`, `by`, `organizer`, `kind`, `region`, `domains`, `ways`, `socials`, `checked` (optional ISO date, set when the curator approves the listing).
 - `data/series.yaml` — event series (e.g. `zgbit`); `data/events/<id>.yaml` — one event note per file (`listings` reference listing IDs with a `blurb`, or inline `{title, url, blurb}` items). Note images go in `data/events/img/`.
-- `data/categories.json` — category definitions.
+- `data/domains.yaml`, `data/ways.yaml`, `data/kinds.yaml`, `data/regions.yaml` — the vocabularies, one list each in display order. A listing has 1–2 `domains` and 1–2 `ways` (IDs), one `kind` and one `region`. `build.py` prints a warning for a domain or way used by fewer than 3 listings.
 - **Description rule:** the curated `description`/`title` always wins; OG text fills only empty fields.
-- `assets/catalog.json` — generated single data file (`schemaVersion` 2; `categories`, `listings` with derived `seenAt`, `series`, `events`). Incompatible format changes increment `schemaVersion`.
+- `assets/catalog.json` — generated single data file (`schemaVersion` 3; `domains`, `ways`, `kinds`, `regions`, `listings` with derived `seenAt`, `series`, `events`). Incompatible format changes increment `schemaVersion`.
 - `site/` — generated static website, committed; Vercel serves it with no build step.
 
 **Key data models (`lib/data/`):**
-- `ActivismSource` — one listing; `ActivismCategory` / `ActivismCategories` — categories.
-- `SourceRepository` — stale-while-revalidate over one file: `loadLocal()` returns the cached `catalog.json` from `shared_preferences` (or the bundled `assets/catalog.json` when it is newer by `generatedAt`), `fetchRemote()` downloads it from GitHub raw; a higher `schemaVersion` than the app supports is ignored.
+- `ActivismSource` — one listing; `Vocabulary` — the domains, ways, kinds and regions.
+- `SourceRepository` — stale-while-revalidate over one file: `loadLocal()` returns the cached `catalog.json` from `shared_preferences` (or the bundled `assets/catalog.json` when it is newer by `generatedAt`), `fetchRemote()` downloads it from GitHub raw; any `schemaVersion` other than the one the app reads is ignored.
 
 **Adding a new source:** add an entry with a new `id` and `url` to `data/sources.yaml`, run `cd scripts && bash update.sh`, check with `build.py --serve`, commit `data/`, `assets/` and `site/`.
 
@@ -65,6 +64,7 @@ This is a Flutter app ("HR AKTIVIZAM", Android) plus a static website, both gene
 - Hosted on the existing Vercel project (https://uradisad.vercel.app/); `vercel.json` has no build command and serves `site/` with clean URLs and trailing slashes.
 - `SITE_URL` and `SITE_NAME` (environment, defaults `https://uradisad.vercel.app` and `HR AKTIVIZAM`) feed canonical URLs and link previews; change them when the subdomain and name are settled.
 - Cookie-free Vercel Web Analytics is enabled in the Vercel dashboard and loaded by `base.html`.
+- The home page filters (way chips, Tema/Vrsta/Mjesto checkboxes, search, the "Želim …" headline) run in `scripts/static/filter.js`, served at `/static/filter.js`. The URL query holds the filter state (`zelim`, `tema`, `vrsta`, `mjesto`, `q`). Search uses the Pagefind JavaScript API, so Pagefind is no longer the only JavaScript on the site (apart from Vercel Analytics). Without JavaScript the page shows the full catalog and no controls.
 - Templates: `scripts/templates/`; static files (vendored Pico CSS, `site.css`, `og-default.png`): `scripts/static/`.
 
 ## Publishing (Google Play)

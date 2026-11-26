@@ -1,8 +1,8 @@
-<article class="card">
+<article class="card" data-id="{{ l.id }}" data-ways="{{ l.ways | join(' ') }}" data-domains="{{ l.domains | join(' ') }}" data-kind="{{ l.kind }}" data-region="{{ l.region }}">
   <img src="{{ card_image(l) }}" alt="{{ l.title }}" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/{{ l.id }}/">{{ l.title }}</a></h3>
   <p>{{ l.description }}</p>
-  {% if l.organizer %}<p><small>{{ l.organizer }}</small></p>{% endif %}
+  <p><small>{{ kind_by_id[l.kind].name }}{% if l.organizer %} · {{ l.organizer }}{% endif %}</small></p>
   <p><a href="{{ l.url }}" rel="noopener">Otvori stranicu ↗</a></p>
   {% if blurb %}<p class="blurb">{{ blurb }}</p>{% endif %}
 </article>

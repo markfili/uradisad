@@ -23,9 +23,6 @@
   <link rel="stylesheet" href="/static/pico.min.css">
   <link rel="stylesheet" href="/static/site.css">
   
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
-  <script src="/pagefind/pagefind-ui.js"></script>
-
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -54,344 +51,397 @@
     
 <h1>HR AKTIVIZAM</h1>
 <p>Imenik hrvatskih organizacija, alata i izvora za građanski aktivizam.</p>
-<div id="search" data-pagefind-ignore></div>
-<script>
-  window.addEventListener("DOMContentLoaded", function () {
-    if (window.PagefindUI) new PagefindUI({ element: "#search", showImages: false });
-  });
-</script>
-
-<section data-pagefind-ignore>
-  <h2>Iz bilježaka</h2>
-  <article class="note-card">
+<div id="filters" hidden data-pagefind-ignore>
+  
+  <p class="want"><span id="want-prefix">Želim </span><button type="button" id="want" data-voices='[{"firstPerson": "Tra\u017eim informacije", "headline": "saznati", "id": "inform"}, {"firstPerson": "Pratim odluke i novac", "headline": "pratiti odluke i novac", "id": "watch"}, {"firstPerson": "Tra\u017eim odgovor", "headline": "zatra\u017eiti odgovor", "id": "request"}, {"firstPerson": "Pridru\u017eujem se", "headline": "se uklju\u010diti", "id": "join"}, {"firstPerson": "U\u010dim", "headline": "nau\u010diti", "id": "learn"}, {"firstPerson": "Radim projekt", "headline": "ne\u0161to izgraditi", "id": "build"}]'>saznati</button> <button type="button" id="want-pause">Zaustavi promjenu teksta</button></p>
+  <input type="search" id="q" aria-label="Pretraži katalog" placeholder="Pretraži katalog">
+  <p id="search-status" role="status"></p>
+  <div id="note-hits-box" hidden>
+    <h2>Također u bilješkama</h2>
+    <ul id="note-hits"></ul>
+  </div>
+  <fieldset class="ways">
+    <legend class="sr-only">Želim</legend>
+    <input type="radio" name="zelim" id="zelim-all" value="" checked><label for="zelim-all">Sve</label>
+    <input type="radio" name="zelim" id="zelim-inform" value="inform"><label for="zelim-inform">Informacije</label>
+    <input type="radio" name="zelim" id="zelim-watch" value="watch"><label for="zelim-watch">Transparentnost</label>
+    <input type="radio" name="zelim" id="zelim-request" value="request"><label for="zelim-request">Zahtjevi i prijave</label>
+    <input type="radio" name="zelim" id="zelim-join" value="join"><label for="zelim-join">Zajednica</label>
+    <input type="radio" name="zelim" id="zelim-learn" value="learn"><label for="zelim-learn">Edukacija</label>
+    <input type="radio" name="zelim" id="zelim-build" value="build"><label for="zelim-build">Gradnja</label>
+    
+  </fieldset>
+  <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filteri <span id="filter-count"></span></button>
+</div>
+<div id="catalog-layout">
+  <aside id="filter-panel" hidden data-pagefind-ignore>
+    <fieldset>
+      <legend>Tema</legend>
+      <label><input type="checkbox" name="tema" value="vlast"> Vlast i izbori</label>
+      <label><input type="checkbox" name="tema" value="novac"> Novac i tvrtke</label>
+      <label><input type="checkbox" name="tema" value="pravo"> Propisi i pristup informacijama</label>
+      <label><input type="checkbox" name="tema" value="prostor"> Prostor i karte</label>
+      <label><input type="checkbox" name="tema" value="okolis"> Okoliš i klima</label>
+      <label><input type="checkbox" name="tema" value="promet"> Promet i mobilnost</label>
+      <label><input type="checkbox" name="tema" value="drustvo"> Društvo i ljudska prava</label>
+      <label><input type="checkbox" name="tema" value="digitalno"> Digitalno i otvoreni kod</label>
+      
+    </fieldset>
+    <fieldset>
+      <legend>Vrsta</legend>
+      <label><input type="checkbox" name="vrsta" value="data"> Podaci</label>
+      <label><input type="checkbox" name="vrsta" value="tool"> Alat</label>
+      <label><input type="checkbox" name="vrsta" value="organisation"> Organizacija</label>
+      <label><input type="checkbox" name="vrsta" value="community"> Inicijativa</label>
+      <label><input type="checkbox" name="vrsta" value="reading"> Za čitanje</label>
+      
+    </fieldset>
+    <fieldset>
+      <legend>Mjesto</legend>
+      <label><input type="checkbox" name="mjesto" value="zagreb"> Zagreb</label>
+      <label><input type="checkbox" name="mjesto" value="croatia"> Hrvatska</label>
+      <label><input type="checkbox" name="mjesto" value="eu"> EU</label>
+      
+    </fieldset>
+  </aside>
+  <div id="catalog-main">
+    <p id="result-count" role="status"></p>
+    <p id="no-results" role="status" hidden>Nema rezultata. <button type="button" id="clear">Očisti filtre</button></p>
+    
+    <section data-pagefind-ignore>
+      <h2>Iz bilježaka</h2>
+      <article class="note-card">
   <h3><a href="/biljeske/zgbit-12/">ZGBit #12</a></h3>
   <p><small>ZG Bit – zagrebački tehnološki susreti · 12. studenoga 2026.</small></p>
   <p>Pet kratkih predstavljanja projekata koji koriste javne podatke o Zagrebu: od Službenog glasnika kao AI chata, preko info točke za mlade i karte toplinskih otoka, do analize biciklističke infrastrukture iz otvorenih podataka.</p>
 </article>
-  <p><a href="/biljeske/">Sve bilješke</a></p>
-</section>
-
-<section data-pagefind-ignore>
-  <h2>Katalog</h2>
-  <div class="grid-cards">
-    <article class="card">
+      <p><a href="/biljeske/">Sve bilješke</a></p>
+    </section>
+    
+    <section data-pagefind-ignore>
+      <h2>Katalog</h2>
+      <div class="grid-cards">
+        <article class="card" data-id="gong" data-ways="watch learn" data-domains="vlast" data-kind="organisation" data-region="croatia">
   <img src="/img/ab15c33bd522a990dd2ee9fc45c3eb2e.jpg" alt="GONG" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/gong/">GONG</a></h3>
   <p>Nestranačka udruga građana koja potiče aktivnije sudjelovanje u demokratskim procesima, prati izbore i bori se protiv korupcije.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://gong.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="imamo-pravo-znati" data-ways="request" data-domains="pravo vlast" data-kind="tool" data-region="croatia">
   <img src="/img/349cf3d450c3d131ecb422d0e85381aa.jpg" alt="Imamo Pravo Znati" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/imamo-pravo-znati/">Imamo Pravo Znati</a></h3>
   <p>Platforma za slanje zahtjeva za pristup informacijama javnim tijelima u Hrvatskoj, temeljena na WhatDoTheyKnow.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://imamopravoznati.org/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="mozaik-veza" data-ways="watch" data-domains="vlast novac" data-kind="tool" data-region="croatia">
   <img src="/img/7771d2a92548a3ab4f7b9af8e7b39415.jpg" alt="Mozaik Veza" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/mozaik-veza/">Mozaik Veza</a></h3>
   <p>Alat za istraživanje međusobnih veza politički izloženih osoba s pravnim i fizičkim osobama, temeljen na javnim registrima.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://www.mozaikveza.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="detektor-imovine" data-ways="watch" data-domains="vlast novac" data-kind="tool" data-region="croatia">
   <img src="/img/5c51ea324ea7ad4828baae5f6058280c.jpg" alt="Detektor imovine" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/detektor-imovine/">Detektor imovine</a></h3>
   <p>Oštrova baza podataka o imovini hrvatskih dužnosnika iz imovinskih kartica, uz istraživanje neprijavljene imovine u zemlji i inozemstvu.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://www.detektorimovine.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="sukob-interesa" data-ways="watch" data-domains="vlast" data-kind="tool" data-region="croatia">
   <img src="/img/a32635d0b84f664eeedf2427ce52f99d.jpg" alt="Povjerenstvo za odlučivanje o sukobu interesa" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/sukob-interesa/">Povjerenstvo za odlučivanje o sukobu interesa</a></h3>
   <p>Službena stranica povjerenstva koje nadzire sukob interesa dužnosnika i vodi registar njihove imovine.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://www.sukobinteresa.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="kartografija-otpora" data-ways="learn" data-domains="drustvo" data-kind="tool" data-region="zagreb">
   <img src="/img/fb8f10026d390324a10ecebdb9706a0b.jpg" alt="Kartografija otpora" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/kartografija-otpora/">Kartografija otpora</a></h3>
   <p>Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te njihovih korijena u radničkom organiziranju tridesetih godina.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://www.kartografija-otpora.org/hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="mreza-antifasistkinja-zagreb" data-ways="join" data-domains="drustvo" data-kind="organisation" data-region="zagreb">
   <img src="/img/10b6d37ff028754fa4d3a90a92b73c84.jpg" alt="Mreža Antifašistkinja Zagreb" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/mreza-antifasistkinja-zagreb/">Mreža Antifašistkinja Zagreb</a></h3>
   <p>Feministička i antifašistička organizacija koja se bori za rodnu ravnopravnost, prava žena i antidiskriminaciju.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://www.maz.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="parlametar" data-ways="watch" data-domains="vlast" data-kind="tool" data-region="croatia">
   <img src="/img/407893c34c9ce1ee8ddbe3a7aa469ffa.jpg" alt="Parlametar" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/parlametar/">Parlametar</a></h3>
   <p>Alat za praćenje rada Hrvatskog sabora kroz analizu glasanja, transkripata zastupničkih nastupa i statističke preglede.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://parlametar.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="portal-otvorenih-podataka" data-ways="build inform" data-domains="vlast digitalno" data-kind="data" data-region="croatia">
   <img src="/img/0630cc6390273f1bde9fc0277e43b055.jpg" alt="Državni Portal Otvorenih Podataka" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/portal-otvorenih-podataka/">Državni Portal Otvorenih Podataka</a></h3>
   <p>Središnji portal za objavu i preuzimanje otvorenih podataka javnih tijela Republike Hrvatske.</p>
-  
+  <p><small>Podaci</small></p>
   <p><a href="https://data.gov.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="predizborna-obecanja" data-ways="watch" data-domains="vlast" data-kind="tool" data-region="croatia">
   <img src="/img/d491788ce13fefac5e6d575ef49b4505.jpg" alt="Praćenje provedbe predizbornih obećanja" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/predizborna-obecanja/">Praćenje provedbe predizbornih obećanja</a></h3>
   <p>Vizualni pregled napretka u provedbi predizbornih obećanja stranaka na lokalnoj razini.</p>
-  <p><small>Praćenje predizbornih obećanja</small></p>
+  <p><small>Alat · Praćenje predizbornih obećanja</small></p>
   <p><a href="https://lookerstudio.google.com/u/0/reporting/cab3e2df-5406-4b30-aa84-244d60361a88/page/ssaoD" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="predizborna-obecanja-podaci" data-ways="build watch" data-domains="vlast" data-kind="data" data-region="croatia">
   <img src="/img/b08aaa6cc8300ceb5a519c824df543a8.jpg" alt="Praćenje provedbe predizbornih obećanja (dataset)" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/predizborna-obecanja-podaci/">Praćenje provedbe predizbornih obećanja (dataset)</a></h3>
   <p>Otvoreni skup podataka koji bilježi provedbu predizbornih obećanja, dostupan za preuzimanje i analizu.</p>
-  <p><small>Praćenje predizbornih obećanja</small></p>
+  <p><small>Podaci · Praćenje predizbornih obećanja</small></p>
   <p><a href="https://docs.google.com/spreadsheets/d/1wo_D2bJji_Sbq_tmuvOIlzbSst7Mbl5_TjoB769xVLI/edit?gid=0" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="izborni-simulator" data-ways="learn" data-domains="vlast" data-kind="tool" data-region="croatia">
   <img src="/img/b6d3f5a066ea5b180c54d4ae7d5d95ea.jpg" alt="Izborni Simulator" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/izborni-simulator/">Izborni Simulator</a></h3>
   <p>Simulator koji vizualizira kako bi se rasporedili zastupnički mandati pri različitim izbornim ishodima u Hrvatskom saboru.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://izbornisimulator.azurewebsites.net/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="portal-ostro" data-ways="watch" data-domains="vlast" data-kind="organisation" data-region="croatia">
   <img src="/img/0f36b7123185c1e7428b55aee5ca1e6d.jpg" alt="Portal Oštro" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/portal-ostro/">Portal Oštro</a></h3>
   <p>Centar za istraživačko novinarstvo u jadranskoj regiji koji objavljuje dubinska istraživanja korupcije, kriminala i zlouporabe vlasti.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://www.portal-ostro.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="public-money-public-code" data-ways="join" data-domains="digitalno" data-kind="organisation" data-region="croatia">
   <img src="/img/428611a9d1e9c20936d71d7527ce24f7.jpg" alt="Public Money Public Code" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/public-money-public-code/">Public Money Public Code</a></h3>
   <p>Hrvatska kampanja inicijative Free Software Foundation Europe koja zagovara da javno financirani softver bude objavljen kao otvoreni kod.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://pmpc.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="code-for-croatia" data-ways="join build" data-domains="digitalno" data-kind="community" data-region="croatia">
   <img src="/img/6fb972c98dcc77893170a3739f8c6afd.jpg" alt="Code For Croatia" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/code-for-croatia/">Code For Croatia</a></h3>
   <p>Zajednica dizajnera, programera i haktivista koji stvaraju digitalne alate i rješenja za pozitivne društvene promjene u Hrvatskoj.</p>
-  
+  <p><small>Inicijativa</small></p>
   <p><a href="https://codeforcroatia.org/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="slobodna-domena" data-ways="build join" data-domains="digitalno" data-kind="organisation" data-region="croatia">
   <img src="/img/42d686d651a26dfe8a1805eee8efa832.jpg" alt="Slobodna Domena" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/slobodna-domena/">Slobodna Domena</a></h3>
   <p>Zadruga za otvoreni kod i dizajn koja razvija digitalna rješenja za organizacije civilnog društva i javni sektor.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://slobodnadomena.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="popravi-to" data-ways="request" data-domains="prostor" data-kind="tool" data-region="croatia">
   <img src="/img/a229b50042c20ad2ed6e86bdff29193e.jpg" alt="Popravi.to" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/popravi-to/">Popravi.to</a></h3>
   <p>Platforma za prijavu i praćenje komunalnih problema na javnim površinama, temeljena na FixMyStreet platformi.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://popravi.to/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="srce-opencode" data-ways="build" data-domains="digitalno" data-kind="tool" data-region="croatia">
   <img src="/img/603ae1e9830ced9352b98c1a43ac10a5.jpg" alt="OpenCode by SRCE" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/srce-opencode/">OpenCode by SRCE</a></h3>
   <p>Zajednička platforma za razmjenu otvorenog programskog koda akademske i znanstvene zajednice Republike Hrvatske.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://opencode.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="srce-alati" data-ways="build" data-domains="digitalno" data-kind="tool" data-region="croatia">
   <img src="/img/2311f7bb954ed7952e02a05739b781f4.jpg" alt="Handy tools for developers by SRCE" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/srce-alati/">Handy tools for developers by SRCE</a></h3>
   <p>Kolekcija korisnih web alata za programere dostupnih putem SRCE-ove OpenCode platforme.</p>
-  <p><small>SRCE</small></p>
+  <p><small>Alat · SRCE</small></p>
   <p><a href="https://it-tool.opencode.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="srce" data-ways="learn" data-domains="digitalno" data-kind="organisation" data-region="croatia">
   <img src="/img/edb6e185d4aeaccc94a87fc9cce04771.jpg" alt="SRCE" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/srce/">SRCE</a></h3>
   <p>Sveučilišni računski centar koji pruža e-infrastrukturu i usluge za znanost i visoko obrazovanje u Hrvatskoj.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://www.srce.unizg.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="hoodica-myth-code" data-ways="inform" data-domains="novac pravo" data-kind="tool" data-region="croatia">
   <img src="/img/ea7f5cbde0767eb05b154a162d9dd47f.jpg" alt="Hoodica / Myth Code" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/hoodica-myth-code/">Hoodica / Myth Code</a></h3>
   <p>Sustav koji obavještava tvrtke da su ponude za upis u Poslovni registar opcionalne, borba protiv obmanjujućih poslovnih praksi.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://myth-code.com/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="zagreb-smart-city" data-ways="inform build" data-domains="digitalno vlast" data-kind="tool" data-region="zagreb">
   <img src="/img/a7a1eeff922bc0de480f65909342f6f5.jpg" alt="Zagreb Smart City" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/zagreb-smart-city/">Zagreb Smart City</a></h3>
   <p>Smart City HUB Grada Zagreba koji povezuje podatke i usluge gradskih platformi, ustanova i trgovačkih društava u vlasništvu Grada.</p>
-  <p><small>Grad Zagreb</small></p>
+  <p><small>Alat · Grad Zagreb</small></p>
   <p><a href="https://smart.zagreb.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="grad-zagreb-geoportal" data-ways="inform" data-domains="prostor" data-kind="data" data-region="zagreb">
   <img src="/img/493ee7b98d3d6afcf7c642c0b19c83f4.jpg" alt="Grad Zagreb Geoportal" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/grad-zagreb-geoportal/">Grad Zagreb Geoportal</a></h3>
   <p>Geoportal Grada Zagreba s interaktivnim kartama, prostornim podacima i GIS alatima za pregled gradskog teritorija.</p>
-  <p><small>Grad Zagreb</small></p>
+  <p><small>Podaci · Grad Zagreb</small></p>
   <p><a href="https://geoportal.zagreb.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="geohub-zagreb" data-ways="build" data-domains="prostor" data-kind="data" data-region="zagreb">
   <img src="/img/18dd8a7ea4326d24dc2c424ff257a3b5.jpg" alt="GeoHub Zagreb" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/geohub-zagreb/">GeoHub Zagreb</a></h3>
   <p>ArcGIS hub Grada Zagreba za objavu, pregled i preuzimanje prostornih podataka u otvorenom formatu.</p>
-  <p><small>Grad Zagreb</small></p>
+  <p><small>Podaci · Grad Zagreb</small></p>
   <p><a href="https://geohub-zagreb.hub.arcgis.com/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="zagreb-3d-model" data-ways="inform" data-domains="prostor" data-kind="tool" data-region="zagreb">
   <img src="/img/83b5e916bf953aaea847819f64a57d88.jpg" alt="Zagreb 3D Model" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/zagreb-3d-model/">Zagreb 3D Model</a></h3>
   <p>Interaktivni 3D model Grada Zagreba koji prikazuje zgrade, infrastrukturu i prostorni razvoj grada.</p>
-  <p><small>Grad Zagreb</small></p>
+  <p><small>Alat · Grad Zagreb</small></p>
   <p><a href="https://zagreb.gdi.net/zg3d/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="bajs-statistika" data-ways="inform build" data-domains="promet" data-kind="tool" data-region="zagreb">
   <img src="/img/b1a6d068d9309e70c6ff5b3b0a1ee434.jpg" alt="Bajs - statistika korištenja" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/bajs-statistika/">Bajs - statistika korištenja</a></h3>
   <p>Analitička platforma koja prikazuje dostupnost i kretanje Bajs bicikala na svim stanicama u Zagrebu kroz podatke i vizualizacije.</p>
-  <p><small>Bajs</small></p>
+  <p><small>Alat · Bajs</small></p>
   <p><a href="https://bajs.informacija.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="zelena-akcija" data-ways="join request" data-domains="okolis" data-kind="organisation" data-region="croatia">
   <img src="/img/37885d6e8557ea65e5e11405e0627f57.jpg" alt="Zelena Akcija" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/zelena-akcija/">Zelena Akcija</a></h3>
   <p>Vodeća hrvatska ekološka organizacija koja se bori za zaštitu okoliša, klimatsku pravdu i održivi razvoj kroz aktivizam i zagovaranje politika.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://www.zelena-akcija.hr/hr" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="pametni-zeleni-telefon" data-ways="request" data-domains="okolis" data-kind="tool" data-region="croatia">
   <img src="/img/84312bf1e9406b5089b20c0acdf8af7f.jpg" alt="Pametni Zeleni Telefon" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/pametni-zeleni-telefon/">Pametni Zeleni Telefon</a></h3>
   <p>Mobilna aplikacija Zelene Akcije za prijavu ekoloških problema i pronalaženje zelenih alternativa u svakodnevnom životu.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://zelena-akcija.hr/hr/vijesti/predstavljena-nova-aplikacija-pametni-zeleni-telefon" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="sindikat-biciklista" data-ways="join" data-domains="promet okolis" data-kind="organisation" data-region="croatia">
   <img src="/img/1b53c41038d4c490366993cf4cb69223.jpg" alt="Sindikat biciklista" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/sindikat-biciklista/">Sindikat biciklista</a></h3>
   <p>Organizacija koja zagovara prava biciklista i razvoj biciklističke infrastrukture u hrvatskim gradovima kroz aktivizam i suradnju s vlastima.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://sindikatbiciklista.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="zet-info" data-ways="inform" data-domains="promet" data-kind="tool" data-region="zagreb">
   <img src="/img/1327690b2765f2f44ef406fbfba97e0b.jpg" alt="ZET Info" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/zet-info/">ZET Info</a></h3>
   <p>Neformalni portal s informacijama o rasporedu i kašnjenjima ZET-a (Zagrebački električni tramvaj) u stvarnom vremenu.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://zet-info.com/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="nacionalna-pristupna-tocka" data-ways="build" data-domains="promet prostor" data-kind="data" data-region="croatia">
   <img src="/img/1080d600427385d4cd02d260edb28eee.jpg" alt="Nacionalna Pristupna Točka" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/nacionalna-pristupna-tocka/">Nacionalna Pristupna Točka</a></h3>
   <p>Digitalno sučelje za prometne podatke koje objedinjuje informacije o stanju na cestama, ITS uslugama i prometnoj infrastrukturi.</p>
-  
+  <p><small>Podaci</small></p>
   <p><a href="https://www.promet-info.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="poslovna" data-ways="inform" data-domains="novac" data-kind="tool" data-region="croatia">
   <img src="/img/36db2046058c9647dbab1151ea8eff9c.jpg" alt="Poslovna" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/poslovna/">Poslovna</a></h3>
   <p>Najveća hrvatska baza poslovnih podataka s informacijama o svim trgovačkim društvima, obrtnicima i poslovnim subjektima.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://www.poslovna.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="north-data" data-ways="watch" data-domains="novac" data-kind="tool" data-region="eu">
   <img src="/img/9361ebfaac473c73f33a80e12c8609ec.jpg" alt="North Data" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/north-data/">North Data</a></h3>
   <p>Europska platforma s javno dostupnim podacima o tvrtkama iz trgovačkih registara, godišnjih izvještaja i financijskih registara.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://www.northdata.com/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="usporedi-cijene" data-ways="inform" data-domains="novac" data-kind="tool" data-region="croatia">
   <img src="/img/7532eb9e617695741d91c310ea18e18e.jpg" alt="Usporedi cijene" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/usporedi-cijene/">Usporedi cijene</a></h3>
   <p>Platforma za pronalaženje i uspoređivanje cijena proizvoda u hrvatskim trgovinama, pomaže potrošačima u donošenju odluka.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://usporedicijene.info/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="arhium" data-ways="inform" data-domains="prostor" data-kind="tool" data-region="croatia">
   <img src="/img/d86f905956b8adcd36ab8c5a642f0207.jpg" alt="Arhium" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/arhium/">Arhium</a></h3>
   <p>Profesionalna platforma za automatsku analizu uvjeta gradnje za traženo zemljište, namijenjena arhitektima, agentima za nekretnine i investitorima.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://arhium.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="nema-dima" data-ways="inform" data-domains="drustvo" data-kind="tool" data-region="croatia">
   <img src="/img/e4e9451510a4a5f2e9db08fbda6deb61.jpg" alt="Nema dima" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/nema-dima/">Nema dima</a></h3>
   <p>Interaktivna karta nepušačkih prostora u Hrvatskoj koja pomaže građanima pronaći mjesta slobodna od duhanskog dima.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://nemadima.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="centar-za-mirovne-studije" data-ways="join learn" data-domains="drustvo" data-kind="organisation" data-region="croatia">
   <img src="/img/8b7a1be6bac29a9101bcf353ae9c81a4.jpg" alt="Centar za mirovne studije" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/centar-za-mirovne-studije/">Centar za mirovne studije</a></h3>
   <p>Organizacija civilnog društva koja štiti ljudska prava i teži društvenoj promjeni kroz aktivizam, obrazovanje, istraživanje i direktnu podršku marginaliziranim skupinama.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://www.cms.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="eu-ai-act" data-ways="learn" data-domains="digitalno pravo" data-kind="reading" data-region="eu">
   <img src="/img/72e79a7e55ba86b60b26e3cfcfba59e7.jpg" alt="EU AI Act" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/eu-ai-act/">EU AI Act</a></h3>
   <p>Prvo regulatorno pravno okvir na svijetu za umjetnu inteligenciju koje adresira rizike AI sustava prema razini rizika.</p>
-  
+  <p><small>Za čitanje</small></p>
   <p><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="datareportal" data-ways="build" data-domains="digitalno" data-kind="data" data-region="eu">
   <img src="/img/bc50de65f7ee5b8453d1bf83cc8b6efd.jpg" alt="DataReportal" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/datareportal/">DataReportal</a></h3>
   <p>Platforma s tisućama besplatnih izvještaja i globalnih statističkih podataka o korištenju interneta, društvenih mreža i digitalnih usluga.</p>
-  
+  <p><small>Podaci</small></p>
   <p><a href="https://datareportal.com/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="imi" data-ways="inform" data-domains="pravo" data-kind="tool" data-region="eu">
   <img src="/img/5d5329166ca564835922a3ca6fe1891f.jpg" alt="The Internal Market Information System (IMI)" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/imi/">The Internal Market Information System (IMI)</a></h3>
   <p>Sigurni višejezični online alat koji olakšava razmjenu informacija između javnih tijela u provedbi prava EU unutarnjeg tržišta.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://ec.europa.eu/internal_market/imi-net/index_en.htm" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="znanost-u-prolazu" data-ways="learn join" data-domains="drustvo" data-kind="community" data-region="croatia">
   <img src="/img/78a2e0353e53ca513749367343ffb680.jpg" alt="Znanost u prolazu" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/znanost-u-prolazu/">Znanost u prolazu</a></h3>
   <p>Inicijativa za promociju žena u znanosti koja ističe i podržava doprinos žena u znanstvenim područjima kroz javne događaje i komunikaciju.</p>
-  
+  <p><small>Inicijativa</small></p>
   <p><a href="https://znanostuprolazu.com.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="udruga-penkala" data-ways="learn join" data-domains="drustvo" data-kind="organisation" data-region="croatia">
   <img src="/img/6548967b4367f092d0888dc0e58b6b25.jpg" alt="Udruga Penkala" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/udruga-penkala/">Udruga Penkala</a></h3>
   <p>Udruga za popularizaciju znanosti koja djeluje kao spona između znanstvene zajednice i šire javnosti kroz interaktivne projekte i edukativne aktivnosti.</p>
-  
+  <p><small>Organizacija</small></p>
   <p><a href="https://udruga-penkala.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="zg-legalbot" data-ways="inform" data-domains="pravo" data-kind="tool" data-region="zagreb">
   <img src="/static/og-default.png" alt="ZG LegalBot" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/zg-legalbot/">ZG LegalBot</a></h3>
   <p>Pretraživač propisa i akata iz Službenog glasnika Grada Zagreba.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://sggz.augument.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="mrezapoint" data-ways="inform" data-domains="drustvo" data-kind="tool" data-region="zagreb">
   <img src="/img/874545b735d7db34aedb241c6ca3f114.jpg" alt="Mrežapoint" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/mrezapoint/">Mrežapoint</a></h3>
   <p>Mrežna informativna točka Mreže mladih Hrvatske za mlade u Zagrebu.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://mrezapoint.mmh.hr/" rel="noopener">Otvori stranicu ↗</a></p>
   
-</article><article class="card">
+</article><article class="card" data-id="zagreen" data-ways="inform" data-domains="okolis prostor" data-kind="tool" data-region="zagreb">
   <img src="/img/9a8a55541c4bded9d6c7b3025de36b21.jpg" alt="ZaGreen" loading="lazy" width="1200" height="750">
   <h3><a href="/izvori/zagreen/">ZaGreen</a></h3>
   <p>Karta toplinskih otoka i zelenila u Zagrebu.</p>
-  
+  <p><small>Alat</small></p>
   <p><a href="https://zagreen.listlabs.net/" rel="noopener">Otvori stranicu ↗</a></p>
   
 </article>
+      </div>
+    </section>
   </div>
-</section>
+</div>
+<script type="module" src="/static/filter.js"></script>
 
   </main>
   <footer class="container" data-pagefind-ignore>

@@ -47,4 +47,24 @@ nav .menu-mobile ul {
   box-shadow: var(--pico-card-box-shadow);
 }
 nav .menu-mobile ul li { padding: .4rem 0; }
-#search { margin-bottom: 2rem; }
+
+/* Home page filters (static/filter.js) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.want { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: 1rem; }
+#want { background: none; border: 0; padding: 0; width: auto; font: inherit; color: var(--pico-primary); text-decoration: underline; display: inline; }
+#want-pause { width: auto; display: inline; font-size: .85rem; padding: .1rem .5rem; margin-left: .5rem; background: none; color: var(--pico-secondary); border: 1px solid var(--pico-muted-border-color); }
+.ways { min-width: 0; max-width: 100%; display: flex; gap: .5rem; border: 0; padding: 0; overflow-x: auto; white-space: nowrap; }
+.ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ways label { border: 1px solid var(--pico-muted-border-color); border-radius: 999px; padding: .25rem .9rem; margin: 0; cursor: pointer; }
+.ways input:checked + label { background: var(--pico-primary-background); border-color: var(--pico-primary-background); color: #fff; }
+.ways input:focus-visible + label { outline: 3px solid var(--pico-primary); outline-offset: 2px; }
+#filter-toggle { width: auto; margin-bottom: 1rem; }
+#filter-panel fieldset label { display: block; }
+#note-hits-box h2 { font-size: 1rem; }
+@media (min-width: 1024px) {
+  #catalog-layout { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
+  #filter-panel { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  #filter-toggle { display: none; }
+  .js #filter-panel[hidden] { display: block !important; }
+  .ways { flex-wrap: wrap; overflow-x: visible; white-space: normal; }
+}

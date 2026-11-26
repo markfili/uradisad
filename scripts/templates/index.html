@@ -1,28 +1,59 @@
 {% extends "base.html" %}
-{% block head %}
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
-  <script src="/pagefind/pagefind-ui.js"></script>
-{% endblock %}
 {% block content %}
 <h1>{{ site_name }}</h1>
 <p>Imenik hrvatskih organizacija, alata i izvora za građanski aktivizam.</p>
-<div id="search" data-pagefind-ignore></div>
-<script>
-  window.addEventListener("DOMContentLoaded", function () {
-    if (window.PagefindUI) new PagefindUI({ element: "#search", showImages: false });
-  });
-</script>
-{% if latest %}
-<section data-pagefind-ignore>
-  <h2>Iz bilježaka</h2>
-  {% for n in latest %}{% include "_note_card.html" %}{% endfor %}
-  <p><a href="/biljeske/">Sve bilješke</a></p>
-</section>
-{% endif %}
-<section data-pagefind-ignore>
-  <h2>Katalog</h2>
-  <div class="grid-cards">
-    {% for l in listings %}{% include "_listing_card.html" %}{% endfor %}
+<div id="filters" hidden data-pagefind-ignore>
+  {% set voices = [] %}{% for w in ways %}{% set _ = voices.append({"id": w.id, "headline": w.headline, "firstPerson": w.first_person}) %}{% endfor %}
+  <p class="want"><span id="want-prefix">Želim </span><button type="button" id="want" data-voices='{{ voices | tojson }}'>{{ ways[0].headline }}</button> <button type="button" id="want-pause">Zaustavi promjenu teksta</button></p>
+  <input type="search" id="q" aria-label="Pretraži katalog" placeholder="Pretraži katalog">
+  <p id="search-status" role="status"></p>
+  <div id="note-hits-box" hidden>
+    <h2>Također u bilješkama</h2>
+    <ul id="note-hits"></ul>
   </div>
-</section>
+  <fieldset class="ways">
+    <legend class="sr-only">Želim</legend>
+    <input type="radio" name="zelim" id="zelim-all" value="" checked><label for="zelim-all">Sve</label>
+    {% for w in ways %}<input type="radio" name="zelim" id="zelim-{{ w.id }}" value="{{ w.id }}"><label for="zelim-{{ w.id }}">{{ w.chip }}</label>
+    {% endfor %}
+  </fieldset>
+  <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filteri <span id="filter-count"></span></button>
+</div>
+<div id="catalog-layout">
+  <aside id="filter-panel" hidden data-pagefind-ignore>
+    <fieldset>
+      <legend>Tema</legend>
+      {% for d in domains %}<label><input type="checkbox" name="tema" value="{{ d.id }}"> {{ d.name }}</label>
+      {% endfor %}
+    </fieldset>
+    <fieldset>
+      <legend>Vrsta</legend>
+      {% for k in kinds %}<label><input type="checkbox" name="vrsta" value="{{ k.id }}"> {{ k.name }}</label>
+      {% endfor %}
+    </fieldset>
+    <fieldset>
+      <legend>Mjesto</legend>
+      {% for r in regions %}<label><input type="checkbox" name="mjesto" value="{{ r.id }}"> {{ r.name }}</label>
+      {% endfor %}
+    </fieldset>
+  </aside>
+  <div id="catalog-main">
+    <p id="result-count" role="status"></p>
+    <p id="no-results" role="status" hidden>Nema rezultata. <button type="button" id="clear">Očisti filtre</button></p>
+    {% if latest %}
+    <section data-pagefind-ignore>
+      <h2>Iz bilježaka</h2>
+      {% for n in latest %}{% include "_note_card.html" %}{% endfor %}
+      <p><a href="/biljeske/">Sve bilješke</a></p>
+    </section>
+    {% endif %}
+    <section data-pagefind-ignore>
+      <h2>Katalog</h2>
+      <div class="grid-cards">
+        {% for l in listings %}{% include "_listing_card.html" %}{% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+<script type="module" src="/static/filter.js"></script>
 {% endblock %}

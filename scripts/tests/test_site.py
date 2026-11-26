@@ -26,7 +26,7 @@ def test_expected_files(out):
     for f in ["index.html", "izvori/alpha/index.html", "biljeske/index.html",
               "biljeske/meetup-1/index.html", "privatnost/index.html", "o-projektu/index.html",
               "404.html", "sitemap.xml", "robots.txt", "static/pico.min.css",
-              "static/site.css", "static/og-default.png", "img/aaaa.jpg"]:
+              "static/site.css", "static/filter.js", "static/og-default.png", "img/aaaa.jpg"]:
         assert (out / f).is_file(), f
 
 
@@ -56,7 +56,7 @@ def test_listing_page_seen_at_and_default_image(out):
 def test_home_has_notes_block(out):
     html = (out / "index.html").read_text()
     assert "Iz bilježaka" in html
-    assert 'id="search"' in html
+    assert 'id="q"' in html
 
 
 def test_no_notes(catalog, tmp_path):
@@ -117,6 +117,46 @@ def test_listing_page_taxonomy_and_checked(out):
     assert "Alat" in html and "Hrvatska" in html
     assert "Provjereno: 20. studenoga 2026." in html
     beta = (out / "izvori/beta/index.html").read_text()
-    assert "Promet i mobilnost, Novac i tvrtke" in beta
-    assert "Izgradi nešto, Prati odluke i novac" in beta
+    assert "Promet i mobilnost</a>, <a" in beta and "Novac i tvrtke</a>" in beta
+    assert "Izgradi nešto</a>, <a" in beta and "Prati odluke i novac</a>" in beta
     assert "Provjereno" not in beta
+
+
+def test_home_cards_carry_data_attributes(out):
+    html = (out / "index.html").read_text()
+    assert ('<article class="card" data-id="beta" data-ways="build watch" '
+            'data-domains="promet novac" data-kind="data" data-region="zagreb">') in html
+
+
+def test_home_filter_structure(out):
+    html = (out / "index.html").read_text()
+    assert '<div id="filters" hidden data-pagefind-ignore>' in html
+    assert '<aside id="filter-panel" hidden data-pagefind-ignore>' in html
+    assert "pagefind-ui" not in html and "PagefindUI" not in html
+    assert '<script type="module" src="/static/filter.js"></script>' in html
+
+
+def test_home_panel_and_chips_in_file_order(out):
+    html = (out / "index.html").read_text()
+    for first, second in (('value="novac"', 'value="promet"'), ('value="data"', 'value="tool"'),
+                          ('value="zagreb"', 'value="croatia"'),
+                          ('value="watch"', 'value="build"')):
+        assert html.index(first) < html.index(second)
+    assert 'name="tema"' in html and 'name="vrsta"' in html and 'name="mjesto"' in html
+    assert html.count('name="zelim"') == 3  # Sve + 2 fixture ways
+
+
+def test_home_voices_in_file_order(out):
+    import json
+    html = (out / "index.html").read_text()
+    raw = re.search(r"id=\"want\" data-voices='([^']*)'", html).group(1)
+    voices = json.loads(raw)
+    assert [v["id"] for v in voices] == ["watch", "build"]
+    assert voices[0] == {"id": "watch", "headline": "pratiti odluke i novac",
+                         "firstPerson": "Pratim odluke i novac"}
+
+
+def test_listing_page_links_domains_and_ways(out):
+    html = (out / "izvori/alpha/index.html").read_text()
+    assert 'href="/?tema=novac"' in html
+    assert 'href="/?zelim=watch"' in html
