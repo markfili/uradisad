@@ -111,50 +111,59 @@ async function main() {
 main();
 EOL
 
-# Install Puppeteer in the temp directory
-echo "Installing Puppeteer (this may take a moment)..."
-cd $TEMP_DIR
-npm init -y > /dev/null
-npm install puppeteer > /dev/null
+# Puppeteer is installed only when there is something to capture.
+puppeteer_ready=false
+ensure_puppeteer() {
+  $puppeteer_ready && return
+  echo "Installing Puppeteer (this may take a moment)..."
+  (cd $TEMP_DIR && npm init -y > /dev/null && npm install puppeteer > /dev/null)
+  puppeteer_ready=true
+}
 
-# Create a mapping file
+# Create a mapping file (repo-relative paths, no timestamp, so reruns don't diff)
 echo "# URL -> Screenshot Mapping" > "$URL_MAPPING"
-echo "# Generated on $(date)" >> "$URL_MAPPING"
 echo "-----------------------------------" >> "$URL_MAPPING"
 
-# Extract all URLs from the JSON file (URL-keyed object format)
+# Each line: URL<TAB>image. The image name comes from og_metadata.json
+# (md5 of `echo "$url"`, see fetch_og_data.sh); fall back to the same hash.
 echo "Reading URLs from $METADATA_FILE..."
-urls_raw=$(jq -r 'keys[]' $METADATA_FILE)
-urls=($(echo $urls_raw | tr "\n" "\n"))
-
-# Process each URL
-for url in "${urls[@]}"; do
-  # Skip empty URLs
+captured=0
+skipped=0
+failed=0
+while IFS=$'\t' read -r url image; do
   if [[ -z $url || $url == "null" ]]; then
     echo "Skipping empty URL"
     continue
   fi
+  [[ -z $image || $image == "null" ]] && image="$(echo "$url" | md5).jpg"
+  filename="${OUTPUT_DIR}/${image}"
+  relpath="assets/screenshots/${image}"
 
-  # Create a hash of the URL for the filename
-  hash=$(echo $url | md5)
-  filename="${OUTPUT_DIR}/${hash}.jpg"
+  # Cached: never re-capture an existing screenshot.
+  if [[ -f "$filename" ]]; then
+    echo "$url -> $relpath" >> "$URL_MAPPING"
+    skipped=$((skipped + 1))
+    continue
+  fi
 
   echo "Processing $url"
-
-  # Capture screenshot
+  ensure_puppeteer
   node $TEMP_DIR/capture.js "$url" "$filename" $VIEWPORT_WIDTH $VIEWPORT_HEIGHT $TIMEOUT
 
-  # Check if screenshot was captured successfully
   if [[ -f "$filename" ]]; then
-    echo "$url -> $filename" >> "$URL_MAPPING"
+    echo "$url -> $relpath" >> "$URL_MAPPING"
     echo "✅ Screenshot saved for $url"
+    captured=$((captured + 1))
   else
     echo "❌ Failed to capture screenshot for $url"
+    failed=$((failed + 1))
   fi
 
   # Add a small delay between captures
   sleep 1
-done
+done < <(jq -r 'to_entries[] | "\(.key)\t\(.value.image // "")"' "$METADATA_FILE")
+
+echo "Captured: $captured, already cached: $skipped, failed: $failed"
 
 # Clean up
 echo "Cleaning up temporary files..."
