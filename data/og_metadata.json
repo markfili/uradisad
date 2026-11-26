@@ -13,13 +13,6 @@
     "image_og": "https://popravi.to/cobrands/fixmystreet/images/fms-og_image.jpg",
     "site_name": "Popravi.to"
   },
-  "https://pmpc.hr/": {
-    "title": "Public Money Public Code",
-    "description": "Inicijativa FSFE, promovirana od strane HrOpen u Hrvatskoj",
-    "image": "428611a9d1e9c20936d71d7527ce24f7.jpg",
-    "image_og": "",
-    "site_name": "Public Money Public Code"
-  },
   "https://codeforcroatia.org/": {
     "title": "Code for Croatia",
     "description": "Otvoreni diskurs o otvorenim stvarima - #opendata, #opengov, #opensource, #otvorenipodaci, #otvorenavlada, #otvorenikod, #DIY, #hakeri, #haktivisti. Pridruži se globalnom pokretu dizajnera, programera i haktivista koji stvaraju pozitivne društvene promjene!",
@@ -108,13 +101,6 @@
     "title": "",
     "description": "",
     "image": "37885d6e8557ea65e5e11405e0627f57.jpg",
-    "image_og": "",
-    "site_name": ""
-  },
-  "https://zet-info.com/": {
-    "title": "ZET info",
-    "description": "ZET info",
-    "image": "1327690b2765f2f44ef406fbfba97e0b.jpg",
     "image_og": "",
     "site_name": ""
   },
@@ -347,6 +333,13 @@
     "description": "",
     "image": "fbb94d1ce9d64f2722448b25fa70ac10.jpg",
     "image_og": "",
+    "site_name": ""
+  },
+  "https://publiccode.eu/hr/": {
+    "title": "Public Money, Public Code",
+    "description": "Javni novac, javni kôd (eng. Public money, public code) - kampanja za objavu javno financiranog softvera kao slobodnog softvera",
+    "image": "351704221f4c7d8174903977a635029e.jpg",
+    "image_og": "https://publiccode.eu/img/share-graphics/why.png",
     "site_name": ""
   }
 }

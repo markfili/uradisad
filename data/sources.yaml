@@ -43,6 +43,7 @@ sources:
       - novac
     ways:
       - watch
+    checked: 2026-11-26
   - id: detektor-imovine
     title: Detektor imovine
     url: https://www.detektorimovine.hr/
@@ -193,24 +194,25 @@ sources:
     checked: 2026-11-26
   - id: public-money-public-code
     title: Public Money Public Code
-    url: https://pmpc.hr/
+    url: https://publiccode.eu/hr/
     by:
-      name: HrOpen / FSFE
+      name: FSFE
       url: https://fsfe.org/
-    description: Hrvatska kampanja inicijative Free Software Foundation Europe koja zagovara da javno financirani softver bude objavljen kao otvoreni kod.
+    description: Kampanja FSFE-a Public Money, Public Code, na hrvatskom, koja traži da javno financiran softver bude objavljen kao slobodan.
     kind: organisation
     region: croatia
     domains:
       - digitalno
     ways:
       - join
+    checked: 2026-11-26
   - id: code-for-croatia
     title: Code For Croatia
     url: https://codeforcroatia.org/
     by:
       name: Code For Croatia zajednica
       url: https://codeforcroatia.org/
-    description: Zajednica dizajnera, programera i haktivista koji stvaraju digitalne alate i rješenja za pozitivne društvene promjene u Hrvatskoj.
+    description: Zajednica dizajnera, programera i haktivista koja raspravlja o otvorenim podacima i kodu te radi na projektima za društvenu korist.
     kind: community
     region: croatia
     domains:
@@ -218,13 +220,14 @@ sources:
     ways:
       - join
       - build
+    checked: 2026-11-26
   - id: slobodna-domena
     title: Slobodna Domena
     url: https://slobodnadomena.hr/
     by:
       name: Slobodna Domena zadruga
       url: https://slobodnadomena.hr/
-    description: Zadruga za otvoreni kod i dizajn koja razvija digitalna rješenja za organizacije civilnog društva i javni sektor.
+    description: Zadruga za otvoreni kod i dizajn koja okuplja dizajnere i programere te razvija digitalna rješenja za civilni i javni sektor.
     kind: organisation
     region: croatia
     domains:
@@ -232,6 +235,7 @@ sources:
     ways:
       - build
       - join
+    checked: 2026-11-26
   - id: popravi-to
     title: Popravi.to
     url: https://popravi.to/
@@ -251,13 +255,14 @@ sources:
     by:
       name: SRCE - Sveučilišni računski centar
       url: https://www.srce.unizg.hr/
-    description: Zajednička platforma za razmjenu otvorenog programskog koda akademske i znanstvene zajednice Republike Hrvatske.
+    description: Platforma akademske i znanstvene zajednice za razmjenu otvorenog koda, s GitLab repozitorijima, wikijem i katalogom projekata.
     kind: tool
     region: croatia
     domains:
       - digitalno
     ways:
       - build
+    checked: 2026-11-26
   - id: srce-alati
     title: Handy tools for developers by SRCE
     url: https://it-tool.opencode.hr/
@@ -265,13 +270,14 @@ sources:
       name: SRCE - Sveučilišni računski centar
       url: https://www.srce.unizg.hr/
     organizer: SRCE
-    description: Kolekcija korisnih web alata za programere dostupnih putem SRCE-ove OpenCode platforme.
+    description: Zbirka besplatnih web alata otvorenog koda za programere i IT stručnjake, dostupna na SRCE-ovoj platformi OpenCode.
     kind: tool
     region: croatia
     domains:
       - digitalno
     ways:
       - build
+    checked: 2026-11-26
   - id: srce
     title: SRCE
     url: https://www.srce.unizg.hr/
@@ -285,6 +291,7 @@ sources:
       - digitalno
     ways:
       - learn
+    checked: 2026-11-26
   - id: hoodica-myth-code
     title: Hoodica / Myth Code
     url: https://myth-code.com/
@@ -306,7 +313,7 @@ sources:
       name: Grad Zagreb
       url: https://www.zagreb.hr/
     organizer: Grad Zagreb
-    description: Smart City HUB Grada Zagreba koji povezuje podatke i usluge gradskih platformi, ustanova i trgovačkih društava u vlasništvu Grada.
+    description: Smart City HUB Grada Zagreba koji povezuje različite podatkovne platforme i kanale s ustanovama i trgovačkim društvima Grada.
     kind: tool
     region: zagreb
     domains:
@@ -315,6 +322,7 @@ sources:
     ways:
       - inform
       - build
+    checked: 2026-11-26
   - id: grad-zagreb-geoportal
     title: Grad Zagreb Geoportal
     url: https://geoportal.zagreb.hr/
@@ -421,18 +429,6 @@ sources:
     socials:
       facebook: https://web.facebook.com/sindikatbiciklista
     checked: 2026-11-26
-  - id: zet-info
-    title: ZET Info
-    url: https://zet-info.com/
-    by:
-      name: Neformalni autor
-    description: Neformalni portal s informacijama o rasporedu i kašnjenjima ZET-a (Zagrebački električni tramvaj) u stvarnom vremenu.
-    kind: tool
-    region: zagreb
-    domains:
-      - promet
-    ways:
-      - inform
   - id: nacionalna-pristupna-tocka
     title: Nacionalna Pristupna Točka
     url: https://www.promet-info.hr/
@@ -615,7 +611,7 @@ sources:
     by:
       name: Europska komisija
       url: https://commission.europa.eu/
-    description: Prvo regulatorno pravno okvir na svijetu za umjetnu inteligenciju koje adresira rizike AI sustava prema razini rizika.
+    description: Stranica Europske komisije o Aktu o umjetnoj inteligenciji, pravnom okviru EU-a koji uređuje UI sustave prema razini rizika.
     kind: reading
     region: eu
     domains:
@@ -623,19 +619,21 @@ sources:
       - pravo
     ways:
       - learn
+    checked: 2026-11-26
   - id: datareportal
     title: DataReportal
     url: https://datareportal.com/
     by:
       name: Kepios
       url: https://kepios.com/
-    description: Platforma s tisućama besplatnih izvještaja i globalnih statističkih podataka o korištenju interneta, društvenih mreža i digitalnih usluga.
+    description: Zbirka besplatnih izvještaja i statistika o korištenju interneta, mobilnih uređaja, društvenih mreža i e-trgovine u svijetu.
     kind: data
     region: eu
     domains:
       - digitalno
     ways:
-      - build
+      - inform
+    checked: 2026-11-26
   - id: imi
     title: The Internal Market Information System (IMI)
     url: https://ec.europa.eu/internal_market/imi-net/index_en.htm

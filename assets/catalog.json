@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T18:50:23Z",
+  "generatedAt": "2026-11-26T18:59:58Z",
   "domains": [
     {
       "id": "vlast",
@@ -216,6 +216,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
@@ -463,12 +464,12 @@
     },
     {
       "id": "public-money-public-code",
-      "url": "https://pmpc.hr/",
+      "url": "https://publiccode.eu/hr/",
       "title": "Public Money Public Code",
-      "description": "Hrvatska kampanja inicijative Free Software Foundation Europe koja zagovara da javno financirani softver bude objavljen kao otvoreni kod.",
-      "image": "428611a9d1e9c20936d71d7527ce24f7.jpg",
-      "image_og": "",
-      "site_name": "Public Money Public Code",
+      "description": "Kampanja FSFE-a Public Money, Public Code, na hrvatskom, koja traži da javno financiran softver bude objavljen kao slobodan.",
+      "image": "351704221f4c7d8174903977a635029e.jpg",
+      "image_og": "https://publiccode.eu/img/share-graphics/why.png",
+      "site_name": "",
       "domains": [
         "digitalno"
       ],
@@ -477,8 +478,9 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
-        "name": "HrOpen / FSFE",
+        "name": "FSFE",
         "url": "https://fsfe.org/"
       },
       "seenAt": []
@@ -487,7 +489,7 @@
       "id": "code-for-croatia",
       "url": "https://codeforcroatia.org/",
       "title": "Code For Croatia",
-      "description": "Zajednica dizajnera, programera i haktivista koji stvaraju digitalne alate i rješenja za pozitivne društvene promjene u Hrvatskoj.",
+      "description": "Zajednica dizajnera, programera i haktivista koja raspravlja o otvorenim podacima i kodu te radi na projektima za društvenu korist.",
       "image": "6fb972c98dcc77893170a3739f8c6afd.jpg",
       "image_og": "https://codeforcroatia.org/uploads/default/original/1X/4c096930da7588fe0ab3110ce38fadcd3fe95987.png",
       "site_name": "Code for Croatia",
@@ -500,6 +502,7 @@
       ],
       "kind": "community",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Code For Croatia zajednica",
         "url": "https://codeforcroatia.org/"
@@ -510,7 +513,7 @@
       "id": "slobodna-domena",
       "url": "https://slobodnadomena.hr/",
       "title": "Slobodna Domena",
-      "description": "Zadruga za otvoreni kod i dizajn koja razvija digitalna rješenja za organizacije civilnog društva i javni sektor.",
+      "description": "Zadruga za otvoreni kod i dizajn koja okuplja dizajnere i programere te razvija digitalna rješenja za civilni i javni sektor.",
       "image": "42d686d651a26dfe8a1805eee8efa832.jpg",
       "image_og": "",
       "site_name": "",
@@ -523,6 +526,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Slobodna Domena zadruga",
         "url": "https://slobodnadomena.hr/"
@@ -555,7 +559,7 @@
       "id": "srce-opencode",
       "url": "https://opencode.hr/",
       "title": "OpenCode by SRCE",
-      "description": "Zajednička platforma za razmjenu otvorenog programskog koda akademske i znanstvene zajednice Republike Hrvatske.",
+      "description": "Platforma akademske i znanstvene zajednice za razmjenu otvorenog koda, s GitLab repozitorijima, wikijem i katalogom projekata.",
       "image": "603ae1e9830ced9352b98c1a43ac10a5.jpg",
       "image_og": "",
       "site_name": "",
@@ -567,6 +571,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "SRCE - Sveučilišni računski centar",
         "url": "https://www.srce.unizg.hr/"
@@ -577,7 +582,7 @@
       "id": "srce-alati",
       "url": "https://it-tool.opencode.hr/",
       "title": "Handy tools for developers by SRCE",
-      "description": "Kolekcija korisnih web alata za programere dostupnih putem SRCE-ove OpenCode platforme.",
+      "description": "Zbirka besplatnih web alata otvorenog koda za programere i IT stručnjake, dostupna na SRCE-ovoj platformi OpenCode.",
       "image": "2311f7bb954ed7952e02a05739b781f4.jpg",
       "image_og": "https://it-tools.tech/banner.png?v=2",
       "site_name": "",
@@ -589,6 +594,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "SRCE - Sveučilišni računski centar",
         "url": "https://www.srce.unizg.hr/"
@@ -612,6 +618,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "SRCE - Sveučilišni računski centar",
         "url": "https://www.srce.unizg.hr/"
@@ -645,7 +652,7 @@
       "id": "zagreb-smart-city",
       "url": "https://smart.zagreb.hr/",
       "title": "Zagreb Smart City",
-      "description": "Smart City HUB Grada Zagreba koji povezuje podatke i usluge gradskih platformi, ustanova i trgovačkih društava u vlasništvu Grada.",
+      "description": "Smart City HUB Grada Zagreba koji povezuje različite podatkovne platforme i kanale s ustanovama i trgovačkim društvima Grada.",
       "image": "a7a1eeff922bc0de480f65909342f6f5.jpg",
       "image_og": "https://www.arcgis.com/sharing/rest/content/items/990a3b51cb20450d923b8996c5567308/resources/grb.png",
       "site_name": "",
@@ -659,6 +666,7 @@
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "Grad Zagreb",
         "url": "https://www.zagreb.hr/"
@@ -833,27 +841,6 @@
       },
       "socials": {
         "facebook": "https://web.facebook.com/sindikatbiciklista"
-      },
-      "seenAt": []
-    },
-    {
-      "id": "zet-info",
-      "url": "https://zet-info.com/",
-      "title": "ZET Info",
-      "description": "Neformalni portal s informacijama o rasporedu i kašnjenjima ZET-a (Zagrebački električni tramvaj) u stvarnom vremenu.",
-      "image": "1327690b2765f2f44ef406fbfba97e0b.jpg",
-      "image_og": "",
-      "site_name": "",
-      "domains": [
-        "promet"
-      ],
-      "ways": [
-        "inform"
-      ],
-      "kind": "tool",
-      "region": "zagreb",
-      "by": {
-        "name": "Neformalni autor"
       },
       "seenAt": []
     },
@@ -1145,7 +1132,7 @@
       "id": "eu-ai-act",
       "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
       "title": "EU AI Act",
-      "description": "Prvo regulatorno pravno okvir na svijetu za umjetnu inteligenciju koje adresira rizike AI sustava prema razini rizika.",
+      "description": "Stranica Europske komisije o Aktu o umjetnoj inteligenciji, pravnom okviru EU-a koji uređuje UI sustave prema razini rizika.",
       "image": "72e79a7e55ba86b60b26e3cfcfba59e7.jpg",
       "image_og": "",
       "site_name": "Shaping Europe’s digital future",
@@ -1158,6 +1145,7 @@
       ],
       "kind": "reading",
       "region": "eu",
+      "checked": "2026-11-26",
       "by": {
         "name": "Europska komisija",
         "url": "https://commission.europa.eu/"
@@ -1168,7 +1156,7 @@
       "id": "datareportal",
       "url": "https://datareportal.com/",
       "title": "DataReportal",
-      "description": "Platforma s tisućama besplatnih izvještaja i globalnih statističkih podataka o korištenju interneta, društvenih mreža i digitalnih usluga.",
+      "description": "Zbirka besplatnih izvještaja i statistika o korištenju interneta, mobilnih uređaja, društvenih mreža i e-trgovine u svijetu.",
       "image": "bc50de65f7ee5b8453d1bf83cc8b6efd.jpg",
       "image_og": "http://static1.squarespace.com/static/5b79011d266c077298791201/t/620dbe2f547ffc3c39ca67d3/1645067823170/DataReportal+Social+Sharing+Image+02.png?format=1500w",
       "site_name": "DataReportal – Global Digital Insights",
@@ -1176,10 +1164,11 @@
         "digitalno"
       ],
       "ways": [
-        "build"
+        "inform"
       ],
       "kind": "data",
       "region": "eu",
+      "checked": "2026-11-26",
       "by": {
         "name": "Kepios",
         "url": "https://kepios.com/"
