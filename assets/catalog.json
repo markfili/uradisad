@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T18:49:13Z",
+  "generatedAt": "2026-11-26T18:50:23Z",
   "domains": [
     {
       "id": "vlast",
@@ -274,7 +274,7 @@
       "id": "kartografija-otpora",
       "url": "https://www.kartografija-otpora.org/hr/",
       "title": "Kartografija otpora",
-      "description": "Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te njihovih korijena u radničkom organiziranju tridesetih godina.",
+      "description": "Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te radničkog organiziranja prije rata.",
       "image": "fb8f10026d390324a10ecebdb9706a0b.jpg",
       "image_og": "http://www.kartografija-otpora.org/template/fb2.jpg",
       "site_name": "Kartografija otpora",
@@ -286,6 +286,7 @@
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "Kartografija otpora",
         "url": "https://www.kartografija-otpora.org/"
@@ -308,6 +309,7 @@
       ],
       "kind": "organisation",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "Mreža Antifašistkinja Zagreb",
         "url": "https://www.maz.hr/"
@@ -1096,7 +1098,7 @@
       "id": "nema-dima",
       "url": "https://nemadima.hr/",
       "title": "Nema dima",
-      "description": "Interaktivna karta nepušačkih prostora u Hrvatskoj koja pomaže građanima pronaći mjesta slobodna od duhanskog dima.",
+      "description": "Interaktivna karta nepušačkih kafića, barova i restorana u Hrvatskoj, na kojoj korisnici ocjenjuju i predlažu lokale.",
       "image": "e4e9451510a4a5f2e9db08fbda6deb61.jpg",
       "image_og": "https://nemadima.hr/og-image.png",
       "site_name": "Nema dima",
@@ -1108,6 +1110,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "crisp.hr",
         "url": "https://crisp.hr/"
@@ -1118,7 +1121,7 @@
       "id": "centar-za-mirovne-studije",
       "url": "https://www.cms.hr/",
       "title": "Centar za mirovne studije",
-      "description": "Organizacija civilnog društva koja štiti ljudska prava i teži društvenoj promjeni kroz aktivizam, obrazovanje, istraživanje i direktnu podršku marginaliziranim skupinama.",
+      "description": "Organizacija civilnog društva za mir i ljudska prava koja djeluje kroz obrazovanje, istraživanje, zagovaranje i podršku migrantima.",
       "image": "8b7a1be6bac29a9101bcf353ae9c81a4.jpg",
       "image_og": "",
       "site_name": "",
@@ -1131,6 +1134,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Centar za mirovne studije",
         "url": "https://www.cms.hr/"
@@ -1209,7 +1213,7 @@
       "id": "znanost-u-prolazu",
       "url": "https://znanostuprolazu.com.hr/",
       "title": "Znanost u prolazu",
-      "description": "Inicijativa za promociju žena u znanosti koja ističe i podržava doprinos žena u znanstvenim područjima kroz javne događaje i komunikaciju.",
+      "description": "Udruga koja promiče žene u znanosti kroz konferencije i druga javna događanja te povezuje žene koje djeluju u znanosti.",
       "image": "78a2e0353e53ca513749367343ffb680.jpg",
       "image_og": "",
       "site_name": "",
@@ -1220,8 +1224,9 @@
         "learn",
         "join"
       ],
-      "kind": "community",
+      "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Znanost u prolazu",
         "url": "https://znanostuprolazu.com.hr/"
@@ -1232,7 +1237,7 @@
       "id": "udruga-penkala",
       "url": "https://udruga-penkala.hr/",
       "title": "Udruga Penkala",
-      "description": "Udruga za popularizaciju znanosti koja djeluje kao spona između znanstvene zajednice i šire javnosti kroz interaktivne projekte i edukativne aktivnosti.",
+      "description": "Udruga koja okuplja mlade istraživače, studente i tehnologe te vodi projekte poput podcasta, bloga i godišnjeg okupljanja Mutimir.",
       "image": "6548967b4367f092d0888dc0e58b6b25.jpg",
       "image_og": "",
       "site_name": "",
@@ -1245,6 +1250,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Udruga Penkala – Znanstvena spajalica",
         "url": "https://udruga-penkala.hr/"
@@ -1280,7 +1286,7 @@
       "id": "mrezapoint",
       "url": "https://mrezapoint.mmh.hr/",
       "title": "Mrežapoint",
-      "description": "Mrežna informativna točka Mreže mladih Hrvatske za mlade u Zagrebu.",
+      "description": "Info točka Mreže mladih Hrvatske za mlade u Zagrebu s temama upisa, smještaja, stipendija te učeničkog i studentskog rada.",
       "image": "874545b735d7db34aedb241c6ca3f114.jpg",
       "image_og": "",
       "site_name": "",
@@ -1292,6 +1298,7 @@
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "Mreža mladih Hrvatske",
         "url": "https://www.mmh.hr/"

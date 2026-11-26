@@ -79,13 +79,14 @@ sources:
     by:
       name: Kartografija otpora
       url: https://www.kartografija-otpora.org/
-    description: Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te njihovih korijena u radničkom organiziranju tridesetih godina.
+    description: Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te radničkog organiziranja prije rata.
     kind: tool
     region: zagreb
     domains:
       - drustvo
     ways:
       - learn
+    checked: 2026-11-26
   - id: mreza-antifasistkinja-zagreb
     title: Mreža Antifašistkinja Zagreb
     url: https://www.maz.hr/
@@ -101,6 +102,7 @@ sources:
       - join
     socials:
       facebook: https://web.facebook.com/antifamrezazg
+    checked: 2026-11-26
   - id: parlametar
     title: Parlametar
     url: https://parlametar.hr/
@@ -584,20 +586,21 @@ sources:
     by:
       name: crisp.hr
       url: https://crisp.hr/
-    description: Interaktivna karta nepušačkih prostora u Hrvatskoj koja pomaže građanima pronaći mjesta slobodna od duhanskog dima.
+    description: Interaktivna karta nepušačkih kafića, barova i restorana u Hrvatskoj, na kojoj korisnici ocjenjuju i predlažu lokale.
     kind: tool
     region: croatia
     domains:
       - drustvo
     ways:
       - inform
+    checked: 2026-11-26
   - id: centar-za-mirovne-studije
     title: Centar za mirovne studije
     url: https://www.cms.hr/
     by:
       name: Centar za mirovne studije
       url: https://www.cms.hr/
-    description: Organizacija civilnog društva koja štiti ljudska prava i teži društvenoj promjeni kroz aktivizam, obrazovanje, istraživanje i direktnu podršku marginaliziranim skupinama.
+    description: Organizacija civilnog društva za mir i ljudska prava koja djeluje kroz obrazovanje, istraživanje, zagovaranje i podršku migrantima.
     kind: organisation
     region: croatia
     domains:
@@ -605,6 +608,7 @@ sources:
     ways:
       - join
       - learn
+    checked: 2026-11-26
   - id: eu-ai-act
     title: EU AI Act
     url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
@@ -652,21 +656,7 @@ sources:
     by:
       name: Znanost u prolazu
       url: https://znanostuprolazu.com.hr/
-    description: Inicijativa za promociju žena u znanosti koja ističe i podržava doprinos žena u znanstvenim područjima kroz javne događaje i komunikaciju.
-    kind: community
-    region: croatia
-    domains:
-      - drustvo
-    ways:
-      - learn
-      - join
-  - id: udruga-penkala
-    title: Udruga Penkala
-    url: https://udruga-penkala.hr/
-    by:
-      name: Udruga Penkala – Znanstvena spajalica
-      url: https://udruga-penkala.hr/
-    description: Udruga za popularizaciju znanosti koja djeluje kao spona između znanstvene zajednice i šire javnosti kroz interaktivne projekte i edukativne aktivnosti.
+    description: Udruga koja promiče žene u znanosti kroz konferencije i druga javna događanja te povezuje žene koje djeluju u znanosti.
     kind: organisation
     region: croatia
     domains:
@@ -674,6 +664,22 @@ sources:
     ways:
       - learn
       - join
+    checked: 2026-11-26
+  - id: udruga-penkala
+    title: Udruga Penkala
+    url: https://udruga-penkala.hr/
+    by:
+      name: Udruga Penkala – Znanstvena spajalica
+      url: https://udruga-penkala.hr/
+    description: Udruga koja okuplja mlade istraživače, studente i tehnologe te vodi projekte poput podcasta, bloga i godišnjeg okupljanja Mutimir.
+    kind: organisation
+    region: croatia
+    domains:
+      - drustvo
+    ways:
+      - learn
+      - join
+    checked: 2026-11-26
   - id: zg-legalbot
     title: ZG LegalBot
     url: https://sggz.augment.hr/
@@ -694,13 +700,14 @@ sources:
     by:
       name: Mreža mladih Hrvatske
       url: https://www.mmh.hr/
-    description: Mrežna informativna točka Mreže mladih Hrvatske za mlade u Zagrebu.
+    description: Info točka Mreže mladih Hrvatske za mlade u Zagrebu s temama upisa, smještaja, stipendija te učeničkog i studentskog rada.
     kind: tool
     region: zagreb
     domains:
       - drustvo
     ways:
       - inform
+    checked: 2026-11-26
   - id: zagreen
     title: ZaGreen
     url: https://zagreen.listlabs.net/
