@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T17:30:32Z",
+  "generatedAt": "2026-11-26T17:45:51Z",
   "domains": [
     {
       "id": "vlast",
@@ -155,7 +155,7 @@
       "id": "gong",
       "url": "https://gong.hr/",
       "title": "GONG",
-      "description": "Nestranačka udruga građana koja potiče aktivnije sudjelovanje u demokratskim procesima, prati izbore i bori se protiv korupcije.",
+      "description": "Nestranačka udruga građana koja prati izbore i rad vlasti, zagovara sudjelovanje građana i bori se protiv korupcije.",
       "image": "ab15c33bd522a990dd2ee9fc45c3eb2e.jpg",
       "image_og": "https://gong.hr/wp-content/uploads/2022/10/vizual-3_IG-post-2.jpg",
       "site_name": "Gong",
@@ -168,6 +168,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "GONG - Građani organizirano nadgledaju glasanje",
         "url": "https://gong.hr/"
@@ -201,7 +202,7 @@
       "id": "mozaik-veza",
       "url": "https://www.mozaikveza.hr/",
       "title": "Mozaik Veza",
-      "description": "Alat za istraživanje međusobnih veza politički izloženih osoba s pravnim i fizičkim osobama, temeljen na javnim registrima.",
+      "description": "Alat za pregled veza politički izloženih osoba s pravnim i fizičkim osobama, izrađen iz javnih registara.",
       "image": "7771d2a92548a3ab4f7b9af8e7b39415.jpg",
       "image_og": "",
       "site_name": "",
@@ -224,7 +225,7 @@
       "id": "detektor-imovine",
       "url": "https://www.detektorimovine.hr/",
       "title": "Detektor imovine",
-      "description": "Oštrova baza podataka o imovini hrvatskih dužnosnika iz imovinskih kartica, uz istraživanje neprijavljene imovine u zemlji i inozemstvu.",
+      "description": "Baza imovine hrvatskih dužnosnika iz imovinskih kartica, od županijskih predstavnika do saborskih i europskih zastupnika.",
       "image": "5c51ea324ea7ad4828baae5f6058280c.jpg",
       "image_og": "https://files.detektorimovine.hr/static/images/OG_hr.43b34db837e1.jpg",
       "site_name": "",
@@ -237,9 +238,10 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
-        "name": "GONG",
-        "url": "https://gong.hr/"
+        "name": "Oštro - Centar za istraživačko novinarstvo",
+        "url": "https://www.portal-ostro.hr/"
       },
       "seenAt": []
     },
@@ -247,7 +249,7 @@
       "id": "sukob-interesa",
       "url": "https://www.sukobinteresa.hr/",
       "title": "Povjerenstvo za odlučivanje o sukobu interesa",
-      "description": "Službena stranica povjerenstva koje nadzire sukob interesa dužnosnika i vodi registar njihove imovine.",
+      "description": "Službena stranica Povjerenstva za odlučivanje o sukobu interesa, s predajom imovinskih kartica, prijavama i mišljenjima.",
       "image": "a32635d0b84f664eeedf2427ce52f99d.jpg",
       "image_og": "",
       "site_name": "",
@@ -255,10 +257,12 @@
         "vlast"
       ],
       "ways": [
-        "watch"
+        "watch",
+        "request"
       ],
-      "kind": "tool",
+      "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Povjerenstvo za odlučivanje o sukobu interesa",
         "url": "https://www.sukobinteresa.hr/"
@@ -316,7 +320,7 @@
       "id": "parlametar",
       "url": "https://parlametar.hr/",
       "title": "Parlametar",
-      "description": "Alat za praćenje rada Hrvatskog sabora kroz analizu glasanja, transkripata zastupničkih nastupa i statističke preglede.",
+      "description": "Pregled rada Hrvatskog sabora: zastupnici, glasanja, rasprave te odluke i akti, uz tražilicu i statistike.",
       "image": "407893c34c9ce1ee8ddbe3a7aa469ffa.jpg",
       "image_og": "https://cdn.10.parlametar.hr/img/OG.png",
       "site_name": "",
@@ -328,6 +332,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Parlametar tim",
         "url": "https://parlametar.hr/"
@@ -338,7 +343,7 @@
       "id": "portal-otvorenih-podataka",
       "url": "https://data.gov.hr/",
       "title": "Državni Portal Otvorenih Podataka",
-      "description": "Središnji portal za objavu i preuzimanje otvorenih podataka javnih tijela Republike Hrvatske.",
+      "description": "Središnji portal otvorenih podataka javnih tijela Republike Hrvatske, na kojem se skupovi podataka objavljuju i preuzimaju.",
       "image": "0630cc6390273f1bde9fc0277e43b055.jpg",
       "image_og": "",
       "site_name": "",
@@ -352,6 +357,7 @@
       ],
       "kind": "data",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Ministarstvo pravosuđa, uprave i digitalne transformacije",
         "url": "https://mpudt.gov.hr/"
@@ -362,7 +368,7 @@
       "id": "predizborna-obecanja",
       "url": "https://lookerstudio.google.com/u/0/reporting/cab3e2df-5406-4b30-aa84-244d60361a88/page/ssaoD",
       "title": "Praćenje provedbe predizbornih obećanja",
-      "description": "Vizualni pregled napretka u provedbi predizbornih obećanja stranaka na lokalnoj razini.",
+      "description": "Interaktivni izvještaj o provedbi predizbornih obećanja stranaka s lokalnih izbora 2021., s pregledom po strankama.",
       "image": "d491788ce13fefac5e6d575ef49b4505.jpg",
       "image_og": "http://lookerstudio.google.com/reporting/cab3e2df-5406-4b30-aa84-244d60361a88/page/ssaoD/thumbnail?sz=full&feature=opengraph",
       "site_name": "Looker Studio",
@@ -374,6 +380,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
@@ -385,7 +392,7 @@
       "id": "predizborna-obecanja-podaci",
       "url": "https://docs.google.com/spreadsheets/d/1wo_D2bJji_Sbq_tmuvOIlzbSst7Mbl5_TjoB769xVLI/edit?gid=0",
       "title": "Praćenje provedbe predizbornih obećanja (dataset)",
-      "description": "Otvoreni skup podataka koji bilježi provedbu predizbornih obećanja, dostupan za preuzimanje i analizu.",
+      "description": "Tablica s podacima o provedbi predizbornih obećanja stranaka s lokalnih izbora 2021., otvorena za preuzimanje i analizu.",
       "image": "b08aaa6cc8300ceb5a519c824df543a8.jpg",
       "image_og": "https://lh7-us.googleusercontent.com/docs/AHkbwyJfdsy5Ac19j4PUPNXSK2RQVBYJriDZ0nUh_acEC2wn4Vma3XK4M-FBVnwb-rOORzxISOtCm0Nw-WzLIv8w3OREnpj-bPBktydqNYy0od8fSF7sgqrB=w1200-h630-p",
       "site_name": "Google Docs",
@@ -398,6 +405,7 @@
       ],
       "kind": "data",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
@@ -409,7 +417,7 @@
       "id": "izborni-simulator",
       "url": "https://izbornisimulator.azurewebsites.net/",
       "title": "Izborni Simulator",
-      "description": "Simulator koji vizualizira kako bi se rasporedili zastupnički mandati pri različitim izbornim ishodima u Hrvatskom saboru.",
+      "description": "Simulator raspodjele zastupničkih mandata u Hrvatskom saboru za različite izborne ishode.",
       "image": "b6d3f5a066ea5b180c54d4ae7d5d95ea.jpg",
       "image_og": "",
       "site_name": "",
@@ -421,6 +429,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Nepoznat autor"
       },
@@ -430,7 +439,7 @@
       "id": "portal-ostro",
       "url": "https://www.portal-ostro.hr/",
       "title": "Portal Oštro",
-      "description": "Centar za istraživačko novinarstvo u jadranskoj regiji koji objavljuje dubinska istraživanja korupcije, kriminala i zlouporabe vlasti.",
+      "description": "Centar za istraživačko novinarstvo koji objavljuje istraživanja korupcije, kriminala i zlouporabe vlasti.",
       "image": "0f36b7123185c1e7428b55aee5ca1e6d.jpg",
       "image_og": "http://static1.squarespace.com/static/612e31dddf152b00b36fa792/t/612e34982215d32dd7530522/1630418073088/Ostro_SocialSharingLogo.png?format=1500w",
       "site_name": "Oštro Hrvatska",
@@ -442,6 +451,7 @@
       ],
       "kind": "organisation",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "Oštro - Centar za istraživačko novinarstvo",
         "url": "https://www.portal-ostro.hr/"

@@ -5,7 +5,7 @@ sources:
     by:
       name: GONG - Građani organizirano nadgledaju glasanje
       url: https://gong.hr/
-    description: Nestranačka udruga građana koja potiče aktivnije sudjelovanje u demokratskim procesima, prati izbore i bori se protiv korupcije.
+    description: Nestranačka udruga građana koja prati izbore i rad vlasti, zagovara sudjelovanje građana i bori se protiv korupcije.
     kind: organisation
     region: croatia
     domains:
@@ -13,6 +13,7 @@ sources:
     ways:
       - watch
       - learn
+    checked: 2026-11-26
   - id: imamo-pravo-znati
     title: Imamo Pravo Znati
     url: https://imamopravoznati.org/
@@ -33,7 +34,7 @@ sources:
     by:
       name: GONG
       url: https://gong.hr/
-    description: Alat za istraživanje međusobnih veza politički izloženih osoba s pravnim i fizičkim osobama, temeljen na javnim registrima.
+    description: Alat za pregled veza politički izloženih osoba s pravnim i fizičkim osobama, izrađen iz javnih registara.
     kind: tool
     region: croatia
     domains:
@@ -45,9 +46,9 @@ sources:
     title: Detektor imovine
     url: https://www.detektorimovine.hr/
     by:
-      name: GONG
-      url: https://gong.hr/
-    description: Oštrova baza podataka o imovini hrvatskih dužnosnika iz imovinskih kartica, uz istraživanje neprijavljene imovine u zemlji i inozemstvu.
+      name: Oštro - Centar za istraživačko novinarstvo
+      url: https://www.portal-ostro.hr/
+    description: Baza imovine hrvatskih dužnosnika iz imovinskih kartica, od županijskih predstavnika do saborskih i europskih zastupnika.
     kind: tool
     region: croatia
     domains:
@@ -55,19 +56,22 @@ sources:
       - novac
     ways:
       - watch
+    checked: 2026-11-26
   - id: sukob-interesa
     title: Povjerenstvo za odlučivanje o sukobu interesa
     url: https://www.sukobinteresa.hr/
     by:
       name: Povjerenstvo za odlučivanje o sukobu interesa
       url: https://www.sukobinteresa.hr/
-    description: Službena stranica povjerenstva koje nadzire sukob interesa dužnosnika i vodi registar njihove imovine.
-    kind: tool
+    description: Službena stranica Povjerenstva za odlučivanje o sukobu interesa, s predajom imovinskih kartica, prijavama i mišljenjima.
+    kind: organisation
     region: croatia
     domains:
       - vlast
     ways:
       - watch
+      - request
+    checked: 2026-11-26
   - id: kartografija-otpora
     title: Kartografija otpora
     url: https://www.kartografija-otpora.org/hr/
@@ -102,20 +106,21 @@ sources:
     by:
       name: Parlametar tim
       url: https://parlametar.hr/
-    description: Alat za praćenje rada Hrvatskog sabora kroz analizu glasanja, transkripata zastupničkih nastupa i statističke preglede.
+    description: "Pregled rada Hrvatskog sabora: zastupnici, glasanja, rasprave te odluke i akti, uz tražilicu i statistike."
     kind: tool
     region: croatia
     domains:
       - vlast
     ways:
       - watch
+    checked: 2026-11-26
   - id: portal-otvorenih-podataka
     title: Državni Portal Otvorenih Podataka
     url: https://data.gov.hr/
     by:
       name: Ministarstvo pravosuđa, uprave i digitalne transformacije
       url: https://mpudt.gov.hr/
-    description: Središnji portal za objavu i preuzimanje otvorenih podataka javnih tijela Republike Hrvatske.
+    description: Središnji portal otvorenih podataka javnih tijela Republike Hrvatske, na kojem se skupovi podataka objavljuju i preuzimaju.
     kind: data
     region: croatia
     domains:
@@ -124,6 +129,7 @@ sources:
     ways:
       - build
       - inform
+    checked: 2026-11-26
   - id: predizborna-obecanja
     title: Praćenje provedbe predizbornih obećanja
     url: https://lookerstudio.google.com/u/0/reporting/cab3e2df-5406-4b30-aa84-244d60361a88/page/ssaoD
@@ -131,13 +137,14 @@ sources:
       name: GONG
       url: https://gong.hr/
     organizer: Praćenje predizbornih obećanja
-    description: Vizualni pregled napretka u provedbi predizbornih obećanja stranaka na lokalnoj razini.
+    description: Interaktivni izvještaj o provedbi predizbornih obećanja stranaka s lokalnih izbora 2021., s pregledom po strankama.
     kind: tool
     region: croatia
     domains:
       - vlast
     ways:
       - watch
+    checked: 2026-11-26
   - id: predizborna-obecanja-podaci
     title: Praćenje provedbe predizbornih obećanja (dataset)
     url: https://docs.google.com/spreadsheets/d/1wo_D2bJji_Sbq_tmuvOIlzbSst7Mbl5_TjoB769xVLI/edit?gid=0
@@ -145,7 +152,7 @@ sources:
       name: GONG
       url: https://gong.hr/
     organizer: Praćenje predizbornih obećanja
-    description: Otvoreni skup podataka koji bilježi provedbu predizbornih obećanja, dostupan za preuzimanje i analizu.
+    description: Tablica s podacima o provedbi predizbornih obećanja stranaka s lokalnih izbora 2021., otvorena za preuzimanje i analizu.
     kind: data
     region: croatia
     domains:
@@ -153,31 +160,34 @@ sources:
     ways:
       - build
       - watch
+    checked: 2026-11-26
   - id: izborni-simulator
     title: Izborni Simulator
     url: https://izbornisimulator.azurewebsites.net/
     by:
       name: Nepoznat autor
-    description: Simulator koji vizualizira kako bi se rasporedili zastupnički mandati pri različitim izbornim ishodima u Hrvatskom saboru.
+    description: Simulator raspodjele zastupničkih mandata u Hrvatskom saboru za različite izborne ishode.
     kind: tool
     region: croatia
     domains:
       - vlast
     ways:
       - learn
+    checked: 2026-11-26
   - id: portal-ostro
     title: Portal Oštro
     url: https://www.portal-ostro.hr/
     by:
       name: Oštro - Centar za istraživačko novinarstvo
       url: https://www.portal-ostro.hr/
-    description: Centar za istraživačko novinarstvo u jadranskoj regiji koji objavljuje dubinska istraživanja korupcije, kriminala i zlouporabe vlasti.
+    description: Centar za istraživačko novinarstvo koji objavljuje istraživanja korupcije, kriminala i zlouporabe vlasti.
     kind: organisation
     region: croatia
     domains:
       - vlast
     ways:
       - watch
+    checked: 2026-11-26
   - id: public-money-public-code
     title: Public Money Public Code
     url: https://pmpc.hr/
