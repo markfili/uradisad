@@ -6,6 +6,7 @@ import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/data_freshness_banner.dart';
 import 'package:aktivizam/widgets/desktop_layout.dart';
 import 'package:aktivizam/widgets/mobile_layout.dart';
+import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_card.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
 import 'package:aktivizam/widgets/suggest_form.dart';
@@ -61,22 +62,7 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
     super.dispose();
   }
 
-  void _openDetail(BuildContext context, ActivismSource source) {
-    final isDesktop = MediaQuery.sizeOf(context).width >= 1024;
-    if (isDesktop) {
-      showDialog(
-        context: context,
-        builder: (_) => LinkDetailDialog(source: source),
-      );
-    } else {
-      showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (_) => LinkDetailSheet(source: source),
-      );
-    }
-  }
+  void _openDetail(BuildContext context, ActivismSource source) => openSourceDetail(context, source);
 
   void _openSuggest(BuildContext context) {
     final isDesktop = MediaQuery.sizeOf(context).width >= 1024;
@@ -136,6 +122,7 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
                   sources: filtered,
                   crossAxisCount: 3,
                   onTap: (s) => _openDetail(context, s),
+                  header: const NotesTeaser(),
                 ),
               ),
             ],
@@ -172,7 +159,9 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
             sources: filtered,
             crossAxisCount: 1,
             onTap: (s) => _openDetail(context, s),
-            header: const DisclaimerNote(),
+            header: const Column(
+              children: [NotesTeaser(), DisclaimerNote()],
+            ),
           ),
         ),
       ],

@@ -4,6 +4,7 @@ import 'package:aktivizam/data/activism_api.dart';
 import 'package:aktivizam/data/activism_source.dart';
 import 'package:aktivizam/data/activitsm_categories.dart';
 import 'package:aktivizam/data/data_result.dart';
+import 'package:aktivizam/data/note.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -96,6 +97,14 @@ class SourceRepository {
       sources: (json['listings'] as List)
           .map((e) => ActivismSource.fromJson(e as Map<String, dynamic>))
           .toList(),
+      // `series` and `events` are optional so an older v2 file still loads.
+      series: ((json['series'] as List?) ?? const [])
+          .map((e) => Series.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      notes: ((json['events'] as List?) ?? const [])
+          .map((e) => Note.fromJson(e as Map<String, dynamic>))
+          .toList()
+        ..sort((a, b) => b.date.compareTo(a.date)),
       generatedAt: generatedAt is String ? DateTime.tryParse(generatedAt) : null,
       source: source,
     );

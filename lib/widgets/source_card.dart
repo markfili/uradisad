@@ -48,16 +48,28 @@ class SourceGrid extends StatelessWidget {
       );
     }
 
-    return MasonryGridView.count(
-      padding: const EdgeInsets.all(24),
+    final grid = SliverMasonryGrid.count(
       crossAxisCount: crossAxisCount,
       crossAxisSpacing: 20,
       mainAxisSpacing: 20,
-      itemCount: sources.length,
+      childCount: sources.length,
       itemBuilder: (context, index) => SourceGridCard(
         source: sources[index],
         onTap: () => onTap(sources[index]),
       ),
+    );
+    return CustomScrollView(
+      slivers: [
+        if (header != null)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+            sliver: SliverToBoxAdapter(child: header),
+          ),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(24, header == null ? 24 : 4, 24, 24),
+          sliver: grid,
+        ),
+      ],
     );
   }
 }

@@ -354,6 +354,9 @@ mixin _$ActivismSource {
   String? get region;
   Map<String, dynamic>? get socials;
 
+  /// IDs of the notes (`events`) that mention this listing.
+  List<String> get seenAt;
+
   /// Create a copy of ActivismSource
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -389,7 +392,8 @@ mixin _$ActivismSource {
             (identical(other.region, _this.region) ||
                 other.region == _this.region) &&
             const DeepCollectionEquality()
-                .equals(other.socials, _this.socials));
+                .equals(other.socials, _this.socials) &&
+            const DeepCollectionEquality().equals(other.seenAt, _this.seenAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -409,13 +413,14 @@ mixin _$ActivismSource {
         _this.organizer,
         _this.type,
         _this.region,
-        const DeepCollectionEquality().hash(_this.socials));
+        const DeepCollectionEquality().hash(_this.socials),
+        const DeepCollectionEquality().hash(_this.seenAt));
   }
 
   @override
   String toString() {
     final _this = this as ActivismSource;
-    return 'ActivismSource(id: ${_this.id}, image: ${_this.image}, title: ${_this.title}, description: ${_this.description}, link: ${_this.link}, categories: ${_this.categories}, paths: ${_this.paths}, by: ${_this.by}, organizer: ${_this.organizer}, type: ${_this.type}, region: ${_this.region}, socials: ${_this.socials})';
+    return 'ActivismSource(id: ${_this.id}, image: ${_this.image}, title: ${_this.title}, description: ${_this.description}, link: ${_this.link}, categories: ${_this.categories}, paths: ${_this.paths}, by: ${_this.by}, organizer: ${_this.organizer}, type: ${_this.type}, region: ${_this.region}, socials: ${_this.socials}, seenAt: ${_this.seenAt})';
   }
 }
 
@@ -438,7 +443,8 @@ abstract mixin class $ActivismSourceCopyWith<$Res> {
       String? organizer,
       String? type,
       String? region,
-      Map<String, dynamic>? socials});
+      Map<String, dynamic>? socials,
+      List<String> seenAt});
 
   $ActivismSourceAuthorCopyWith<$Res>? get by;
 }
@@ -468,6 +474,7 @@ class _$ActivismSourceCopyWithImpl<$Res>
     Object? type = freezed,
     Object? region = freezed,
     Object? socials = freezed,
+    Object? seenAt = null,
   }) {
     return _then(ActivismSource(
       id: null == id
@@ -518,6 +525,10 @@ class _$ActivismSourceCopyWithImpl<$Res>
           ? _self.socials
           : socials // ignore: cast_nullable_to_non_nullable
               as Map<String, dynamic>?,
+      seenAt: null == seenAt
+          ? _self.seenAt
+          : seenAt // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ));
   }
 
@@ -642,7 +653,8 @@ extension ActivismSourcePatterns on ActivismSource {
             String? organizer,
             String? type,
             String? region,
-            Map<String, dynamic>? socials)?
+            Map<String, dynamic>? socials,
+            List<String> seenAt)?
         $default, {
     required TResult orElse(),
   }) {
@@ -661,7 +673,8 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.organizer,
             _that.type,
             _that.region,
-            _that.socials);
+            _that.socials,
+            _that.seenAt);
       case _:
         return orElse();
     }
@@ -695,7 +708,8 @@ extension ActivismSourcePatterns on ActivismSource {
             String? organizer,
             String? type,
             String? region,
-            Map<String, dynamic>? socials)
+            Map<String, dynamic>? socials,
+            List<String> seenAt)
         $default,
   ) {
     final _that = this;
@@ -713,7 +727,8 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.organizer,
             _that.type,
             _that.region,
-            _that.socials);
+            _that.socials,
+            _that.seenAt);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -746,7 +761,8 @@ extension ActivismSourcePatterns on ActivismSource {
             String? organizer,
             String? type,
             String? region,
-            Map<String, dynamic>? socials)?
+            Map<String, dynamic>? socials,
+            List<String> seenAt)?
         $default,
   ) {
     final _that = this;
@@ -764,7 +780,8 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.organizer,
             _that.type,
             _that.region,
-            _that.socials);
+            _that.socials,
+            _that.seenAt);
       case _:
         return null;
     }
@@ -787,10 +804,12 @@ class _ActivismSource implements ActivismSource {
       this.organizer,
       this.type,
       this.region,
-      Map<String, dynamic>? socials})
+      Map<String, dynamic>? socials,
+      List<String> seenAt = const []})
       : _categories = categories,
         _paths = paths,
-        _socials = socials;
+        _socials = socials,
+        _seenAt = seenAt;
   factory _ActivismSource.fromJson(Map<String, dynamic> json) =>
       _$ActivismSourceFromJson(json);
 
@@ -845,6 +864,18 @@ class _ActivismSource implements ActivismSource {
     return EqualUnmodifiableMapView(value);
   }
 
+  /// IDs of the notes (`events`) that mention this listing.
+  final List<String> _seenAt;
+
+  /// IDs of the notes (`events`) that mention this listing.
+  @override
+  @JsonKey()
+  List<String> get seenAt {
+    if (_seenAt is EqualUnmodifiableListView) return _seenAt;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_seenAt);
+  }
+
   /// Create a copy of ActivismSource
   /// with the given fields replaced by the non-null parameter values.
   @override
@@ -879,7 +910,8 @@ class _ActivismSource implements ActivismSource {
                 other.organizer == organizer) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.region, region) || other.region == region) &&
-            const DeepCollectionEquality().equals(other.socials, _socials));
+            const DeepCollectionEquality().equals(other.socials, _socials) &&
+            const DeepCollectionEquality().equals(other.seenAt, _seenAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -898,12 +930,13 @@ class _ActivismSource implements ActivismSource {
         organizer,
         type,
         region,
-        const DeepCollectionEquality().hash(_socials));
+        const DeepCollectionEquality().hash(_socials),
+        const DeepCollectionEquality().hash(_seenAt));
   }
 
   @override
   String toString() {
-    return 'ActivismSource(id: $id, image: $image, title: $title, description: $description, link: $link, categories: $categories, paths: $paths, by: $by, organizer: $organizer, type: $type, region: $region, socials: $socials)';
+    return 'ActivismSource(id: $id, image: $image, title: $title, description: $description, link: $link, categories: $categories, paths: $paths, by: $by, organizer: $organizer, type: $type, region: $region, socials: $socials, seenAt: $seenAt)';
   }
 }
 
@@ -928,7 +961,8 @@ abstract mixin class _$ActivismSourceCopyWith<$Res>
       String? organizer,
       String? type,
       String? region,
-      Map<String, dynamic>? socials});
+      Map<String, dynamic>? socials,
+      List<String> seenAt});
 
   @override
   $ActivismSourceAuthorCopyWith<$Res>? get by;
@@ -959,6 +993,7 @@ class __$ActivismSourceCopyWithImpl<$Res>
     Object? type = freezed,
     Object? region = freezed,
     Object? socials = freezed,
+    Object? seenAt = null,
   }) {
     return _then(_ActivismSource(
       id: null == id
@@ -1009,6 +1044,10 @@ class __$ActivismSourceCopyWithImpl<$Res>
           ? _self._socials
           : socials // ignore: cast_nullable_to_non_nullable
               as Map<String, dynamic>?,
+      seenAt: null == seenAt
+          ? _self._seenAt
+          : seenAt // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ));
   }
 

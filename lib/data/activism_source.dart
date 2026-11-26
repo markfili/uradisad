@@ -38,6 +38,9 @@ abstract class ActivismSource with _$ActivismSource {
     String? type,
     String? region,
     Map<String, dynamic>? socials,
+
+    /// IDs of the notes (`events`) that mention this listing.
+    @Default([]) List<String> seenAt,
   }) = _ActivismSource;
 
   factory ActivismSource.fromJson(Map<String, dynamic> json) =>

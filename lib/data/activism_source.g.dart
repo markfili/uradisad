@@ -40,6 +40,10 @@ _ActivismSource _$ActivismSourceFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String?,
       region: json['region'] as String?,
       socials: json['socials'] as Map<String, dynamic>?,
+      seenAt: (json['seenAt'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$ActivismSourceToJson(_ActivismSource instance) =>
@@ -56,4 +60,5 @@ Map<String, dynamic> _$ActivismSourceToJson(_ActivismSource instance) =>
       'type': instance.type,
       'region': instance.region,
       'socials': instance.socials,
+      'seenAt': instance.seenAt,
     };

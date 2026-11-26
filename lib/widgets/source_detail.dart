@@ -1,11 +1,30 @@
 import 'package:aktivizam/data/activism_source.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/common.dart';
+import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_card.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+/// Opens [source] as a dialog on desktop widths, or a bottom sheet otherwise.
+void openSourceDetail(BuildContext context, ActivismSource source) {
+  final isDesktop = MediaQuery.sizeOf(context).width >= 1024;
+  if (isDesktop) {
+    showDialog(
+      context: context,
+      builder: (_) => LinkDetailDialog(source: source),
+    );
+  } else {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => LinkDetailSheet(source: source),
+    );
+  }
+}
 
 class LinkDetailSheet extends StatelessWidget {
   final ActivismSource source;
@@ -189,6 +208,8 @@ class LinkDetailBody extends StatelessWidget {
                   ),
                 ),
               ],
+
+              SeenAtSection(source: source),
 
               const SizedBox(height: 24),
 
