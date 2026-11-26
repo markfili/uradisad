@@ -4,7 +4,6 @@ import 'package:aktivizam/data/vocabulary.dart';
 import 'package:aktivizam/providers/filter_provider.dart';
 import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/widgets/want_headline.dart';
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,14 +81,17 @@ void main() {
     await _end(tester);
   });
 
-  testWidgets('the pause button stops and resumes the rotation', (tester) async {
+  testWidgets('keeps one height while the voices rotate', (tester) async {
+    // Narrow enough that the longer voices wrap to a second line.
+    await tester.binding.setSurfaceSize(const Size(200, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await _pump(tester);
-    await tester.tap(find.byTooltip('Zaustavi promjenu teksta'));
-    await tester.pump(const Duration(seconds: 6));
-    expect(find.text('Želim saznati'), findsOneWidget);
-    await tester.tap(find.byTooltip('Nastavi promjenu teksta'));
-    await _step(tester);
-    expect(find.text('Želim pratiti'), findsOneWidget);
+    final heights = <double>{tester.getSize(find.byType(WantHeadline)).height};
+    for (var i = 0; i < 3; i++) {
+      await _step(tester);
+      heights.add(tester.getSize(find.byType(WantHeadline)).height);
+    }
+    expect(heights, hasLength(1));
     await _end(tester);
   });
 

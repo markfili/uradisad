@@ -10,8 +10,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// "Želim" plus a rotating way: every 3 s the underlined part changes to the next
 /// way's headline voice. Tapping it selects the way shown. Rotation pauses
-/// while a way is selected, on hover, focus or press, and via the pause
-/// button; with reduced motion it does not rotate at all.
+/// while a way is selected and on hover, focus or press; with reduced motion
+/// it does not rotate at all. Its height is that of the longest voice, so the
+/// rotation never moves the content below it.
 class WantHeadline extends ConsumerStatefulWidget {
   const WantHeadline({super.key});
 
@@ -25,7 +26,6 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
   bool _hover = false;
   bool _focus = false;
   bool _pressed = false;
-  bool _paused = false;
   int _pressedIndex = 0;
 
   @override
@@ -44,7 +44,7 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
     if (!mounted) return;
     final ways = ref.read(vocabularyProvider)?.ways ?? const [];
     if (ways.isEmpty || MediaQuery.disableAnimationsOf(context)) return;
-    if (ref.read(filterProvider).way != null || _hover || _focus || _pressed || _paused) return;
+    if (ref.read(filterProvider).way != null || _hover || _focus || _pressed) return;
     setState(() => _index = (_index + 1) % ways.length);
   }
 
@@ -88,24 +88,36 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
             onPointerCancel: (_) => _pressed = false,
             child: GestureDetector(
               onTap: () => ref.read(filterProvider.notifier).selectWay(ways[_pressedIndex].id),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                child: Text.rich(
-                  key: ValueKey(text),
-                  TextSpan(
-                    style: style,
-                    children: [
-                      if (!reduced) const TextSpan(text: 'Želim '),
-                      TextSpan(
-                        text: text,
-                        style: const TextStyle(
-                          decoration: TextDecoration.underline,
-                          color: primaryColor,
+              // Reserve the height of the longest voice at this width, so the
+              // layout below does not jump when a voice wraps to more lines.
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final scaler = MediaQuery.textScalerOf(context);
+                  var height = 0.0;
+                  for (final w in ways) {
+                    final painter = TextPainter(
+                      text: _span(reduced ? w.firstPerson : w.headline, reduced, style),
+                      textDirection: TextDirection.ltr,
+                      textScaler: scaler,
+                    )..layout(maxWidth: constraints.maxWidth);
+                    if (painter.height > height) height = painter.height;
+                    painter.dispose();
+                  }
+                  return SizedBox(
+                    height: height,
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.topLeft,
+                          children: [...previous, if (current != null) current],
                         ),
+                        child: Text.rich(key: ValueKey(text), _span(text, reduced, style)),
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                },
               ),
             ),
           ),
@@ -117,20 +129,18 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
       color: Colors.white,
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      child: Row(
-        children: [
-          Expanded(child: Align(alignment: Alignment.centerLeft, child: headline)),
-          if (!reduced && selectedId == null)
-            IconButton(
-              onPressed: () => setState(() => _paused = !_paused),
-              tooltip: _paused ? 'Nastavi promjenu teksta' : 'Zaustavi promjenu teksta',
-              icon: Icon(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
-              color: textSecondary,
-              iconSize: 20,
-              visualDensity: VisualDensity.compact,
-            ),
-        ],
-      ),
+      child: headline,
     );
   }
+
+  static TextSpan _span(String text, bool reduced, TextStyle style) => TextSpan(
+        style: style,
+        children: [
+          if (!reduced) const TextSpan(text: 'Želim '),
+          TextSpan(
+            text: text,
+            style: const TextStyle(decoration: TextDecoration.underline, color: primaryColor),
+          ),
+        ],
+      );
 }

@@ -52,8 +52,6 @@ nav .menu-mobile ul li { padding: .4rem 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .want { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: 1rem; }
 #want { background: none; border: 0; padding: 0; width: auto; font: inherit; color: var(--pico-primary); text-decoration: underline; display: inline; }
-#want-pause { width: auto; display: inline; font-size: 1rem; line-height: 1; padding: .3rem .45rem; margin-left: .5rem; vertical-align: middle; background: none; color: var(--pico-secondary); border: 0; border-radius: 999px; }
-#want-pause:hover { background: var(--pico-muted-border-color); }
 .ways { min-width: 0; max-width: 100%; display: flex; gap: .5rem; border: 0; padding: 0; overflow-x: auto; white-space: nowrap; }
 .ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ways label { border: 1px solid var(--pico-muted-border-color); border-radius: 999px; padding: .25rem .9rem; margin: 0; cursor: pointer; }

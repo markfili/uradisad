@@ -4,7 +4,7 @@
 <p>Imenik hrvatskih organizacija, alata i izvora za građanski aktivizam.</p>
 <div id="filters" hidden data-pagefind-ignore>
   {% set voices = [] %}{% for w in ways %}{% set _ = voices.append({"id": w.id, "headline": w.headline, "firstPerson": w.first_person}) %}{% endfor %}
-  <p class="want"><span id="want-prefix">Želim </span><button type="button" id="want" data-voices='{{ voices | tojson }}'>{{ ways[0].headline }}</button> <button type="button" id="want-pause" aria-label="Zaustavi promjenu teksta" title="Zaustavi promjenu teksta">⏸&#xFE0E;</button></p>
+  <p class="want"><span id="want-prefix">Želim </span><button type="button" id="want" data-voices='{{ voices | tojson }}'>{{ ways[0].headline }}</button></p>
   <input type="search" id="q" aria-label="Pretraži katalog" placeholder="Pretraži katalog">
   <p id="search-status" role="status"></p>
   <div id="note-hits-box" hidden>

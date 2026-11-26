@@ -133,23 +133,35 @@ q.addEventListener("input", () => {
 // ---------- headline ----------
 const headline = (() => {
   const btn = $("#want");
-  const pause = $("#want-pause");
   const prefix = $("#want-prefix");
   const voices = JSON.parse(btn.dataset.voices);
   const mq = matchMedia("(prefers-reduced-motion: reduce)");
-  let idx = 0, userPaused = false, hold = 0, pressIdx = null, tick = null, selected = "";
+  let idx = 0, hold = 0, pressIdx = null, tick = null, selected = "";
+  const line = btn.closest(".want");
+
+  // Reserve the height of the longest voice, so the cards below do not jump
+  // when a voice wraps to another line.
+  const reserve = () => {
+    const reduced = mq.matches;
+    line.style.minHeight = "";
+    let max = 0;
+    for (const v of voices) {
+      btn.textContent = reduced ? v.firstPerson : v.headline;
+      max = Math.max(max, line.offsetHeight);
+    }
+    line.style.minHeight = max + "px";
+  };
 
   const render = () => {
     const v = voices[idx];
     const reduced = mq.matches;
     prefix.hidden = reduced;
-    pause.hidden = reduced || !!selected;
     btn.textContent = reduced ? v.firstPerson : v.headline;
     btn.setAttribute("aria-label", reduced ? v.firstPerson : "Želim " + v.headline);
   };
   const schedule = () => {
     clearTimeout(tick);
-    if (mq.matches || selected || userPaused || hold) return;
+    if (mq.matches || selected || hold) return;
     tick = setTimeout(() => { idx = (idx + 1) % voices.length; render(); schedule(); }, 3000);
   };
   const holdOn = () => { hold++; schedule(); };
@@ -171,17 +183,15 @@ const headline = (() => {
     const r = radios.find((x) => x.value === v.id);
     if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
   });
-  pause.addEventListener("click", () => {
-    userPaused = !userPaused;
-    const label = userPaused ? "Nastavi promjenu teksta" : "Zaustavi promjenu teksta";
-    pause.textContent = userPaused ? "▶\uFE0E" : "⏸\uFE0E";
-    pause.setAttribute("aria-label", label);
-    pause.title = label;
-    schedule();
+  mq.addEventListener("change", () => { reserve(); render(); schedule(); });
+  let resizeTimer = null;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { reserve(); render(); }, 150);
   });
-  mq.addEventListener("change", () => { render(); schedule(); });
 
   return {
+    reserve,
     sync(way) {
       const was = selected;
       selected = way;
@@ -211,6 +221,7 @@ $("#clear").addEventListener("click", () => {
 // ---------- startup ----------
 filters.hidden = false;
 layout.classList.add("js");
+headline.reserve();
 readUrl();
 apply();
 import("/pagefind/pagefind.js")
