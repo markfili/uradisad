@@ -648,7 +648,7 @@ sources:
     by:
       name: Augument
       url: https://augument.hr/
-    description: Pretraživanje i AI chat nad Službenim glasnikom Grada Zagreba (propisi i akti), uz MCP poslužitelj za vlastite alate.
+    description: Pretraživač propisa i akata iz Službenog glasnika Grada Zagreba.
     type: tool
     region: croatia
     categories:
@@ -664,7 +664,7 @@ sources:
     by:
       name: Mreža mladih Hrvatske
       url: https://www.mmh.hr/
-    description: Informativna točka za mlade u Zagrebu, sa sadržajem prilagođenim mladima, od prava i usluga do praktičnih informacija o gradu.
+    description: Mrežna informativna točka Mreže mladih Hrvatske za mlade u Zagrebu.
     type: tool
     region: croatia
     categories:
@@ -678,7 +678,7 @@ sources:
     by:
       name: ListLabs
       url: https://listlabs.net/
-    description: Karta toplinskih otoka Zagreba izrađena iz lidarskih, satelitskih i katastarskih podataka, s pregledom zelenila i ravnih krovova po zgradama.
+    description: Karta toplinskih otoka i zelenila u Zagrebu.
     type: tool
     region: croatia
     categories:

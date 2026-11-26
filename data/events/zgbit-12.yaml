@@ -15,19 +15,22 @@ listings:
       sa stručnom interpretacijom i vodičima za pokretanje posla.
   - id: zg-legalbot
     blurb: >-
-      Propisi i akti iz Službenog glasnika Grada Zagreba, uvijek ažurni, kroz AI
-      chat i MCP poslužitelj (mcp.sggz.augument.hr). Namijenjeno pravnicima,
-      tvrtkama, građanima i gradskim službama.
+      Pokazan je AI chat nad propisima koji je uvijek ažuran, MCP poslužitelj
+      (mcp.sggz.augument.hr) za spajanje s vlastitim alatima i prijava bez
+      lozinke. Namijenjen je pravnicima, tvrtkama, građanima i gradskim službama.
+      Isti tim radi i eulex.ai, predstavljen na WebSummitu 2026.
   - id: mrezapoint
     blurb: >-
-      Mreža mladih Hrvatske predstavila je info točku za mlade u Zagrebu, od
-      praktičnih stvari poput radnog vremena menze naviše, uz poruku da
-      informacije ne smiju biti privilegija.
+      Sadržaj je pisan za mlade i pokriva i praktične stvari poput radnog
+      vremena menze. Poruka predstavljanja: informacije ne smiju biti
+      privilegija.
   - id: zagreen
     blurb: >-
-      Toplinski otoci i valovi iz lidarskih, satelitskih i katastarskih
-      podataka, uz Destination Earth, GeoPortal i GeoHub. Najzeleniji otok u
-      gradu je bolnica Blato, zbog krova i raslinja oko zgrade.
+      Toplinski otoci i valovi izračunati su iz lidarskih, satelitskih i
+      katastarskih podataka, uz Destination Earth, gradski GeoPortal i GeoHub.
+      Za svaku zgradu prikazuje se okruženje i ravni krovovi pogodni za
+      ozelenjavanje. Najzeleniji otok u gradu je bolnica Blato, zbog krova i
+      raslinja oko zgrade.
   - title: Otvoreni podaci o biciklističkoj infrastrukturi
     url: https://www.nipp.hr/
     blurb: >-
