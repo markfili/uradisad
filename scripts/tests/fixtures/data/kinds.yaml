@@ -1,0 +1,5 @@
+kinds:
+  - id: data
+    name: Podaci
+  - id: tool
+    name: Alat

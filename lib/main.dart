@@ -10,6 +10,8 @@ import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_card.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
 import 'package:aktivizam/widgets/suggest_form.dart';
+import 'package:aktivizam/widgets/want_headline.dart';
+import 'package:aktivizam/widgets/way_chip_row.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -62,6 +64,11 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
     super.dispose();
   }
 
+  void _clearAll() {
+    _searchCtrl.clear();
+    ref.read(filterProvider.notifier).clearAll();
+  }
+
   void _openDetail(BuildContext context, ActivismSource source) => openSourceDetail(context, source);
 
   void _openSuggest(BuildContext context) {
@@ -84,43 +91,39 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     final filtered = ref.watch(filteredSourcesProvider);
-    final filter = ref.watch(filterProvider);
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = width >= 1024;
 
     return Scaffold(
       backgroundColor: bgColor,
-      body: isDesktop ? _buildDesktop(filtered, filter) : _buildMobile(context, filtered, filter),
+      body: isDesktop ? _buildDesktop(filtered) : _buildMobile(context, filtered),
     );
   }
 
   // ── Desktop ──────────────────────────────────────────────────────────────
 
-  Widget _buildDesktop(List<ActivismSource> filtered, FilterState filter) {
+  Widget _buildDesktop(List<ActivismSource> filtered) {
     final notifier = ref.read(filterProvider.notifier);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DesktopSidebar(
-          filters: filter.categories,
-          onToggle: notifier.toggleCategory,
-          selectedPath: filter.selectedPath,
-          onSelectPath: notifier.selectPath,
-          onSuggest: () => _openSuggest(context),
-        ),
+        DesktopSidebar(onSuggest: () => _openSuggest(context)),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const WantHeadline(),
               DesktopHeader(
                 count: filtered.length,
                 searchController: _searchCtrl,
                 onSearchChanged: notifier.setSearchQuery,
               ),
+              const WayChipRow(wrap: true),
               Expanded(
                 child: SourceGrid(
                   sources: filtered,
                   crossAxisCount: 3,
+                  onClearFilters: _clearAll,
                   onTap: (s) => _openDetail(context, s),
                   header: const NotesTeaser(),
                 ),
@@ -134,30 +137,25 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
 
   // ── Mobile ───────────────────────────────────────────────────────────────
 
-  Widget _buildMobile(BuildContext context, List<ActivismSource> filtered, FilterState filter) {
+  Widget _buildMobile(BuildContext context, List<ActivismSource> filtered) {
     final notifier = ref.read(filterProvider.notifier);
     return Column(
       children: [
         MobileHeader(onSuggest: () => _openSuggest(context)),
         const DataFreshnessBanner(),
+        const WantHeadline(),
         MobileSearchBar(
           controller: _searchCtrl,
           onChanged: notifier.setSearchQuery,
         ),
-        MobilePathRow(
-          selectedPath: filter.selectedPath,
-          onSelectPath: notifier.selectPath,
-        ),
-        MobileFilterRow(
-          filters: filter.categories,
-          onToggle: notifier.toggleCategory,
-          onClearAll: notifier.clearCategories,
-        ),
+        const WayChipRow(),
+        const MobileFilterButton(),
         const Divider(height: 1, color: cardBorderColor),
         Expanded(
           child: SourceGrid(
             sources: filtered,
             crossAxisCount: 1,
+            onClearFilters: _clearAll,
             onTap: (s) => _openDetail(context, s),
             header: const Column(
               children: [NotesTeaser(), DisclaimerNote()],

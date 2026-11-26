@@ -1,0 +1,7 @@
+regions:
+  - id: zagreb
+    name: Zagreb
+  - id: croatia
+    name: Hrvatska
+  - id: eu
+    name: EU

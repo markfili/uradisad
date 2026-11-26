@@ -1,0 +1,31 @@
+ways:
+  - id: inform
+    chip: Informacije
+    imperative: Saznaj
+    first_person: Tražim informacije
+    headline: saznati
+  - id: watch
+    chip: Transparentnost
+    imperative: Prati odluke i novac
+    first_person: Pratim odluke i novac
+    headline: pratiti odluke i novac
+  - id: request
+    chip: Zahtjevi i prijave
+    imperative: Zatraži i prijavi
+    first_person: Tražim odgovor
+    headline: zatražiti odgovor
+  - id: join
+    chip: Zajednica
+    imperative: Uključi se
+    first_person: Pridružujem se
+    headline: se uključiti
+  - id: learn
+    chip: Edukacija
+    imperative: Nauči
+    first_person: Učim
+    headline: naučiti
+  - id: build
+    chip: Gradnja
+    imperative: Izgradi nešto
+    first_person: Radim projekt
+    headline: nešto izgraditi

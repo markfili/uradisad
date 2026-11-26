@@ -1,0 +1,11 @@
+ways:
+  - id: watch
+    chip: Transparentnost
+    imperative: Prati odluke i novac
+    first_person: Pratim odluke i novac
+    headline: pratiti odluke i novac
+  - id: build
+    chip: Gradnja
+    imperative: Izgradi nešto
+    first_person: Radim projekt
+    headline: nešto izgraditi

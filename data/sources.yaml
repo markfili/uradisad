@@ -6,16 +6,13 @@ sources:
       name: GONG - Građani organizirano nadgledaju glasanje
       url: https://gong.hr/
     description: Nestranačka udruga građana koja potiče aktivnije sudjelovanje u demokratskim procesima, prati izbore i bori se protiv korupcije.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - public_education
-      - media_advocacy
-      - voting
-      - lobbying
-    paths:
+    domains:
       - vlast
-      - prava
+    ways:
+      - watch
+      - learn
   - id: imamo-pravo-znati
     title: Imamo Pravo Znati
     url: https://imamopravoznati.org/
@@ -23,16 +20,13 @@ sources:
       name: mySociety / lokalna adaptacija
       url: https://www.mysociety.org/
     description: Platforma za slanje zahtjeva za pristup informacijama javnim tijelima u Hrvatskoj, temeljena na WhatDoTheyKnow.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - open_data
-      - civil_liberties
-    paths:
+    domains:
+      - pravo
       - vlast
-      - digitalno
-      - prava
+    ways:
+      - request
   - id: mozaik-veza
     title: Mozaik Veza
     url: https://www.mozaikveza.hr/
@@ -40,14 +34,13 @@ sources:
       name: GONG
       url: https://gong.hr/
     description: Alat za istraživanje međusobnih veza politički izloženih osoba s pravnim i fizičkim osobama, temeljen na javnim registrima.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - open_data
-      - media_advocacy
-    paths:
+    domains:
       - vlast
+      - novac
+    ways:
+      - watch
   - id: detektor-imovine
     title: Detektor imovine
     url: https://www.detektorimovine.hr/
@@ -55,14 +48,13 @@ sources:
       name: GONG
       url: https://gong.hr/
     description: Oštrova baza podataka o imovini hrvatskih dužnosnika iz imovinskih kartica, uz istraživanje neprijavljene imovine u zemlji i inozemstvu.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - open_data
-      - media_advocacy
-    paths:
+    domains:
       - vlast
+      - novac
+    ways:
+      - watch
   - id: sukob-interesa
     title: Povjerenstvo za odlučivanje o sukobu interesa
     url: https://www.sukobinteresa.hr/
@@ -70,13 +62,12 @@ sources:
       name: Povjerenstvo za odlučivanje o sukobu interesa
       url: https://www.sukobinteresa.hr/
     description: Službena stranica povjerenstva koje nadzire sukob interesa dužnosnika i vodi registar njihove imovine.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - open_data
-    paths:
+    domains:
       - vlast
+    ways:
+      - watch
   - id: kartografija-otpora
     title: Kartografija otpora
     url: https://www.kartografija-otpora.org/hr/
@@ -84,15 +75,12 @@ sources:
       name: Kartografija otpora
       url: https://www.kartografija-otpora.org/
     description: Interaktivna karta antifašističkog pokreta otpora u Zagrebu 1941.–45., njegovih mreža i organizacija te njihovih korijena u radničkom organiziranju tridesetih godina.
-    type: tool
-    region: croatia
-    categories:
-      - information
-      - protests
-      - social_media
-    paths:
-      - grad
-      - prava
+    kind: tool
+    region: zagreb
+    domains:
+      - drustvo
+    ways:
+      - learn
   - id: mreza-antifasistkinja-zagreb
     title: Mreža Antifašistkinja Zagreb
     url: https://www.maz.hr/
@@ -100,31 +88,14 @@ sources:
       name: Mreža Antifašistkinja Zagreb
       url: https://www.maz.hr/
     description: Feministička i antifašistička organizacija koja se bori za rodnu ravnopravnost, prava žena i antidiskriminaciju.
-    type: organization
+    kind: organisation
     region: zagreb
-    categories:
-      - grassroots
-      - coalition
-      - public_education
+    domains:
+      - drustvo
+    ways:
+      - join
     socials:
       facebook: https://web.facebook.com/antifamrezazg
-    paths:
-      - prava
-  - id: gong-skolica-sibenik
-    title: GONG školica za lokalne aktiviste u Šibeniku
-    url: https://gong.hr/2026/02/24/prijavi-se-na-prvu-gongovu-skolu-za-lokalne-aktiviste-u-sibeniku/
-    by:
-      name: GONG
-      url: https://gong.hr/
-    description: Edukativni program za građane koji žele naučiti kako se boriti protiv korupcije na lokalnoj razini i koristiti mehanizme građanskog nadzora.
-    type: event
-    region: croatia
-    categories:
-      - public_education
-      - grassroots
-      - lobbying
-    paths:
-      - vlast
   - id: parlametar
     title: Parlametar
     url: https://parlametar.hr/
@@ -132,14 +103,12 @@ sources:
       name: Parlametar tim
       url: https://parlametar.hr/
     description: Alat za praćenje rada Hrvatskog sabora kroz analizu glasanja, transkripata zastupničkih nastupa i statističke preglede.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - open_data
-      - media_advocacy
-    paths:
+    domains:
       - vlast
+    ways:
+      - watch
   - id: portal-otvorenih-podataka
     title: Državni Portal Otvorenih Podataka
     url: https://data.gov.hr/
@@ -147,12 +116,14 @@ sources:
       name: Ministarstvo pravosuđa, uprave i digitalne transformacije
       url: https://mpudt.gov.hr/
     description: Središnji portal za objavu i preuzimanje otvorenih podataka javnih tijela Republike Hrvatske.
-    type: dataset
+    kind: data
     region: croatia
-    categories:
-      - open_data
-      - information
-    paths: []
+    domains:
+      - vlast
+      - digitalno
+    ways:
+      - build
+      - inform
   - id: predizborna-obecanja
     title: Praćenje provedbe predizbornih obećanja
     url: https://lookerstudio.google.com/u/0/reporting/cab3e2df-5406-4b30-aa84-244d60361a88/page/ssaoD
@@ -161,14 +132,12 @@ sources:
       url: https://gong.hr/
     organizer: Praćenje predizbornih obećanja
     description: Vizualni pregled napretka u provedbi predizbornih obećanja stranaka na lokalnoj razini.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - open_data
-      - voting
-    paths:
+    domains:
       - vlast
+    ways:
+      - watch
   - id: predizborna-obecanja-podaci
     title: Praćenje provedbe predizbornih obećanja (dataset)
     url: https://docs.google.com/spreadsheets/d/1wo_D2bJji_Sbq_tmuvOIlzbSst7Mbl5_TjoB769xVLI/edit?gid=0
@@ -177,26 +146,25 @@ sources:
       url: https://gong.hr/
     organizer: Praćenje predizbornih obećanja
     description: Otvoreni skup podataka koji bilježi provedbu predizbornih obećanja, dostupan za preuzimanje i analizu.
-    type: dataset
+    kind: data
     region: croatia
-    categories:
-      - open_data
-      - information
-    paths:
+    domains:
       - vlast
+    ways:
+      - build
+      - watch
   - id: izborni-simulator
     title: Izborni Simulator
     url: https://izbornisimulator.azurewebsites.net/
     by:
       name: Nepoznat autor
     description: Simulator koji vizualizira kako bi se rasporedili zastupnički mandati pri različitim izbornim ishodima u Hrvatskom saboru.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - information
-      - voting
-    paths:
+    domains:
       - vlast
+    ways:
+      - learn
   - id: portal-ostro
     title: Portal Oštro
     url: https://www.portal-ostro.hr/
@@ -204,14 +172,12 @@ sources:
       name: Oštro - Centar za istraživačko novinarstvo
       url: https://www.portal-ostro.hr/
     description: Centar za istraživačko novinarstvo u jadranskoj regiji koji objavljuje dubinska istraživanja korupcije, kriminala i zlouporabe vlasti.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - media_advocacy
-      - information
-      - documentary
-    paths:
+    domains:
       - vlast
+    ways:
+      - watch
   - id: public-money-public-code
     title: Public Money Public Code
     url: https://pmpc.hr/
@@ -219,14 +185,12 @@ sources:
       name: HrOpen / FSFE
       url: https://fsfe.org/
     description: Hrvatska kampanja inicijative Free Software Foundation Europe koja zagovara da javno financirani softver bude objavljen kao otvoreni kod.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - public_education
-      - app_development
-      - open_data
-    paths:
+    domains:
       - digitalno
+    ways:
+      - join
   - id: code-for-croatia
     title: Code For Croatia
     url: https://codeforcroatia.org/
@@ -234,14 +198,13 @@ sources:
       name: Code For Croatia zajednica
       url: https://codeforcroatia.org/
     description: Zajednica dizajnera, programera i haktivista koji stvaraju digitalne alate i rješenja za pozitivne društvene promjene u Hrvatskoj.
-    type: organization
+    kind: community
     region: croatia
-    categories:
-      - app_development
-      - open_data
-      - grassroots
-    paths:
+    domains:
       - digitalno
+    ways:
+      - join
+      - build
   - id: slobodna-domena
     title: Slobodna Domena
     url: https://slobodnadomena.hr/
@@ -249,14 +212,13 @@ sources:
       name: Slobodna Domena zadruga
       url: https://slobodnadomena.hr/
     description: Zadruga za otvoreni kod i dizajn koja razvija digitalna rješenja za organizacije civilnog društva i javni sektor.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - app_development
-      - open_data
-      - cooperative
-    paths:
+    domains:
       - digitalno
+    ways:
+      - build
+      - join
   - id: popravi-to
     title: Popravi.to
     url: https://popravi.to/
@@ -264,14 +226,12 @@ sources:
       name: mySociety / lokalna adaptacija
       url: https://www.mysociety.org/
     description: Platforma za prijavu i praćenje komunalnih problema na javnim površinama, temeljena na FixMyStreet platformi.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - grassroots
-      - development
-      - app_development
-    paths:
-      - grad
+    domains:
+      - prostor
+    ways:
+      - request
   - id: srce-opencode
     title: OpenCode by SRCE
     url: https://opencode.hr/
@@ -279,13 +239,12 @@ sources:
       name: SRCE - Sveučilišni računski centar
       url: https://www.srce.unizg.hr/
     description: Zajednička platforma za razmjenu otvorenog programskog koda akademske i znanstvene zajednice Republike Hrvatske.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - app_development
-      - open_data
-    paths:
+    domains:
       - digitalno
+    ways:
+      - build
   - id: srce-alati
     title: Handy tools for developers by SRCE
     url: https://it-tool.opencode.hr/
@@ -294,38 +253,38 @@ sources:
       url: https://www.srce.unizg.hr/
     organizer: SRCE
     description: Kolekcija korisnih web alata za programere dostupnih putem SRCE-ove OpenCode platforme.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - app_development
-    paths: []
-  - id: dei-2026
-    title: Konferencija Dani e-infrastrukture 2026
-    url: http://dei.srce.hr/
+    domains:
+      - digitalno
+    ways:
+      - build
+  - id: srce
+    title: SRCE
+    url: https://www.srce.unizg.hr/
     by:
       name: SRCE - Sveučilišni računski centar
       url: https://www.srce.unizg.hr/
-    organizer: SRCE
-    description: Godišnja konferencija e-infrastrukture, okupljalište korisničke zajednice Srca i entuzijasta za razvoj znanosti i visokog obrazovanja.
-    type: event
+    description: Sveučilišni računski centar koji pruža e-infrastrukturu i usluge za znanost i visoko obrazovanje u Hrvatskoj.
+    kind: organisation
     region: croatia
-    categories:
-      - public_education
-      - app_development
-    paths: []
+    domains:
+      - digitalno
+    ways:
+      - learn
   - id: hoodica-myth-code
     title: Hoodica / Myth Code
     url: https://myth-code.com/
     by:
       name: Lada Kovjanić
     description: Sustav koji obavještava tvrtke da su ponude za upis u Poslovni registar opcionalne, borba protiv obmanjujućih poslovnih praksi.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - app_development
-      - information
-    paths:
-      - digitalno
+    domains:
+      - novac
+      - pravo
+    ways:
+      - inform
   - id: zagreb-smart-city
     title: Zagreb Smart City
     url: https://smart.zagreb.hr/
@@ -334,13 +293,14 @@ sources:
       url: https://www.zagreb.hr/
     organizer: Grad Zagreb
     description: Smart City HUB Grada Zagreba koji povezuje podatke i usluge gradskih platformi, ustanova i trgovačkih društava u vlasništvu Grada.
-    type: tool
+    kind: tool
     region: zagreb
-    categories:
-      - open_data
-      - development
-    paths:
-      - grad
+    domains:
+      - digitalno
+      - vlast
+    ways:
+      - inform
+      - build
   - id: grad-zagreb-geoportal
     title: Grad Zagreb Geoportal
     url: https://geoportal.zagreb.hr/
@@ -349,13 +309,12 @@ sources:
       url: https://www.zagreb.hr/
     organizer: Grad Zagreb
     description: Geoportal Grada Zagreba s interaktivnim kartama, prostornim podacima i GIS alatima za pregled gradskog teritorija.
-    type: dataset
+    kind: data
     region: zagreb
-    categories:
-      - open_data
-      - information
-    paths:
-      - grad
+    domains:
+      - prostor
+    ways:
+      - inform
   - id: geohub-zagreb
     title: GeoHub Zagreb
     url: https://geohub-zagreb.hub.arcgis.com/
@@ -364,13 +323,12 @@ sources:
       url: https://www.zagreb.hr/
     organizer: Grad Zagreb
     description: ArcGIS hub Grada Zagreba za objavu, pregled i preuzimanje prostornih podataka u otvorenom formatu.
-    type: dataset
+    kind: data
     region: zagreb
-    categories:
-      - open_data
-      - information
-    paths:
-      - grad
+    domains:
+      - prostor
+    ways:
+      - build
   - id: zagreb-3d-model
     title: Zagreb 3D Model
     url: https://zagreb.gdi.net/zg3d/
@@ -379,13 +337,12 @@ sources:
       url: https://www.gdi.net/
     organizer: Grad Zagreb
     description: Interaktivni 3D model Grada Zagreba koji prikazuje zgrade, infrastrukturu i prostorni razvoj grada.
-    type: tool
+    kind: tool
     region: zagreb
-    categories:
-      - open_data
-      - information
-    paths:
-      - grad
+    domains:
+      - prostor
+    ways:
+      - inform
   - id: bajs-statistika
     title: Bajs - statistika korištenja
     url: https://bajs.informacija.hr/
@@ -394,30 +351,13 @@ sources:
       url: https://informacija.hr/
     organizer: Bajs
     description: Analitička platforma koja prikazuje dostupnost i kretanje Bajs bicikala na svim stanicama u Zagrebu kroz podatke i vizualizacije.
-    type: tool
+    kind: tool
     region: zagreb
-    categories:
-      - open_data
-      - information
-      - development
-    paths:
-      - okolis
-      - grad
-  - id: bajsanje-jarun
-    title: Bajsanje - vožnja Bajsom oko Jaruna
-    url: https://bajsanje.informacija.hr/
-    by:
-      name: informacija.hr
-      url: https://informacija.hr/
-    organizer: Bajs
-    description: Organizirani grupni izlet biciklima NextBike oko Jaruna, inicijativa za promociju javnog bicikl-sharinga u gradu.
-    type: event
-    region: zagreb
-    categories:
-      - grassroots
-      - sustainable_living
-    paths:
-      - okolis
+    domains:
+      - promet
+    ways:
+      - inform
+      - build
   - id: zelena-akcija
     title: Zelena Akcija
     url: https://www.zelena-akcija.hr/hr
@@ -425,16 +365,13 @@ sources:
       name: Zelena Akcija
       url: https://www.zelena-akcija.hr/
     description: Vodeća hrvatska ekološka organizacija koja se bori za zaštitu okoliša, klimatsku pravdu i održivi razvoj kroz aktivizam i zagovaranje politika.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - climate_action
-      - environmental_justice
-      - conservation
-      - lobbying
-    paths:
+    domains:
       - okolis
-      - prava
+    ways:
+      - join
+      - request
   - id: pametni-zeleni-telefon
     title: Pametni Zeleni Telefon
     url: https://zelena-akcija.hr/hr/vijesti/predstavljena-nova-aplikacija-pametni-zeleni-telefon
@@ -442,14 +379,12 @@ sources:
       name: Zelena Akcija
       url: https://www.zelena-akcija.hr/
     description: Mobilna aplikacija Zelene Akcije za prijavu ekoloških problema i pronalaženje zelenih alternativa u svakodnevnom životu.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - climate_action
-      - app_development
-      - sustainable_living
-    paths:
+    domains:
       - okolis
+    ways:
+      - request
   - id: sindikat-biciklista
     title: Sindikat biciklista
     url: https://sindikatbiciklista.hr/
@@ -457,29 +392,27 @@ sources:
       name: Sindikat biciklista
       url: https://sindikatbiciklista.hr/
     description: Organizacija koja zagovara prava biciklista i razvoj biciklističke infrastrukture u hrvatskim gradovima kroz aktivizam i suradnju s vlastima.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - grassroots
-      - lobbying
-      - sustainable_living
+    domains:
+      - promet
+      - okolis
+    ways:
+      - join
     socials:
       facebook: https://web.facebook.com/sindikatbiciklista
-    paths:
-      - okolis
   - id: zet-info
     title: ZET Info
     url: https://zet-info.com/
     by:
       name: Neformalni autor
     description: Neformalni portal s informacijama o rasporedu i kašnjenjima ZET-a (Zagrebački električni tramvaj) u stvarnom vremenu.
-    type: tool
+    kind: tool
     region: zagreb
-    categories:
-      - information
-      - app_development
-    paths:
-      - grad
+    domains:
+      - promet
+    ways:
+      - inform
   - id: nacionalna-pristupna-tocka
     title: Nacionalna Pristupna Točka
     url: https://www.promet-info.hr/
@@ -487,24 +420,25 @@ sources:
       name: Ministarstvo mora, prometa i infrastrukture
       url: https://mmpi.gov.hr/
     description: Digitalno sučelje za prometne podatke koje objedinjuje informacije o stanju na cestama, ITS uslugama i prometnoj infrastrukturi.
-    type: dataset
+    kind: data
     region: croatia
-    categories:
-      - open_data
-      - information
-    paths: []
+    domains:
+      - promet
+      - prostor
+    ways:
+      - build
   - id: poslovna
     title: Poslovna
     url: https://www.poslovna.hr/
     by:
       name: Bisnode / Dun & Bradstreet
     description: Najveća hrvatska baza poslovnih podataka s informacijama o svim trgovačkim društvima, obrtnicima i poslovnim subjektima.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - open_data
-      - information
-    paths: []
+    domains:
+      - novac
+    ways:
+      - inform
   - id: north-data
     title: North Data
     url: https://www.northdata.com/
@@ -512,24 +446,24 @@ sources:
       name: North Data GmbH
       url: https://www.northdata.com/
     description: Europska platforma s javno dostupnim podacima o tvrtkama iz trgovačkih registara, godišnjih izvještaja i financijskih registara.
-    type: tool
+    kind: tool
     region: eu
-    categories:
-      - open_data
-      - information
-    paths: []
+    domains:
+      - novac
+    ways:
+      - watch
   - id: usporedi-cijene
     title: Usporedi cijene
     url: https://usporedicijene.info/
     by:
       name: Neformalni autor
     description: Platforma za pronalaženje i uspoređivanje cijena proizvoda u hrvatskim trgovinama, pomaže potrošačima u donošenju odluka.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - ethical_consumerism
-      - information
-    paths: []
+    domains:
+      - novac
+    ways:
+      - inform
   - id: arhium
     title: Arhium
     url: https://arhium.hr/
@@ -537,12 +471,12 @@ sources:
       name: crisp.hr
       url: https://crisp.hr/
     description: Profesionalna platforma za automatsku analizu uvjeta gradnje za traženo zemljište, namijenjena arhitektima, agentima za nekretnine i investitorima.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - open_data
-      - information
-    paths: []
+    domains:
+      - prostor
+    ways:
+      - inform
   - id: nema-dima
     title: Nema dima
     url: https://nemadima.hr/
@@ -550,13 +484,12 @@ sources:
       name: crisp.hr
       url: https://crisp.hr/
     description: Interaktivna karta nepušačkih prostora u Hrvatskoj koja pomaže građanima pronaći mjesta slobodna od duhanskog dima.
-    type: tool
+    kind: tool
     region: croatia
-    categories:
-      - public_health
-      - information
-      - app_development
-    paths: []
+    domains:
+      - drustvo
+    ways:
+      - inform
   - id: centar-za-mirovne-studije
     title: Centar za mirovne studije
     url: https://www.cms.hr/
@@ -564,15 +497,13 @@ sources:
       name: Centar za mirovne studije
       url: https://www.cms.hr/
     description: Organizacija civilnog društva koja štiti ljudska prava i teži društvenoj promjeni kroz aktivizam, obrazovanje, istraživanje i direktnu podršku marginaliziranim skupinama.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - civil_liberties
-      - minority_rights
-      - refugee_rights
-      - public_education
-    paths:
-      - prava
+    domains:
+      - drustvo
+    ways:
+      - join
+      - learn
   - id: eu-ai-act
     title: EU AI Act
     url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
@@ -580,14 +511,13 @@ sources:
       name: Europska komisija
       url: https://commission.europa.eu/
     description: Prvo regulatorno pravno okvir na svijetu za umjetnu inteligenciju koje adresira rizike AI sustava prema razini rizika.
-    type: information
+    kind: reading
     region: eu
-    categories:
-      - policy
-      - information
-      - digital_security
-    paths:
+    domains:
       - digitalno
+      - pravo
+    ways:
+      - learn
   - id: datareportal
     title: DataReportal
     url: https://datareportal.com/
@@ -595,12 +525,12 @@ sources:
       name: Kepios
       url: https://kepios.com/
     description: Platforma s tisućama besplatnih izvještaja i globalnih statističkih podataka o korištenju interneta, društvenih mreža i digitalnih usluga.
-    type: dataset
+    kind: data
     region: eu
-    categories:
-      - information
-      - open_data
-    paths: []
+    domains:
+      - digitalno
+    ways:
+      - build
   - id: imi
     title: The Internal Market Information System (IMI)
     url: https://ec.europa.eu/internal_market/imi-net/index_en.htm
@@ -608,13 +538,12 @@ sources:
       name: Europska komisija
       url: https://commission.europa.eu/
     description: Sigurni višejezični online alat koji olakšava razmjenu informacija između javnih tijela u provedbi prava EU unutarnjeg tržišta.
-    type: tool
+    kind: tool
     region: eu
-    categories:
-      - information
-      - open_data
-      - policy
-    paths: []
+    domains:
+      - pravo
+    ways:
+      - inform
   - id: znanost-u-prolazu
     title: Znanost u prolazu
     url: https://znanostuprolazu.com.hr/
@@ -622,13 +551,13 @@ sources:
       name: Znanost u prolazu
       url: https://znanostuprolazu.com.hr/
     description: Inicijativa za promociju žena u znanosti koja ističe i podržava doprinos žena u znanstvenim područjima kroz javne događaje i komunikaciju.
-    type: organization
+    kind: community
     region: croatia
-    categories:
-      - public_education
-      - grassroots
-      - minority_rights
-    paths: []
+    domains:
+      - drustvo
+    ways:
+      - learn
+      - join
   - id: udruga-penkala
     title: Udruga Penkala
     url: https://udruga-penkala.hr/
@@ -636,12 +565,13 @@ sources:
       name: Udruga Penkala – Znanstvena spajalica
       url: https://udruga-penkala.hr/
     description: Udruga za popularizaciju znanosti koja djeluje kao spona između znanstvene zajednice i šire javnosti kroz interaktivne projekte i edukativne aktivnosti.
-    type: organization
+    kind: organisation
     region: croatia
-    categories:
-      - public_education
-      - grassroots
-    paths: []
+    domains:
+      - drustvo
+    ways:
+      - learn
+      - join
   - id: zg-legalbot
     title: ZG LegalBot
     url: https://sggz.augument.hr/
@@ -649,15 +579,12 @@ sources:
       name: Augument
       url: https://augument.hr/
     description: Pretraživač propisa i akata iz Službenog glasnika Grada Zagreba.
-    type: tool
-    region: croatia
-    categories:
-      - information
-      - open_data
-      - app_development
-    paths:
-      - vlast
-      - grad
+    kind: tool
+    region: zagreb
+    domains:
+      - pravo
+    ways:
+      - inform
   - id: mrezapoint
     title: Mrežapoint
     url: https://mrezapoint.mmh.hr/
@@ -665,13 +592,12 @@ sources:
       name: Mreža mladih Hrvatske
       url: https://www.mmh.hr/
     description: Mrežna informativna točka Mreže mladih Hrvatske za mlade u Zagrebu.
-    type: tool
-    region: croatia
-    categories:
-      - information
-      - public_education
-    paths:
-      - grad
+    kind: tool
+    region: zagreb
+    domains:
+      - drustvo
+    ways:
+      - inform
   - id: zagreen
     title: ZaGreen
     url: https://zagreen.listlabs.net/
@@ -679,11 +605,10 @@ sources:
       name: ListLabs
       url: https://listlabs.net/
     description: Karta toplinskih otoka i zelenila u Zagrebu.
-    type: tool
-    region: croatia
-    categories:
-      - open_data
-      - climate_action
-    paths:
+    kind: tool
+    region: zagreb
+    domains:
       - okolis
-      - grad
+      - prostor
+    ways:
+      - inform

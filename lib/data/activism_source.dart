@@ -1,16 +1,7 @@
-import 'package:aktivizam/data/activitsm_categories.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'activism_source.freezed.dart';
 part 'activism_source.g.dart';
-
-List<ActivismCategory> _categoriesFromJson(dynamic ids) =>
-    ActivismCategories.getCategoriesByIds(
-      ids == null ? [] : List<dynamic>.from(ids as List),
-    );
-
-List<String> _categoriesToJson(List<ActivismCategory> categories) =>
-    categories.map((c) => c.id).toList();
 
 @freezed
 abstract class ActivismSourceAuthor with _$ActivismSourceAuthor {
@@ -31,12 +22,14 @@ abstract class ActivismSource with _$ActivismSource {
     @Default('') String title,
     @Default('') String description,
     @JsonKey(name: 'url') @Default('') String link,
-    @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson) @Default([]) List<ActivismCategory> categories,
-    @Default([]) List<String> paths,
+
+    /// Vocabulary IDs (see `Vocabulary`); the first domain is the primary one.
+    @Default([]) List<String> domains,
+    @Default([]) List<String> ways,
+    @Default('') String kind,
+    @Default('') String region,
     ActivismSourceAuthor? by,
     String? organizer,
-    String? type,
-    String? region,
     Map<String, dynamic>? socials,
 
     /// IDs of the notes (`events`) that mention this listing.

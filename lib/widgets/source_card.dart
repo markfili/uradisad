@@ -1,6 +1,8 @@
 import 'package:aktivizam/config.dart';
 import 'package:aktivizam/data/activism_source.dart';
+import 'package:aktivizam/data/vocabulary.dart';
 import 'package:aktivizam/providers/filter_provider.dart';
+import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/suggest_form.dart';
@@ -14,21 +16,27 @@ class SourceGrid extends StatelessWidget {
   final void Function(ActivismSource) onTap;
   final Widget? header;
 
+  /// Called by the "Očisti filtre" button of the empty state.
+  final VoidCallback? onClearFilters;
+
   const SourceGrid({
     super.key,
     required this.sources,
     required this.crossAxisCount,
     required this.onTap,
     this.header,
+    this.onClearFilters,
   });
 
   @override
   Widget build(BuildContext context) {
+    final empty = sources.isEmpty ? _EmptyState(onClear: onClearFilters) : null;
     if (crossAxisCount == 1) {
       final offset = header == null ? 0 : 1;
+      final tail = empty == null ? 0 : 1;
       return ListView.builder(
         padding: const EdgeInsets.all(16),
-        itemCount: sources.length + offset,
+        itemCount: sources.length + offset + tail,
         itemBuilder: (context, index) {
           if (index < offset) {
             return Padding(
@@ -36,6 +44,7 @@ class SourceGrid extends StatelessWidget {
               child: header,
             );
           }
+          if (index - offset >= sources.length) return empty;
           final source = sources[index - offset];
           return Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -69,6 +78,67 @@ class SourceGrid extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(24, header == null ? 24 : 4, 24, 24),
           sliver: grid,
         ),
+        if (empty != null) SliverToBoxAdapter(child: empty),
+      ],
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  final VoidCallback? onClear;
+
+  const _EmptyState({this.onClear});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 32),
+      child: Column(
+        children: [
+          const Text('Nema rezultata', style: TextStyle(fontSize: 16, color: textSecondary)),
+          if (onClear != null) ...[
+            const SizedBox(height: 12),
+            OutlinedButton(onPressed: onClear, child: const Text('Očisti filtre')),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Up to [max] domain chips (highlighted when ticked in the filter) and the
+/// kind name as small text.
+class _CardTags extends ConsumerWidget {
+  final ActivismSource source;
+  final int max;
+  final double spacing;
+
+  const _CardTags({required this.source, required this.max, required this.spacing});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vocab = ref.watch(vocabularyProvider) ?? const Vocabulary();
+    final active = ref.watch(filterProvider.select((f) => f.domains));
+    final notifier = ref.read(filterProvider.notifier);
+    final domains = [
+      for (final id in source.domains.take(max))
+        if (vocab.domain(id) != null) vocab.domain(id)!,
+    ];
+    final kind = source.kind.isEmpty ? '' : vocab.kindName(source.kind);
+    if (domains.isEmpty && kind.isEmpty) return const SizedBox.shrink();
+    return Wrap(
+      spacing: spacing,
+      runSpacing: spacing,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (final d in domains)
+          CategoryChip(
+            label: d.name,
+            selected: active.contains(d.id),
+            onTap: () => notifier.toggleDomain(d.id),
+          ),
+        if (kind.isNotEmpty)
+          Text(kind, style: const TextStyle(fontSize: 11, color: textSecondary)),
       ],
     );
   }
@@ -82,8 +152,6 @@ class SourceListCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final activeCategories = ref.watch(filterProvider).categories;
-    final notifier = ref.read(filterProvider.notifier);
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -134,19 +202,7 @@ class SourceListCard extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 8),
-                    if (source.categories.isNotEmpty)
-                      Wrap(
-                        spacing: 4,
-                        runSpacing: 4,
-                        children: source.categories
-                            .take(2)
-                            .map((e) => CategoryChip(
-                                  label: e.nameHr,
-                                  selected: activeCategories.contains(e),
-                                  onTap: () => notifier.toggleCategory(e, !activeCategories.contains(e)),
-                                ))
-                            .toList(),
-                      ),
+                    _CardTags(source: source, max: 2, spacing: 4),
                   ],
                 ),
               ),
@@ -185,8 +241,6 @@ class SourceGridCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final activeCategories = ref.watch(filterProvider).categories;
-    final notifier = ref.read(filterProvider.notifier);
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -261,21 +315,8 @@ class SourceGridCard extends ConsumerWidget {
                       height: 1.4,
                     ),
                   ),
-                  if (source.categories.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: source.categories
-                          .take(3)
-                          .map((e) => CategoryChip(
-                                label: e.nameHr,
-                                selected: activeCategories.contains(e),
-                                onTap: () => notifier.toggleCategory(e, !activeCategories.contains(e)),
-                              ))
-                          .toList(),
-                    ),
-                  ],
+                  const SizedBox(height: 10),
+                  _CardTags(source: source, max: 3, spacing: 6),
                 ],
               ),
             ),

@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def sorted_events(catalog) -> list:
@@ -25,8 +25,8 @@ def derive_seen_at(catalog) -> None:
 def _listing(l) -> dict:
     d = {"id": l.id, "url": l.url, "title": l.title, "description": l.description,
          "image": l.image, "image_og": l.image_og, "site_name": l.site_name,
-         "categories": l.categories, "paths": l.paths}
-    for key in ("by", "organizer", "type", "region", "socials"):
+         "domains": l.domains, "ways": l.ways, "kind": l.kind, "region": l.region}
+    for key in ("checked", "by", "organizer", "socials"):
         if getattr(l, key):
             d[key] = getattr(l, key)
     d["seenAt"] = l.seen_at
@@ -53,8 +53,12 @@ def to_dict(catalog, generated_at=None) -> dict:
     return {
         "schemaVersion": SCHEMA_VERSION,
         "generatedAt": generated_at,
-        "categories": [{"id": c.id, "nameEn": c.name_en, "nameHr": c.name_hr,
-                        "description": c.description} for c in catalog.categories],
+        "domains": [{"id": d.id, "name": d.name, "description": d.description, "dcat": d.dcat}
+                    for d in catalog.domains],
+        "ways": [{"id": w.id, "chip": w.chip, "imperative": w.imperative,
+                  "firstPerson": w.first_person, "headline": w.headline} for w in catalog.ways],
+        "kinds": [{"id": k.id, "name": k.name} for k in catalog.kinds],
+        "regions": [{"id": r.id, "name": r.name} for r in catalog.regions],
         "listings": [_listing(l) for l in catalog.listings],
         "series": [{"id": s.id, "title": s.title, "url": s.url, "description": s.description}
                    for s in catalog.series],

@@ -4,11 +4,27 @@ from pathlib import Path
 
 
 @dataclass
-class Category:
+class Domain:
     id: str
-    name_en: str
-    name_hr: str
+    name: str
     description: str
+    dcat: list = field(default_factory=list)
+
+
+@dataclass
+class Way:
+    id: str
+    chip: str
+    imperative: str
+    first_person: str
+    headline: str
+
+
+@dataclass
+class Term:
+    """A kind or a region."""
+    id: str
+    name: str
 
 
 @dataclass
@@ -20,14 +36,16 @@ class Listing:
     image: str = ""
     image_og: str = ""
     site_name: str = ""
-    categories: list = field(default_factory=list)
-    paths: list = field(default_factory=list)
+    domains: list = field(default_factory=list)  # raw YAML value; validated
+    ways: list = field(default_factory=list)  # raw YAML value; validated
+    kind: str = ""
+    region: str = ""
+    checked: str = ""
     by: dict | None = None
     organizer: str = ""
-    type: str = ""
-    region: str = ""
     socials: dict | None = None
     seen_at: list = field(default_factory=list)
+    legacy_fields: list = field(default_factory=list)  # removed keys found in the YAML
     index: int = 0  # position in sources.yaml, for error messages
 
 
@@ -63,9 +81,13 @@ class Event:
 
 @dataclass
 class Catalog:
-    categories: list = field(default_factory=list)
+    domains: list = field(default_factory=list)
+    ways: list = field(default_factory=list)
+    kinds: list = field(default_factory=list)
+    regions: list = field(default_factory=list)
     listings: list = field(default_factory=list)
     series: list = field(default_factory=list)
     events: list = field(default_factory=list)
+    vocab_errors: list = field(default_factory=list)  # structural errors found while loading
     data_dir: Path = Path("data")
     assets_dir: Path = Path("assets")

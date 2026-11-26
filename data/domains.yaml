@@ -1,0 +1,33 @@
+domains:
+  - id: vlast
+    name: Vlast i izbori
+    description: Rad vlasti, izbori, korupcija i imovina dužnosnika.
+    dcat: [GOVE]
+  - id: novac
+    name: Novac i tvrtke
+    description: Proračuni, javna nabava, tvrtke i njihovo vlasništvo.
+    dcat: [ECON]
+  - id: pravo
+    name: Propisi i pristup informacijama
+    description: Propisi, službena glasila i pravo na pristup informacijama.
+    dcat: [JUST]
+  - id: prostor
+    name: Prostor i karte
+    description: Karte, prostorni podaci i planiranje prostora.
+    dcat: [REGI]
+  - id: okolis
+    name: Okoliš i klima
+    description: Okoliš, klima, zelenilo i energija.
+    dcat: [ENVI, ENER]
+  - id: promet
+    name: Promet i mobilnost
+    description: Javni prijevoz, biciklizam i prometni podaci.
+    dcat: [TRAN]
+  - id: drustvo
+    name: Društvo i ljudska prava
+    description: Ljudska prava, zdravlje, obrazovanje i društvena pitanja.
+    dcat: [SOCI, HEAL, EDUC]
+  - id: digitalno
+    name: Digitalno i otvoreni kod
+    description: Otvoreni kod, digitalna prava i alati za programere.
+    dcat: [TECH]

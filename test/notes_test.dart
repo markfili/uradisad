@@ -5,6 +5,7 @@ import 'package:aktivizam/data/activism_source.dart';
 import 'package:aktivizam/data/data_result.dart';
 import 'package:aktivizam/data/note.dart';
 import 'package:aktivizam/data/source_repository.dart';
+import 'package:aktivizam/data/vocabulary.dart';
 import 'package:aktivizam/providers/notes_provider.dart';
 import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
@@ -35,8 +36,23 @@ Map<String, dynamic> _event(String id, String date, {List<Map<String, dynamic>> 
 String catalogWithNotes({bool includeNotes = true}) => jsonEncode({
       'schemaVersion': kSupportedSchemaVersion,
       'generatedAt': DateTime.utc(2100).toIso8601String(),
-      'categories': [
-        {'id': 'cat', 'nameEn': 'Cat', 'nameHr': 'Kat', 'description': ''},
+      'domains': [
+        {'id': 'okolis', 'name': 'Okoliš i klima', 'description': '', 'dcat': ['ENVI']},
+      ],
+      'ways': [
+        {
+          'id': 'inform',
+          'chip': 'Informacije',
+          'imperative': 'Saznaj',
+          'firstPerson': 'Tražim informacije',
+          'headline': 'saznati',
+        },
+      ],
+      'kinds': [
+        {'id': 'tool', 'name': 'Alat'},
+      ],
+      'regions': [
+        {'id': 'zagreb', 'name': 'Zagreb'},
       ],
       'listings': [
         {
@@ -44,7 +60,10 @@ String catalogWithNotes({bool includeNotes = true}) => jsonEncode({
           'url': 'https://zagreen.example/',
           'title': 'ZaGreen',
           'description': 'Toplinski otoci',
-          'categories': ['cat'],
+          'domains': ['okolis'],
+          'ways': ['inform'],
+          'kind': 'tool',
+          'region': 'zagreb',
           'seenAt': ['zgbit-12', 'missing-note'],
         },
         {'id': 'other', 'url': 'https://other.example/', 'title': 'Other', 'description': 'd'},
@@ -193,7 +212,7 @@ void main() {
     });
 
     testWidgets('an unknown note ID shows a message instead of crashing', (tester) async {
-      await pump(tester, const Catalog(categories: [], sources: <ActivismSource>[], generatedAt: null, source: DataSource.asset));
+      await pump(tester, const Catalog(vocabulary: Vocabulary(), sources: <ActivismSource>[], generatedAt: null, source: DataSource.asset));
       expect(find.text('Bilješka nije pronađena.'), findsOneWidget);
     });
   });

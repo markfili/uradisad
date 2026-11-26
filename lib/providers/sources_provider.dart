@@ -1,9 +1,9 @@
 import 'package:aktivizam/config.dart';
 import 'package:aktivizam/data/activism_api.dart';
 import 'package:aktivizam/data/activism_source.dart';
-import 'package:aktivizam/data/activitsm_categories.dart';
 import 'package:aktivizam/data/data_result.dart';
 import 'package:aktivizam/data/source_repository.dart';
+import 'package:aktivizam/data/vocabulary.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,13 +29,11 @@ final catalogProvider = StreamProvider<Catalog>((ref) async* {
   final repo = ref.watch(repositoryProvider);
 
   final local = await repo.loadLocal();
-  ActivismCategories.setCategories(local.categories);
   yield local.copyWith(isRefreshing: true);
 
   try {
     final remote = await repo.fetchRemote();
-    ActivismCategories.setCategories(remote.categories);
-    yield remote;
+      yield remote;
   } catch (_) {
     yield local;
   }
@@ -44,6 +42,9 @@ final catalogProvider = StreamProvider<Catalog>((ref) async* {
 final sourcesProvider = Provider<AsyncValue<List<ActivismSource>>>((ref) {
   return ref.watch(catalogProvider).whenData((c) => c.sources);
 });
+
+/// The vocabularies of the catalog currently shown, or null while loading.
+final vocabularyProvider = Provider<Vocabulary?>((ref) => ref.watch(catalogProvider).value?.vocabulary);
 
 /// True when the refresh failed and local data is shown (no internet / GitHub down).
 final isUsingFallbackProvider = Provider<bool>((ref) {

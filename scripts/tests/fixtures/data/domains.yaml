@@ -1,0 +1,9 @@
+domains:
+  - id: novac
+    name: Novac i tvrtke
+    description: Proračuni, javna nabava, tvrtke i njihovo vlasništvo.
+    dcat: [ECON]
+  - id: promet
+    name: Promet i mobilnost
+    description: Javni prijevoz, biciklizam i prometni podaci.
+    dcat: [TRAN]

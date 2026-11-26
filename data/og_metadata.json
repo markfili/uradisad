@@ -160,13 +160,6 @@
     "image_og": "",
     "site_name": "MAZ"
   },
-  "https://gong.hr/2026/02/24/prijavi-se-na-prvu-gongovu-skolu-za-lokalne-aktiviste-u-sibeniku/": {
-    "title": "Prijavi se na prvu Gongovu Školu za lokalne aktiviste u Šibeniku! - Gong",
-    "description": "Gong poziva sve građanke i građane na prvu Gongovu Školu za lokalne aktiviste i aktivistkinje, koja će se održati od 14. do 16. svibnja 2026. godine  u edukacijskom kampusu tvrđave sv. Ivana u Šibeniku.",
-    "image": "b17a6e64953e334d0afe4d650695af4c.jpg",
-    "image_og": "https://gong.hr/wp-content/uploads/2026/02/Antikorupcijska-skola.png",
-    "site_name": "Gong"
-  },
   "https://www.portal-ostro.hr/": {
     "title": "Oštro Hrvatska",
     "description": "",
@@ -188,13 +181,6 @@
     "image_og": "https://it-tools.tech/banner.png?v=2",
     "site_name": ""
   },
-  "http://dei.srce.hr/": {
-    "title": "Konferencija Srce DEI",
-    "description": "",
-    "image": "978588198d74797faa98acc89e1d8947.jpg",
-    "image_og": "https://dei.srce.hr/sites/default/files/2025-05/DEI_web_2026_0.jpg",
-    "site_name": ""
-  },
   "https://myth-code.com/": {
     "title": "MythCode",
     "description": "",
@@ -207,13 +193,6 @@
     "description": "Pratite Zagreb na kotačima u realnom vremenu.",
     "image": "b1a6d068d9309e70c6ff5b3b0a1ee434.jpg",
     "image_og": "https://bajs.informacija.hr/og-image.png",
-    "site_name": ""
-  },
-  "https://bajsanje.informacija.hr/": {
-    "title": "Bajsanje 🚲 Prvo Bajsanje ikada!",
-    "description": "2000 bajsova. Jedan Jarun. Nula isprika. Nedjelja 22.3. u 10h.",
-    "image": "c844b6d41d0ff361c8a23459cf80267a.jpg",
-    "image_og": "",
     "site_name": ""
   },
   "https://sindikatbiciklista.hr/": {
@@ -325,6 +304,13 @@
     "title": "ZAGreen",
     "description": "",
     "image": "9a8a55541c4bded9d6c7b3025de36b21.jpg",
+    "image_og": "",
+    "site_name": ""
+  },
+  "https://www.srce.unizg.hr/": {
+    "title": "Srce | Sveučilišni računski centar (Srce)",
+    "description": "",
+    "image": "edb6e185d4aeaccc94a87fc9cce04771.jpg",
     "image_og": "",
     "site_name": ""
   }

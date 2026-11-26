@@ -1,156 +1,153 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-11-26T12:18:09Z",
-  "categories": [
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-26T16:41:07Z",
+  "domains": [
     {
-      "id": "public_education",
-      "nameEn": "Public education campaigns",
-      "nameHr": "Kampanje javnog obrazovanja",
-      "description": "Podizanje svijesti kroz dijeljenje informacija."
+      "id": "vlast",
+      "name": "Vlast i izbori",
+      "description": "Rad vlasti, izbori, korupcija i imovina dužnosnika.",
+      "dcat": [
+        "GOVE"
+      ]
     },
     {
-      "id": "media_advocacy",
-      "nameEn": "Media advocacy",
-      "nameHr": "Medijsko zagovaranje",
-      "description": "Korištenje medijskih kanala za promicanje ciljeva."
+      "id": "novac",
+      "name": "Novac i tvrtke",
+      "description": "Proračuni, javna nabava, tvrtke i njihovo vlasništvo.",
+      "dcat": [
+        "ECON"
+      ]
     },
     {
-      "id": "social_media",
-      "nameEn": "Social media activism",
-      "nameHr": "Aktivizam na društvenim mrežama",
-      "description": "Online kampanje i pokreti s hashtagovima."
+      "id": "pravo",
+      "name": "Propisi i pristup informacijama",
+      "description": "Propisi, službena glasila i pravo na pristup informacijama.",
+      "dcat": [
+        "JUST"
+      ]
     },
     {
-      "id": "information",
-      "nameEn": "Information dissemination",
-      "nameHr": "Širenje informacija",
-      "description": "Objavljivanje izvještaja, istraživanja i edukativnih materijala."
+      "id": "prostor",
+      "name": "Prostor i karte",
+      "description": "Karte, prostorni podaci i planiranje prostora.",
+      "dcat": [
+        "REGI"
+      ]
     },
     {
-      "id": "protests",
-      "nameEn": "Protests and demonstrations",
-      "nameHr": "Prosvjedi i demonstracije",
-      "description": "Javna okupljanja za izražavanje neslaganja."
+      "id": "okolis",
+      "name": "Okoliš i klima",
+      "description": "Okoliš, klima, zelenilo i energija.",
+      "dcat": [
+        "ENVI",
+        "ENER"
+      ]
     },
     {
-      "id": "lobbying",
-      "nameEn": "Lobbying",
-      "nameHr": "Lobiranje",
-      "description": "Izravno utjecanje na donositelje odluka."
+      "id": "promet",
+      "name": "Promet i mobilnost",
+      "description": "Javni prijevoz, biciklizam i prometni podaci.",
+      "dcat": [
+        "TRAN"
+      ]
     },
     {
-      "id": "voting",
-      "nameEn": "Voting campaigns",
-      "nameHr": "Kampanje za izlazak na izbore",
-      "description": "Poticanje sudjelovanja na izborima."
+      "id": "drustvo",
+      "name": "Društvo i ljudska prava",
+      "description": "Ljudska prava, zdravlje, obrazovanje i društvena pitanja.",
+      "dcat": [
+        "SOCI",
+        "HEAL",
+        "EDUC"
+      ]
     },
     {
-      "id": "policy",
-      "nameEn": "Policy development",
-      "nameHr": "Razvoj javnih politika",
-      "description": "Stvaranje alternativnih prijedloga politika."
+      "id": "digitalno",
+      "name": "Digitalno i otvoreni kod",
+      "description": "Otvoreni kod, digitalna prava i alati za programere.",
+      "dcat": [
+        "TECH"
+      ]
+    }
+  ],
+  "ways": [
+    {
+      "id": "inform",
+      "chip": "Informacije",
+      "imperative": "Saznaj",
+      "firstPerson": "Tražim informacije",
+      "headline": "saznati"
     },
     {
-      "id": "grassroots",
-      "nameEn": "Grassroots organizing",
-      "nameHr": "Organiziranje na lokalnoj razini",
-      "description": "Izgradnja moći od razine zajednice."
+      "id": "watch",
+      "chip": "Transparentnost",
+      "imperative": "Prati odluke i novac",
+      "firstPerson": "Pratim odluke i novac",
+      "headline": "pratiti odluke i novac"
     },
     {
-      "id": "coalition",
-      "nameEn": "Coalition building",
-      "nameHr": "Izgradnja koalicija",
-      "description": "Formiranje saveza između organizacija."
+      "id": "request",
+      "chip": "Zahtjevi i prijave",
+      "imperative": "Zatraži i prijavi",
+      "firstPerson": "Tražim odgovor",
+      "headline": "zatražiti odgovor"
     },
     {
-      "id": "development",
-      "nameEn": "Community development",
-      "nameHr": "Razvoj zajednice",
-      "description": "Poboljšanje lokalne infrastrukture i usluga."
+      "id": "join",
+      "chip": "Zajednica",
+      "imperative": "Uključi se",
+      "firstPerson": "Pridružujem se",
+      "headline": "se uključiti"
     },
     {
-      "id": "open_data",
-      "nameEn": "Open data initiatives",
-      "nameHr": "Inicijative otvorenih podataka",
-      "description": "Činjenje informacija javno dostupnima."
+      "id": "learn",
+      "chip": "Edukacija",
+      "imperative": "Nauči",
+      "firstPerson": "Učim",
+      "headline": "naučiti"
     },
     {
-      "id": "digital_security",
-      "nameEn": "Digital security training",
-      "nameHr": "Obuka o digitalnoj sigurnosti",
-      "description": "Zaštita aktivista na internetu."
+      "id": "build",
+      "chip": "Gradnja",
+      "imperative": "Izgradi nešto",
+      "firstPerson": "Radim projekt",
+      "headline": "nešto izgraditi"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "data",
+      "name": "Podaci"
     },
     {
-      "id": "app_development",
-      "nameEn": "App development",
-      "nameHr": "Razvoj aplikacija",
-      "description": "Stvaranje alata za organiziranje."
+      "id": "tool",
+      "name": "Alat"
     },
     {
-      "id": "ethical_consumerism",
-      "nameEn": "Ethical consumerism",
-      "nameHr": "Etičko potrošačko ponašanje",
-      "description": "Podržavanje društveno odgovornih poduzeća."
+      "id": "organisation",
+      "name": "Organizacija"
     },
     {
-      "id": "cooperative",
-      "nameEn": "Cooperative development",
-      "nameHr": "Razvoj zadruga",
-      "description": "Stvaranje alternativnih ekonomskih modela."
+      "id": "community",
+      "name": "Inicijativa"
     },
     {
-      "id": "documentary",
-      "nameEn": "Documentary filmmaking",
-      "nameHr": "Dokumentarni film",
-      "description": "Bilježenje društvenih pitanja."
+      "id": "reading",
+      "name": "Za čitanje"
+    }
+  ],
+  "regions": [
+    {
+      "id": "zagreb",
+      "name": "Zagreb"
     },
     {
-      "id": "conservation",
-      "nameEn": "Conservation efforts",
-      "nameHr": "Napori očuvanja",
-      "description": "Zaštita prirodnih staništa i vrsta."
+      "id": "croatia",
+      "name": "Hrvatska"
     },
     {
-      "id": "climate_action",
-      "nameEn": "Climate action",
-      "nameHr": "Klimatsko djelovanje",
-      "description": "Borba protiv klimatskih promjena i zagovaranje održivih politika."
-    },
-    {
-      "id": "sustainable_living",
-      "nameEn": "Sustainable living",
-      "nameHr": "Održivi način života",
-      "description": "Promicanje ekološki prihvatljivih životnih stilova."
-    },
-    {
-      "id": "environmental_justice",
-      "nameEn": "Environmental justice",
-      "nameHr": "Ekološka pravda",
-      "description": "Borba protiv nerazmjernog utjecaja ekoloških problema na marginalizirane zajednice."
-    },
-    {
-      "id": "public_health",
-      "nameEn": "Public health campaigns",
-      "nameHr": "Kampanje javnog zdravstva",
-      "description": "Promicanje preventivnih zdravstvenih mjera i edukacije."
-    },
-    {
-      "id": "civil_liberties",
-      "nameEn": "Civil liberties defense",
-      "nameHr": "Obrana građanskih sloboda",
-      "description": "Zaštita osnovnih prava i sloboda od državnog zadiranja."
-    },
-    {
-      "id": "minority_rights",
-      "nameEn": "Minority rights",
-      "nameHr": "Prava manjina",
-      "description": "Zagovaranje za prava etničkih, vjerskih i drugih manjina."
-    },
-    {
-      "id": "refugee_rights",
-      "nameEn": "Refugee and migrant rights",
-      "nameHr": "Prava izbjeglica i migranata",
-      "description": "Zaštita prava raseljenih osoba i migranata."
+      "id": "eu",
+      "name": "EU"
     }
   ],
   "listings": [
@@ -162,22 +159,19 @@
       "image": "ab15c33bd522a990dd2ee9fc45c3eb2e.jpg",
       "image_og": "https://gong.hr/wp-content/uploads/2022/10/vizual-3_IG-post-2.jpg",
       "site_name": "Gong",
-      "categories": [
-        "public_education",
-        "media_advocacy",
-        "voting",
-        "lobbying"
+      "domains": [
+        "vlast"
       ],
-      "paths": [
-        "vlast",
-        "prava"
+      "ways": [
+        "watch",
+        "learn"
       ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "GONG - Građani organizirano nadgledaju glasanje",
         "url": "https://gong.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -188,22 +182,19 @@
       "image": "349cf3d450c3d131ecb422d0e85381aa.jpg",
       "image_og": "https://imamopravoznati.org/assets/logo-opengraph-7364e4f88fa3b9c60585896328afc549e121122d9e60b50dae573856772700f1.png",
       "site_name": "Imamo pravo znati",
-      "categories": [
-        "information",
-        "open_data",
-        "civil_liberties"
+      "domains": [
+        "pravo",
+        "vlast"
       ],
-      "paths": [
-        "vlast",
-        "digitalno",
-        "prava"
+      "ways": [
+        "request"
       ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "mySociety / lokalna adaptacija",
         "url": "https://www.mysociety.org/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -214,20 +205,19 @@
       "image": "7771d2a92548a3ab4f7b9af8e7b39415.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "open_data",
-        "media_advocacy"
+      "domains": [
+        "vlast",
+        "novac"
       ],
-      "paths": [
-        "vlast"
+      "ways": [
+        "watch"
       ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -238,20 +228,19 @@
       "image": "5c51ea324ea7ad4828baae5f6058280c.jpg",
       "image_og": "https://files.detektorimovine.hr/static/images/OG_hr.43b34db837e1.jpg",
       "site_name": "",
-      "categories": [
-        "information",
-        "open_data",
-        "media_advocacy"
+      "domains": [
+        "vlast",
+        "novac"
       ],
-      "paths": [
-        "vlast"
+      "ways": [
+        "watch"
       ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -262,19 +251,18 @@
       "image": "a32635d0b84f664eeedf2427ce52f99d.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "open_data"
-      ],
-      "paths": [
+      "domains": [
         "vlast"
       ],
+      "ways": [
+        "watch"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Povjerenstvo za odlučivanje o sukobu interesa",
         "url": "https://www.sukobinteresa.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -285,21 +273,18 @@
       "image": "fb8f10026d390324a10ecebdb9706a0b.jpg",
       "image_og": "http://www.kartografija-otpora.org/template/fb2.jpg",
       "site_name": "Kartografija otpora",
-      "categories": [
-        "information",
-        "protests",
-        "social_media"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [
-        "grad",
-        "prava"
+      "ways": [
+        "learn"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "Kartografija otpora",
         "url": "https://www.kartografija-otpora.org/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -310,47 +295,21 @@
       "image": "10b6d37ff028754fa4d3a90a92b73c84.jpg",
       "image_og": "",
       "site_name": "MAZ",
-      "categories": [
-        "grassroots",
-        "coalition",
-        "public_education"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [
-        "prava"
+      "ways": [
+        "join"
       ],
+      "kind": "organisation",
+      "region": "zagreb",
       "by": {
         "name": "Mreža Antifašistkinja Zagreb",
         "url": "https://www.maz.hr/"
       },
-      "type": "organization",
-      "region": "zagreb",
       "socials": {
         "facebook": "https://web.facebook.com/antifamrezazg"
       },
-      "seenAt": []
-    },
-    {
-      "id": "gong-skolica-sibenik",
-      "url": "https://gong.hr/2026/02/24/prijavi-se-na-prvu-gongovu-skolu-za-lokalne-aktiviste-u-sibeniku/",
-      "title": "GONG školica za lokalne aktiviste u Šibeniku",
-      "description": "Edukativni program za građane koji žele naučiti kako se boriti protiv korupcije na lokalnoj razini i koristiti mehanizme građanskog nadzora.",
-      "image": "b17a6e64953e334d0afe4d650695af4c.jpg",
-      "image_og": "https://gong.hr/wp-content/uploads/2026/02/Antikorupcijska-skola.png",
-      "site_name": "Gong",
-      "categories": [
-        "public_education",
-        "grassroots",
-        "lobbying"
-      ],
-      "paths": [
-        "vlast"
-      ],
-      "by": {
-        "name": "GONG",
-        "url": "https://gong.hr/"
-      },
-      "type": "event",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -361,20 +320,18 @@
       "image": "407893c34c9ce1ee8ddbe3a7aa469ffa.jpg",
       "image_og": "https://cdn.10.parlametar.hr/img/OG.png",
       "site_name": "",
-      "categories": [
-        "information",
-        "open_data",
-        "media_advocacy"
-      ],
-      "paths": [
+      "domains": [
         "vlast"
       ],
+      "ways": [
+        "watch"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Parlametar tim",
         "url": "https://parlametar.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -385,17 +342,20 @@
       "image": "0630cc6390273f1bde9fc0277e43b055.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "vlast",
+        "digitalno"
       ],
-      "paths": [],
+      "ways": [
+        "build",
+        "inform"
+      ],
+      "kind": "data",
+      "region": "croatia",
       "by": {
         "name": "Ministarstvo pravosuđa, uprave i digitalne transformacije",
         "url": "https://mpudt.gov.hr/"
       },
-      "type": "dataset",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -406,21 +366,19 @@
       "image": "d491788ce13fefac5e6d575ef49b4505.jpg",
       "image_og": "http://lookerstudio.google.com/reporting/cab3e2df-5406-4b30-aa84-244d60361a88/page/ssaoD/thumbnail?sz=full&feature=opengraph",
       "site_name": "Looker Studio",
-      "categories": [
-        "information",
-        "open_data",
-        "voting"
-      ],
-      "paths": [
+      "domains": [
         "vlast"
       ],
+      "ways": [
+        "watch"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
       },
       "organizer": "Praćenje predizbornih obećanja",
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -431,20 +389,20 @@
       "image": "b08aaa6cc8300ceb5a519c824df543a8.jpg",
       "image_og": "https://lh7-us.googleusercontent.com/docs/AHkbwyJfdsy5Ac19j4PUPNXSK2RQVBYJriDZ0nUh_acEC2wn4Vma3XK4M-FBVnwb-rOORzxISOtCm0Nw-WzLIv8w3OREnpj-bPBktydqNYy0od8fSF7sgqrB=w1200-h630-p",
       "site_name": "Google Docs",
-      "categories": [
-        "open_data",
-        "information"
-      ],
-      "paths": [
+      "domains": [
         "vlast"
       ],
+      "ways": [
+        "build",
+        "watch"
+      ],
+      "kind": "data",
+      "region": "croatia",
       "by": {
         "name": "GONG",
         "url": "https://gong.hr/"
       },
       "organizer": "Praćenje predizbornih obećanja",
-      "type": "dataset",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -455,18 +413,17 @@
       "image": "b6d3f5a066ea5b180c54d4ae7d5d95ea.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "voting"
-      ],
-      "paths": [
+      "domains": [
         "vlast"
       ],
+      "ways": [
+        "learn"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Nepoznat autor"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -477,20 +434,18 @@
       "image": "0f36b7123185c1e7428b55aee5ca1e6d.jpg",
       "image_og": "http://static1.squarespace.com/static/612e31dddf152b00b36fa792/t/612e34982215d32dd7530522/1630418073088/Ostro_SocialSharingLogo.png?format=1500w",
       "site_name": "Oštro Hrvatska",
-      "categories": [
-        "media_advocacy",
-        "information",
-        "documentary"
-      ],
-      "paths": [
+      "domains": [
         "vlast"
       ],
+      "ways": [
+        "watch"
+      ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "Oštro - Centar za istraživačko novinarstvo",
         "url": "https://www.portal-ostro.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -501,20 +456,18 @@
       "image": "428611a9d1e9c20936d71d7527ce24f7.jpg",
       "image_og": "",
       "site_name": "Public Money Public Code",
-      "categories": [
-        "public_education",
-        "app_development",
-        "open_data"
-      ],
-      "paths": [
+      "domains": [
         "digitalno"
       ],
+      "ways": [
+        "join"
+      ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "HrOpen / FSFE",
         "url": "https://fsfe.org/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -525,20 +478,19 @@
       "image": "6fb972c98dcc77893170a3739f8c6afd.jpg",
       "image_og": "https://codeforcroatia.org/uploads/default/original/1X/4c096930da7588fe0ab3110ce38fadcd3fe95987.png",
       "site_name": "Code for Croatia",
-      "categories": [
-        "app_development",
-        "open_data",
-        "grassroots"
-      ],
-      "paths": [
+      "domains": [
         "digitalno"
       ],
+      "ways": [
+        "join",
+        "build"
+      ],
+      "kind": "community",
+      "region": "croatia",
       "by": {
         "name": "Code For Croatia zajednica",
         "url": "https://codeforcroatia.org/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -549,20 +501,19 @@
       "image": "42d686d651a26dfe8a1805eee8efa832.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "app_development",
-        "open_data",
-        "cooperative"
-      ],
-      "paths": [
+      "domains": [
         "digitalno"
       ],
+      "ways": [
+        "build",
+        "join"
+      ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "Slobodna Domena zadruga",
         "url": "https://slobodnadomena.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -573,20 +524,18 @@
       "image": "a229b50042c20ad2ed6e86bdff29193e.jpg",
       "image_og": "https://popravi.to/cobrands/fixmystreet/images/fms-og_image.jpg",
       "site_name": "Popravi.to",
-      "categories": [
-        "grassroots",
-        "development",
-        "app_development"
+      "domains": [
+        "prostor"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "request"
       ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "mySociety / lokalna adaptacija",
         "url": "https://www.mysociety.org/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -597,19 +546,18 @@
       "image": "603ae1e9830ced9352b98c1a43ac10a5.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "app_development",
-        "open_data"
-      ],
-      "paths": [
+      "domains": [
         "digitalno"
       ],
+      "ways": [
+        "build"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "SRCE - Sveučilišni računski centar",
         "url": "https://www.srce.unizg.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -620,39 +568,41 @@
       "image": "2311f7bb954ed7952e02a05739b781f4.jpg",
       "image_og": "https://it-tools.tech/banner.png?v=2",
       "site_name": "",
-      "categories": [
-        "app_development"
+      "domains": [
+        "digitalno"
       ],
-      "paths": [],
+      "ways": [
+        "build"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "SRCE - Sveučilišni računski centar",
         "url": "https://www.srce.unizg.hr/"
       },
       "organizer": "SRCE",
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
-      "id": "dei-2026",
-      "url": "http://dei.srce.hr/",
-      "title": "Konferencija Dani e-infrastrukture 2026",
-      "description": "Godišnja konferencija e-infrastrukture, okupljalište korisničke zajednice Srca i entuzijasta za razvoj znanosti i visokog obrazovanja.",
-      "image": "978588198d74797faa98acc89e1d8947.jpg",
-      "image_og": "https://dei.srce.hr/sites/default/files/2025-05/DEI_web_2026_0.jpg",
+      "id": "srce",
+      "url": "https://www.srce.unizg.hr/",
+      "title": "SRCE",
+      "description": "Sveučilišni računski centar koji pruža e-infrastrukturu i usluge za znanost i visoko obrazovanje u Hrvatskoj.",
+      "image": "edb6e185d4aeaccc94a87fc9cce04771.jpg",
+      "image_og": "",
       "site_name": "",
-      "categories": [
-        "public_education",
-        "app_development"
+      "domains": [
+        "digitalno"
       ],
-      "paths": [],
+      "ways": [
+        "learn"
+      ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "SRCE - Sveučilišni računski centar",
         "url": "https://www.srce.unizg.hr/"
       },
-      "organizer": "SRCE",
-      "type": "event",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -663,18 +613,18 @@
       "image": "ea7f5cbde0767eb05b154a162d9dd47f.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "app_development",
-        "information"
+      "domains": [
+        "novac",
+        "pravo"
       ],
-      "paths": [
-        "digitalno"
+      "ways": [
+        "inform"
       ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Lada Kovjanić"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -685,20 +635,21 @@
       "image": "a7a1eeff922bc0de480f65909342f6f5.jpg",
       "image_og": "https://www.arcgis.com/sharing/rest/content/items/990a3b51cb20450d923b8996c5567308/resources/grb.png",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "development"
+      "domains": [
+        "digitalno",
+        "vlast"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "inform",
+        "build"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "Grad Zagreb",
         "url": "https://www.zagreb.hr/"
       },
       "organizer": "Grad Zagreb",
-      "type": "tool",
-      "region": "zagreb",
       "seenAt": []
     },
     {
@@ -709,20 +660,19 @@
       "image": "493ee7b98d3d6afcf7c642c0b19c83f4.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "prostor"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "inform"
       ],
+      "kind": "data",
+      "region": "zagreb",
       "by": {
         "name": "Grad Zagreb",
         "url": "https://www.zagreb.hr/"
       },
       "organizer": "Grad Zagreb",
-      "type": "dataset",
-      "region": "zagreb",
       "seenAt": []
     },
     {
@@ -733,20 +683,19 @@
       "image": "18dd8a7ea4326d24dc2c424ff257a3b5.jpg",
       "image_og": "https://www.arcgis.com/sharing/rest/content/items/b6bb6b41d3f84cebb43b5d3884d172a8/info/thumbnail/thumbnail1662025492036.png?w=500",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "prostor"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "build"
       ],
+      "kind": "data",
+      "region": "zagreb",
       "by": {
         "name": "Grad Zagreb",
         "url": "https://www.zagreb.hr/"
       },
       "organizer": "Grad Zagreb",
-      "type": "dataset",
-      "region": "zagreb",
       "seenAt": []
     },
     {
@@ -757,20 +706,19 @@
       "image": "83b5e916bf953aaea847819f64a57d88.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "prostor"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "inform"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "GDi / Grad Zagreb",
         "url": "https://www.gdi.net/"
       },
       "organizer": "Grad Zagreb",
-      "type": "tool",
-      "region": "zagreb",
       "seenAt": []
     },
     {
@@ -781,46 +729,20 @@
       "image": "b1a6d068d9309e70c6ff5b3b0a1ee434.jpg",
       "image_og": "https://bajs.informacija.hr/og-image.png",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information",
-        "development"
+      "domains": [
+        "promet"
       ],
-      "paths": [
-        "okolis",
-        "grad"
+      "ways": [
+        "inform",
+        "build"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "informacija.hr",
         "url": "https://informacija.hr/"
       },
       "organizer": "Bajs",
-      "type": "tool",
-      "region": "zagreb",
-      "seenAt": []
-    },
-    {
-      "id": "bajsanje-jarun",
-      "url": "https://bajsanje.informacija.hr/",
-      "title": "Bajsanje - vožnja Bajsom oko Jaruna",
-      "description": "Organizirani grupni izlet biciklima NextBike oko Jaruna, inicijativa za promociju javnog bicikl-sharinga u gradu.",
-      "image": "c844b6d41d0ff361c8a23459cf80267a.jpg",
-      "image_og": "",
-      "site_name": "",
-      "categories": [
-        "grassroots",
-        "sustainable_living"
-      ],
-      "paths": [
-        "okolis"
-      ],
-      "by": {
-        "name": "informacija.hr",
-        "url": "https://informacija.hr/"
-      },
-      "organizer": "Bajs",
-      "type": "event",
-      "region": "zagreb",
       "seenAt": []
     },
     {
@@ -831,22 +753,19 @@
       "image": "37885d6e8557ea65e5e11405e0627f57.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "climate_action",
-        "environmental_justice",
-        "conservation",
-        "lobbying"
+      "domains": [
+        "okolis"
       ],
-      "paths": [
-        "okolis",
-        "prava"
+      "ways": [
+        "join",
+        "request"
       ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "Zelena Akcija",
         "url": "https://www.zelena-akcija.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -857,20 +776,18 @@
       "image": "84312bf1e9406b5089b20c0acdf8af7f.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "climate_action",
-        "app_development",
-        "sustainable_living"
-      ],
-      "paths": [
+      "domains": [
         "okolis"
       ],
+      "ways": [
+        "request"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Zelena Akcija",
         "url": "https://www.zelena-akcija.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -881,20 +798,19 @@
       "image": "1b53c41038d4c490366993cf4cb69223.jpg",
       "image_og": "https://sindikatbiciklista.hr/wp-content/uploads/2023/01/280x280.png",
       "site_name": "Sindikat biciklista",
-      "categories": [
-        "grassroots",
-        "lobbying",
-        "sustainable_living"
-      ],
-      "paths": [
+      "domains": [
+        "promet",
         "okolis"
       ],
+      "ways": [
+        "join"
+      ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "Sindikat biciklista",
         "url": "https://sindikatbiciklista.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "socials": {
         "facebook": "https://web.facebook.com/sindikatbiciklista"
       },
@@ -908,18 +824,17 @@
       "image": "1327690b2765f2f44ef406fbfba97e0b.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "app_development"
+      "domains": [
+        "promet"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "inform"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "Neformalni autor"
       },
-      "type": "tool",
-      "region": "zagreb",
       "seenAt": []
     },
     {
@@ -930,17 +845,19 @@
       "image": "1080d600427385d4cd02d260edb28eee.jpg",
       "image_og": "https://www.promet-info.hr/Data/Sites/-1/media/images/npt_meta_image.png",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "promet",
+        "prostor"
       ],
-      "paths": [],
+      "ways": [
+        "build"
+      ],
+      "kind": "data",
+      "region": "croatia",
       "by": {
         "name": "Ministarstvo mora, prometa i infrastrukture",
         "url": "https://mmpi.gov.hr/"
       },
-      "type": "dataset",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -951,16 +868,17 @@
       "image": "36db2046058c9647dbab1151ea8eff9c.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "novac"
       ],
-      "paths": [],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Bisnode / Dun & Bradstreet"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -971,17 +889,18 @@
       "image": "9361ebfaac473c73f33a80e12c8609ec.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "novac"
       ],
-      "paths": [],
+      "ways": [
+        "watch"
+      ],
+      "kind": "tool",
+      "region": "eu",
       "by": {
         "name": "North Data GmbH",
         "url": "https://www.northdata.com/"
       },
-      "type": "tool",
-      "region": "eu",
       "seenAt": []
     },
     {
@@ -992,16 +911,17 @@
       "image": "7532eb9e617695741d91c310ea18e18e.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "ethical_consumerism",
-        "information"
+      "domains": [
+        "novac"
       ],
-      "paths": [],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "Neformalni autor"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -1012,17 +932,18 @@
       "image": "d86f905956b8adcd36ab8c5a642f0207.jpg",
       "image_og": "https://www.arhium.hr/opengraph-image.png?opengraph-image.f9837fe4.png",
       "site_name": "Arhium",
-      "categories": [
-        "open_data",
-        "information"
+      "domains": [
+        "prostor"
       ],
-      "paths": [],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "crisp.hr",
         "url": "https://crisp.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -1033,18 +954,18 @@
       "image": "e4e9451510a4a5f2e9db08fbda6deb61.jpg",
       "image_og": "https://nemadima.hr/og-image.png",
       "site_name": "Nema dima",
-      "categories": [
-        "public_health",
-        "information",
-        "app_development"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "croatia",
       "by": {
         "name": "crisp.hr",
         "url": "https://crisp.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -1055,21 +976,19 @@
       "image": "8b7a1be6bac29a9101bcf353ae9c81a4.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "civil_liberties",
-        "minority_rights",
-        "refugee_rights",
-        "public_education"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [
-        "prava"
+      "ways": [
+        "join",
+        "learn"
       ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "Centar za mirovne studije",
         "url": "https://www.cms.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -1080,20 +999,19 @@
       "image": "72e79a7e55ba86b60b26e3cfcfba59e7.jpg",
       "image_og": "",
       "site_name": "Shaping Europe’s digital future",
-      "categories": [
-        "policy",
-        "information",
-        "digital_security"
+      "domains": [
+        "digitalno",
+        "pravo"
       ],
-      "paths": [
-        "digitalno"
+      "ways": [
+        "learn"
       ],
+      "kind": "reading",
+      "region": "eu",
       "by": {
         "name": "Europska komisija",
         "url": "https://commission.europa.eu/"
       },
-      "type": "information",
-      "region": "eu",
       "seenAt": []
     },
     {
@@ -1104,17 +1022,18 @@
       "image": "bc50de65f7ee5b8453d1bf83cc8b6efd.jpg",
       "image_og": "http://static1.squarespace.com/static/5b79011d266c077298791201/t/620dbe2f547ffc3c39ca67d3/1645067823170/DataReportal+Social+Sharing+Image+02.png?format=1500w",
       "site_name": "DataReportal – Global Digital Insights",
-      "categories": [
-        "information",
-        "open_data"
+      "domains": [
+        "digitalno"
       ],
-      "paths": [],
+      "ways": [
+        "build"
+      ],
+      "kind": "data",
+      "region": "eu",
       "by": {
         "name": "Kepios",
         "url": "https://kepios.com/"
       },
-      "type": "dataset",
-      "region": "eu",
       "seenAt": []
     },
     {
@@ -1125,18 +1044,18 @@
       "image": "5d5329166ca564835922a3ca6fe1891f.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "open_data",
-        "policy"
+      "domains": [
+        "pravo"
       ],
-      "paths": [],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "eu",
       "by": {
         "name": "Europska komisija",
         "url": "https://commission.europa.eu/"
       },
-      "type": "tool",
-      "region": "eu",
       "seenAt": []
     },
     {
@@ -1147,18 +1066,19 @@
       "image": "78a2e0353e53ca513749367343ffb680.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "public_education",
-        "grassroots",
-        "minority_rights"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [],
+      "ways": [
+        "learn",
+        "join"
+      ],
+      "kind": "community",
+      "region": "croatia",
       "by": {
         "name": "Znanost u prolazu",
         "url": "https://znanostuprolazu.com.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -1169,17 +1089,19 @@
       "image": "6548967b4367f092d0888dc0e58b6b25.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "public_education",
-        "grassroots"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [],
+      "ways": [
+        "learn",
+        "join"
+      ],
+      "kind": "organisation",
+      "region": "croatia",
       "by": {
         "name": "Udruga Penkala – Znanstvena spajalica",
         "url": "https://udruga-penkala.hr/"
       },
-      "type": "organization",
-      "region": "croatia",
       "seenAt": []
     },
     {
@@ -1190,21 +1112,18 @@
       "image": "",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "open_data",
-        "app_development"
+      "domains": [
+        "pravo"
       ],
-      "paths": [
-        "vlast",
-        "grad"
+      "ways": [
+        "inform"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "Augument",
         "url": "https://augument.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": [
         "zgbit-12"
       ]
@@ -1217,19 +1136,18 @@
       "image": "874545b735d7db34aedb241c6ca3f114.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "information",
-        "public_education"
+      "domains": [
+        "drustvo"
       ],
-      "paths": [
-        "grad"
+      "ways": [
+        "inform"
       ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "Mreža mladih Hrvatske",
         "url": "https://www.mmh.hr/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": [
         "zgbit-12"
       ]
@@ -1242,20 +1160,19 @@
       "image": "9a8a55541c4bded9d6c7b3025de36b21.jpg",
       "image_og": "",
       "site_name": "",
-      "categories": [
-        "open_data",
-        "climate_action"
-      ],
-      "paths": [
+      "domains": [
         "okolis",
-        "grad"
+        "prostor"
       ],
+      "ways": [
+        "inform"
+      ],
+      "kind": "tool",
+      "region": "zagreb",
       "by": {
         "name": "ListLabs",
         "url": "https://listlabs.net/"
       },
-      "type": "tool",
-      "region": "croatia",
       "seenAt": [
         "zgbit-12"
       ]

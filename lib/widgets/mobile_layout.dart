@@ -1,8 +1,9 @@
-import 'package:aktivizam/data/activism_path.dart';
-import 'package:aktivizam/data/activitsm_categories.dart';
+import 'package:aktivizam/providers/filter_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/common.dart';
+import 'package:aktivizam/widgets/filter_panel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MobileHeader extends StatelessWidget {
   final VoidCallback onSuggest;
@@ -84,87 +85,27 @@ class MobileSearchBar extends StatelessWidget {
   }
 }
 
-class MobilePathRow extends StatelessWidget {
-  final ActivismPath? selectedPath;
-  final void Function(ActivismPath?) onSelectPath;
-
-  const MobilePathRow({
-    super.key,
-    required this.selectedPath,
-    required this.onSelectPath,
-  });
+/// Opens the filter bottom sheet; shows how many panel values are ticked.
+class MobileFilterButton extends ConsumerWidget {
+  const MobileFilterButton({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(filterProvider.select((f) => f.panelCount));
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.only(top: 2, bottom: 10),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(
-          children: [
-            PillChip(
-              label: 'Sve',
-              selected: selectedPath == null,
-              onTap: () => onSelectPath(null),
-            ),
-            ...ActivismPaths.paths.map(
-              (path) => Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: PillChip(
-                  label: '${path.emoji} ${path.titleHr}',
-                  selected: selectedPath?.id == path.id,
-                  onTap: () => onSelectPath(path),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class MobileFilterRow extends StatelessWidget {
-  final List<ActivismCategory> filters;
-  final void Function(ActivismCategory, bool) onToggle;
-  final VoidCallback onClearAll;
-
-  const MobileFilterRow({
-    super.key,
-    required this.filters,
-    required this.onToggle,
-    required this.onClearAll,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.only(bottom: 12),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(
-          children: [
-            PillChip(
-              label: 'Svi',
-              selected: filters.isEmpty,
-              onTap: onClearAll,
-            ),
-            ...ActivismCategories.categories.map((e) {
-              final selected = filters.contains(e);
-              return Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: PillChip(
-                  label: e.nameHr,
-                  selected: selected,
-                  onTap: () => onToggle(e, !selected),
-                ),
-              );
-            }),
-          ],
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: OutlinedButton.icon(
+          onPressed: () => showFilterSheet(context),
+          icon: const Icon(Icons.tune, size: 16),
+          label: Text(count > 0 ? 'Filteri ($count)' : 'Filteri'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: primaryColor,
+            side: const BorderSide(color: primaryColor),
+          ),
         ),
       ),
     );

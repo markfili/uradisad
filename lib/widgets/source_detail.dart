@@ -1,9 +1,12 @@
 import 'package:aktivizam/data/activism_source.dart';
+import 'package:aktivizam/data/vocabulary.dart';
+import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -94,7 +97,7 @@ class LinkDetailDialog extends StatelessWidget {
   }
 }
 
-class LinkDetailBody extends StatelessWidget {
+class LinkDetailBody extends ConsumerWidget {
   final ActivismSource source;
   final double bottomPadding;
 
@@ -105,7 +108,20 @@ class LinkDetailBody extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vocab = ref.watch(vocabularyProvider) ?? const Vocabulary();
+    final domains = [
+      for (final id in source.domains)
+        if (vocab.domain(id) != null) vocab.domain(id)!,
+    ];
+    final ways = [
+      for (final id in source.ways)
+        if (vocab.way(id) != null) vocab.way(id)!,
+    ];
+    final facts = [
+      if (source.kind.isNotEmpty) vocab.kindName(source.kind),
+      if (source.region.isNotEmpty) vocab.regionName(source.region),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -157,14 +173,26 @@ class LinkDetailBody extends StatelessWidget {
               ),
               const SizedBox(height: 12),
 
-              if (source.categories.isNotEmpty)
+              if (domains.isNotEmpty)
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: source.categories
-                      .map((e) => CategoryChip(label: e.nameHr))
-                      .toList(),
+                  children: [for (final d in domains) CategoryChip(label: d.name)],
                 ),
+              if (facts.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  facts.join(' · '),
+                  style: const TextStyle(fontSize: 13, color: textSecondary),
+                ),
+              ],
+              for (final w in ways) ...[
+                const SizedBox(height: 6),
+                Text(
+                  w.imperative,
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: primaryColor),
+                ),
+              ],
 
               const SizedBox(height: 16),
               const Divider(color: cardBorderColor),

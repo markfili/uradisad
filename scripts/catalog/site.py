@@ -84,7 +84,13 @@ def render_site(catalog, out_dir, site_url, site_name) -> None:
     listings = {l.id: l for l in catalog.listings}
     series = {s.id: s for s in catalog.series}
     env.globals.update(site_name=site_name, suggest_email=SUGGEST_EMAIL, series=series,
-                       listings=listings, events_by_id={e.id: e for e in events})
+                       listings=listings, events_by_id={e.id: e for e in events},
+                       domains=catalog.domains, ways=catalog.ways, kinds=catalog.kinds,
+                       regions=catalog.regions,
+                       domain_by_id={d.id: d for d in catalog.domains},
+                       way_by_id={w.id: w for w in catalog.ways},
+                       kind_by_id={k.id: k for k in catalog.kinds},
+                       region_by_id={r.id: r for r in catalog.regions})
 
     # Images: screenshots at 1200x750, note images at most 1200 wide.
     shots = {}

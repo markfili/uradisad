@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:aktivizam/data/activism_api.dart';
-import 'package:aktivizam/data/activitsm_categories.dart';
 import 'package:aktivizam/data/data_result.dart';
 import 'package:aktivizam/data/source_repository.dart';
 import 'package:aktivizam/providers/sources_provider.dart';
@@ -31,8 +30,23 @@ String catalogJson({
     jsonEncode({
       'schemaVersion': schemaVersion,
       if (withTimestamp) 'generatedAt': (at ?? DateTime.utc(2100)).toIso8601String(),
-      'categories': [
-        {'id': 'remote_cat', 'nameEn': 'Remote', 'nameHr': 'Udaljeno', 'description': ''},
+      'domains': [
+        {'id': 'remote_dom', 'name': 'Udaljeno', 'description': '', 'dcat': ['GOVE']},
+      ],
+      'ways': [
+        {
+          'id': 'inform',
+          'chip': 'Informacije',
+          'imperative': 'Saznaj',
+          'firstPerson': 'Tražim informacije',
+          'headline': 'saznati',
+        },
+      ],
+      'kinds': [
+        {'id': 'data', 'name': 'Podaci'},
+      ],
+      'regions': [
+        {'id': 'zagreb', 'name': 'Zagreb'},
       ],
       'listings': [
         {
@@ -40,7 +54,10 @@ String catalogJson({
           'url': 'https://example.org/',
           'title': title,
           'description': 'd',
-          'categories': ['remote_cat'],
+          'domains': ['remote_dom'],
+          'ways': ['inform'],
+          'kind': 'data',
+          'region': 'zagreb',
           'organizer': 'Neka Grupa',
           'seenAt': ['zgbit-12'],
         },
@@ -65,7 +82,7 @@ void main() {
 
       expect(local.source, DataSource.asset);
       expect(local.sources, isNotEmpty);
-      expect(local.categories, isNotEmpty);
+      expect(local.vocabulary.domains, isNotEmpty);
       expect(local.generatedAt, isNotNull);
     });
 
@@ -79,7 +96,7 @@ void main() {
       expect(listing.title, 'Remote');
       expect(listing.id, 'example');
       expect(listing.organizer, 'Neka Grupa');
-      expect(local.categories.single.id, 'remote_cat');
+      expect(local.vocabulary.domains.single.id, 'remote_dom');
     });
 
     test('a broken download throws and keeps the previous cache', () async {
@@ -94,10 +111,21 @@ void main() {
       expect(local.sources.single.title, 'Good');
     });
 
-    test('listings get their categories on the first parse', () async {
-      ActivismCategories.setCategories([]);
+    test('the vocabulary and listing IDs parse together', () async {
       final remote = await SourceRepository(onlineApi()).fetchRemote();
-      expect(remote.sources.single.categories.map((c) => c.id), ['remote_cat']);
+      final listing = remote.sources.single;
+      expect(listing.domains, ['remote_dom']);
+      expect(listing.ways, ['inform']);
+      expect(listing.kind, 'data');
+      expect(listing.region, 'zagreb');
+      final vocab = remote.vocabulary;
+      expect(vocab.domain('remote_dom')!.name, 'Udaljeno');
+      expect(vocab.domain('remote_dom')!.dcat, ['GOVE']);
+      expect(vocab.way('inform')!.firstPerson, 'Tražim informacije');
+      expect(vocab.kindName('data'), 'Podaci');
+      expect(vocab.regionName('zagreb'), 'Zagreb');
+      expect(vocab.kindName('unknown'), 'unknown');
+      expect(vocab.regionName('unknown'), 'unknown');
     });
 
     test('fetchRemote throws when offline', () async {
@@ -128,7 +156,7 @@ void main() {
     });
 
     test('a corrupt cache falls back to the bundled catalog', () async {
-      await SharedPreferencesAsync().setString('catalog.v2', '{bad');
+      await SharedPreferencesAsync().setString('catalog.v3', '{bad');
 
       final local = await SourceRepository(FakeApi()).loadLocal();
       expect(local.source, DataSource.asset);
@@ -150,7 +178,7 @@ void main() {
 
     test('a higher schemaVersion in the cache falls back to the bundled catalog', () async {
       await SharedPreferencesAsync().setString(
-        'catalog.v2',
+        'catalog.v3',
         catalogJson(title: 'Future', schemaVersion: kSupportedSchemaVersion + 1),
       );
 
@@ -158,18 +186,43 @@ void main() {
       expect(local.source, DataSource.asset);
     });
 
+    test('a lower schemaVersion in the cache falls back to the bundled catalog', () async {
+      await SharedPreferencesAsync().setString(
+        'catalog.v3',
+        catalogJson(title: 'Old', schemaVersion: kSupportedSchemaVersion - 1),
+      );
+
+      final local = await SourceRepository(FakeApi()).loadLocal();
+      expect(local.source, DataSource.asset);
+    });
+
+    test('a lower schemaVersion from the remote keeps the cached data', () async {
+      await SourceRepository(onlineApi(title: 'Good')).fetchRemote();
+
+      final old = FakeApi(catalog: catalogJson(title: 'Old', schemaVersion: kSupportedSchemaVersion - 1));
+      await expectLater(
+        SourceRepository(old).fetchRemote(),
+        throwsA(isA<UnsupportedSchemaException>()),
+      );
+
+      final local = await SourceRepository(FakeApi()).loadLocal();
+      expect(local.source, DataSource.cache);
+      expect(local.sources.single.title, 'Good');
+    });
+
     test('old cache keys are removed after the first save', () async {
       final prefs = SharedPreferencesAsync();
-      for (final key in ['catalog.manifest', 'catalog.categories', 'catalog.sources']) {
+      const legacy = ['catalog.v2', 'catalog.manifest', 'catalog.categories', 'catalog.sources'];
+      for (final key in legacy) {
         await prefs.setString(key, 'old');
       }
 
       await SourceRepository(onlineApi()).fetchRemote();
 
-      for (final key in ['catalog.manifest', 'catalog.categories', 'catalog.sources']) {
+      for (final key in legacy) {
         expect(await prefs.getString(key), isNull, reason: key);
       }
-      expect(await prefs.getString('catalog.v2'), isNotNull);
+      expect(await prefs.getString('catalog.v3'), isNotNull);
     });
   });
 

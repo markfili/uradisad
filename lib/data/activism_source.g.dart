@@ -27,18 +27,19 @@ _ActivismSource _$ActivismSourceFromJson(Map<String, dynamic> json) =>
       title: json['title'] as String? ?? '',
       description: json['description'] as String? ?? '',
       link: json['url'] as String? ?? '',
-      categories: json['categories'] == null
-          ? const []
-          : _categoriesFromJson(json['categories']),
-      paths:
-          (json['paths'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      domains: (json['domains'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      ways:
+          (json['ways'] as List<dynamic>?)?.map((e) => e as String).toList() ??
               const [],
+      kind: json['kind'] as String? ?? '',
+      region: json['region'] as String? ?? '',
       by: json['by'] == null
           ? null
           : ActivismSourceAuthor.fromJson(json['by'] as Map<String, dynamic>),
       organizer: json['organizer'] as String?,
-      type: json['type'] as String?,
-      region: json['region'] as String?,
       socials: json['socials'] as Map<String, dynamic>?,
       seenAt: (json['seenAt'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -53,12 +54,12 @@ Map<String, dynamic> _$ActivismSourceToJson(_ActivismSource instance) =>
       'title': instance.title,
       'description': instance.description,
       'url': instance.link,
-      'categories': _categoriesToJson(instance.categories),
-      'paths': instance.paths,
+      'domains': instance.domains,
+      'ways': instance.ways,
+      'kind': instance.kind,
+      'region': instance.region,
       'by': instance.by,
       'organizer': instance.organizer,
-      'type': instance.type,
-      'region': instance.region,
       'socials': instance.socials,
       'seenAt': instance.seenAt,
     };

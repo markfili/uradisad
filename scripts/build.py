@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from catalog import export, fingerprint, site  # noqa: E402
-from catalog.load import load  # noqa: E402
-from catalog.validate import validate  # noqa: E402
+from catalog.load import LoadError, load  # noqa: E402
+from catalog.validate import find_warnings, validate  # noqa: E402
 
 
 def main() -> int:
@@ -32,13 +32,23 @@ def main() -> int:
         print("Run scripts/update.sh (or build.py) before pushing.", file=sys.stderr)
         return 1
 
-    cat = load(ROOT / "data", ROOT / "assets")
+    try:
+        cat = load(ROOT / "data", ROOT / "assets")
+    except LoadError as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 1
     errors = validate(cat)
     if errors:
         for e in errors:
             print(f"ERROR {e}", file=sys.stderr)
         print(f"{len(errors)} error(s); build stopped.", file=sys.stderr)
         return 1
+
+    warnings = find_warnings(cat)
+    for w in warnings:
+        print(f"WARNING {w}", file=sys.stderr)
+    if warnings:
+        print(f"{len(warnings)} warning(s).", file=sys.stderr)
 
     export.derive_seen_at(cat)
     export.write_catalog_json(cat, ROOT / "assets" / "catalog.json")

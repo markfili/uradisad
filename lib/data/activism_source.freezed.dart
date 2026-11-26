@@ -345,13 +345,14 @@ mixin _$ActivismSource {
   String get description;
   @JsonKey(name: 'url')
   String get link;
-  @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-  List<ActivismCategory> get categories;
-  List<String> get paths;
+
+  /// Vocabulary IDs (see `Vocabulary`); the first domain is the primary one.
+  List<String> get domains;
+  List<String> get ways;
+  String get kind;
+  String get region;
   ActivismSourceAuthor? get by;
   String? get organizer;
-  String? get type;
-  String? get region;
   Map<String, dynamic>? get socials;
 
   /// IDs of the notes (`events`) that mention this listing.
@@ -383,14 +384,14 @@ mixin _$ActivismSource {
                 other.description == _this.description) &&
             (identical(other.link, _this.link) || other.link == _this.link) &&
             const DeepCollectionEquality()
-                .equals(other.categories, _this.categories) &&
-            const DeepCollectionEquality().equals(other.paths, _this.paths) &&
+                .equals(other.domains, _this.domains) &&
+            const DeepCollectionEquality().equals(other.ways, _this.ways) &&
+            (identical(other.kind, _this.kind) || other.kind == _this.kind) &&
+            (identical(other.region, _this.region) ||
+                other.region == _this.region) &&
             (identical(other.by, _this.by) || other.by == _this.by) &&
             (identical(other.organizer, _this.organizer) ||
                 other.organizer == _this.organizer) &&
-            (identical(other.type, _this.type) || other.type == _this.type) &&
-            (identical(other.region, _this.region) ||
-                other.region == _this.region) &&
             const DeepCollectionEquality()
                 .equals(other.socials, _this.socials) &&
             const DeepCollectionEquality().equals(other.seenAt, _this.seenAt));
@@ -407,12 +408,12 @@ mixin _$ActivismSource {
         _this.title,
         _this.description,
         _this.link,
-        const DeepCollectionEquality().hash(_this.categories),
-        const DeepCollectionEquality().hash(_this.paths),
+        const DeepCollectionEquality().hash(_this.domains),
+        const DeepCollectionEquality().hash(_this.ways),
+        _this.kind,
+        _this.region,
         _this.by,
         _this.organizer,
-        _this.type,
-        _this.region,
         const DeepCollectionEquality().hash(_this.socials),
         const DeepCollectionEquality().hash(_this.seenAt));
   }
@@ -420,7 +421,7 @@ mixin _$ActivismSource {
   @override
   String toString() {
     final _this = this as ActivismSource;
-    return 'ActivismSource(id: ${_this.id}, image: ${_this.image}, title: ${_this.title}, description: ${_this.description}, link: ${_this.link}, categories: ${_this.categories}, paths: ${_this.paths}, by: ${_this.by}, organizer: ${_this.organizer}, type: ${_this.type}, region: ${_this.region}, socials: ${_this.socials}, seenAt: ${_this.seenAt})';
+    return 'ActivismSource(id: ${_this.id}, image: ${_this.image}, title: ${_this.title}, description: ${_this.description}, link: ${_this.link}, domains: ${_this.domains}, ways: ${_this.ways}, kind: ${_this.kind}, region: ${_this.region}, by: ${_this.by}, organizer: ${_this.organizer}, socials: ${_this.socials}, seenAt: ${_this.seenAt})';
   }
 }
 
@@ -436,13 +437,12 @@ abstract mixin class $ActivismSourceCopyWith<$Res> {
       String title,
       String description,
       @JsonKey(name: 'url') String link,
-      @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-      List<ActivismCategory> categories,
-      List<String> paths,
+      List<String> domains,
+      List<String> ways,
+      String kind,
+      String region,
       ActivismSourceAuthor? by,
       String? organizer,
-      String? type,
-      String? region,
       Map<String, dynamic>? socials,
       List<String> seenAt});
 
@@ -467,12 +467,12 @@ class _$ActivismSourceCopyWithImpl<$Res>
     Object? title = null,
     Object? description = null,
     Object? link = null,
-    Object? categories = null,
-    Object? paths = null,
+    Object? domains = null,
+    Object? ways = null,
+    Object? kind = null,
+    Object? region = null,
     Object? by = freezed,
     Object? organizer = freezed,
-    Object? type = freezed,
-    Object? region = freezed,
     Object? socials = freezed,
     Object? seenAt = null,
   }) {
@@ -497,14 +497,22 @@ class _$ActivismSourceCopyWithImpl<$Res>
           ? _self.link
           : link // ignore: cast_nullable_to_non_nullable
               as String,
-      categories: null == categories
-          ? _self.categories
-          : categories // ignore: cast_nullable_to_non_nullable
-              as List<ActivismCategory>,
-      paths: null == paths
-          ? _self.paths
-          : paths // ignore: cast_nullable_to_non_nullable
+      domains: null == domains
+          ? _self.domains
+          : domains // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      ways: null == ways
+          ? _self.ways
+          : ways // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      kind: null == kind
+          ? _self.kind
+          : kind // ignore: cast_nullable_to_non_nullable
+              as String,
+      region: null == region
+          ? _self.region
+          : region // ignore: cast_nullable_to_non_nullable
+              as String,
       by: freezed == by
           ? _self.by
           : by // ignore: cast_nullable_to_non_nullable
@@ -512,14 +520,6 @@ class _$ActivismSourceCopyWithImpl<$Res>
       organizer: freezed == organizer
           ? _self.organizer
           : organizer // ignore: cast_nullable_to_non_nullable
-              as String?,
-      type: freezed == type
-          ? _self.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      region: freezed == region
-          ? _self.region
-          : region // ignore: cast_nullable_to_non_nullable
               as String?,
       socials: freezed == socials
           ? _self.socials
@@ -646,13 +646,12 @@ extension ActivismSourcePatterns on ActivismSource {
             String title,
             String description,
             @JsonKey(name: 'url') String link,
-            @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-            List<ActivismCategory> categories,
-            List<String> paths,
+            List<String> domains,
+            List<String> ways,
+            String kind,
+            String region,
             ActivismSourceAuthor? by,
             String? organizer,
-            String? type,
-            String? region,
             Map<String, dynamic>? socials,
             List<String> seenAt)?
         $default, {
@@ -667,12 +666,12 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.title,
             _that.description,
             _that.link,
-            _that.categories,
-            _that.paths,
+            _that.domains,
+            _that.ways,
+            _that.kind,
+            _that.region,
             _that.by,
             _that.organizer,
-            _that.type,
-            _that.region,
             _that.socials,
             _that.seenAt);
       case _:
@@ -701,13 +700,12 @@ extension ActivismSourcePatterns on ActivismSource {
             String title,
             String description,
             @JsonKey(name: 'url') String link,
-            @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-            List<ActivismCategory> categories,
-            List<String> paths,
+            List<String> domains,
+            List<String> ways,
+            String kind,
+            String region,
             ActivismSourceAuthor? by,
             String? organizer,
-            String? type,
-            String? region,
             Map<String, dynamic>? socials,
             List<String> seenAt)
         $default,
@@ -721,12 +719,12 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.title,
             _that.description,
             _that.link,
-            _that.categories,
-            _that.paths,
+            _that.domains,
+            _that.ways,
+            _that.kind,
+            _that.region,
             _that.by,
             _that.organizer,
-            _that.type,
-            _that.region,
             _that.socials,
             _that.seenAt);
       case _:
@@ -754,13 +752,12 @@ extension ActivismSourcePatterns on ActivismSource {
             String title,
             String description,
             @JsonKey(name: 'url') String link,
-            @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-            List<ActivismCategory> categories,
-            List<String> paths,
+            List<String> domains,
+            List<String> ways,
+            String kind,
+            String region,
             ActivismSourceAuthor? by,
             String? organizer,
-            String? type,
-            String? region,
             Map<String, dynamic>? socials,
             List<String> seenAt)?
         $default,
@@ -774,12 +771,12 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.title,
             _that.description,
             _that.link,
-            _that.categories,
-            _that.paths,
+            _that.domains,
+            _that.ways,
+            _that.kind,
+            _that.region,
             _that.by,
             _that.organizer,
-            _that.type,
-            _that.region,
             _that.socials,
             _that.seenAt);
       case _:
@@ -797,17 +794,16 @@ class _ActivismSource implements ActivismSource {
       this.title = '',
       this.description = '',
       @JsonKey(name: 'url') this.link = '',
-      @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-      List<ActivismCategory> categories = const [],
-      List<String> paths = const [],
+      List<String> domains = const [],
+      List<String> ways = const [],
+      this.kind = '',
+      this.region = '',
       this.by,
       this.organizer,
-      this.type,
-      this.region,
       Map<String, dynamic>? socials,
       List<String> seenAt = const []})
-      : _categories = categories,
-        _paths = paths,
+      : _domains = domains,
+        _ways = ways,
         _socials = socials,
         _seenAt = seenAt;
   factory _ActivismSource.fromJson(Map<String, dynamic> json) =>
@@ -828,32 +824,38 @@ class _ActivismSource implements ActivismSource {
   @override
   @JsonKey(name: 'url')
   final String link;
-  final List<ActivismCategory> _categories;
-  @override
-  @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-  List<ActivismCategory> get categories {
-    if (_categories is EqualUnmodifiableListView) return _categories;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_categories);
-  }
 
-  final List<String> _paths;
+  /// Vocabulary IDs (see `Vocabulary`); the first domain is the primary one.
+  final List<String> _domains;
+
+  /// Vocabulary IDs (see `Vocabulary`); the first domain is the primary one.
   @override
   @JsonKey()
-  List<String> get paths {
-    if (_paths is EqualUnmodifiableListView) return _paths;
+  List<String> get domains {
+    if (_domains is EqualUnmodifiableListView) return _domains;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_paths);
+    return EqualUnmodifiableListView(_domains);
   }
 
+  final List<String> _ways;
+  @override
+  @JsonKey()
+  List<String> get ways {
+    if (_ways is EqualUnmodifiableListView) return _ways;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_ways);
+  }
+
+  @override
+  @JsonKey()
+  final String kind;
+  @override
+  @JsonKey()
+  final String region;
   @override
   final ActivismSourceAuthor? by;
   @override
   final String? organizer;
-  @override
-  final String? type;
-  @override
-  final String? region;
   final Map<String, dynamic>? _socials;
   @override
   Map<String, dynamic>? get socials {
@@ -902,14 +904,13 @@ class _ActivismSource implements ActivismSource {
             (identical(other.description, description) ||
                 other.description == description) &&
             (identical(other.link, link) || other.link == link) &&
-            const DeepCollectionEquality()
-                .equals(other.categories, _categories) &&
-            const DeepCollectionEquality().equals(other.paths, _paths) &&
+            const DeepCollectionEquality().equals(other.domains, _domains) &&
+            const DeepCollectionEquality().equals(other.ways, _ways) &&
+            (identical(other.kind, kind) || other.kind == kind) &&
+            (identical(other.region, region) || other.region == region) &&
             (identical(other.by, by) || other.by == by) &&
             (identical(other.organizer, organizer) ||
                 other.organizer == organizer) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.region, region) || other.region == region) &&
             const DeepCollectionEquality().equals(other.socials, _socials) &&
             const DeepCollectionEquality().equals(other.seenAt, _seenAt));
   }
@@ -924,19 +925,19 @@ class _ActivismSource implements ActivismSource {
         title,
         description,
         link,
-        const DeepCollectionEquality().hash(_categories),
-        const DeepCollectionEquality().hash(_paths),
+        const DeepCollectionEquality().hash(_domains),
+        const DeepCollectionEquality().hash(_ways),
+        kind,
+        region,
         by,
         organizer,
-        type,
-        region,
         const DeepCollectionEquality().hash(_socials),
         const DeepCollectionEquality().hash(_seenAt));
   }
 
   @override
   String toString() {
-    return 'ActivismSource(id: $id, image: $image, title: $title, description: $description, link: $link, categories: $categories, paths: $paths, by: $by, organizer: $organizer, type: $type, region: $region, socials: $socials, seenAt: $seenAt)';
+    return 'ActivismSource(id: $id, image: $image, title: $title, description: $description, link: $link, domains: $domains, ways: $ways, kind: $kind, region: $region, by: $by, organizer: $organizer, socials: $socials, seenAt: $seenAt)';
   }
 }
 
@@ -954,13 +955,12 @@ abstract mixin class _$ActivismSourceCopyWith<$Res>
       String title,
       String description,
       @JsonKey(name: 'url') String link,
-      @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson)
-      List<ActivismCategory> categories,
-      List<String> paths,
+      List<String> domains,
+      List<String> ways,
+      String kind,
+      String region,
       ActivismSourceAuthor? by,
       String? organizer,
-      String? type,
-      String? region,
       Map<String, dynamic>? socials,
       List<String> seenAt});
 
@@ -986,12 +986,12 @@ class __$ActivismSourceCopyWithImpl<$Res>
     Object? title = null,
     Object? description = null,
     Object? link = null,
-    Object? categories = null,
-    Object? paths = null,
+    Object? domains = null,
+    Object? ways = null,
+    Object? kind = null,
+    Object? region = null,
     Object? by = freezed,
     Object? organizer = freezed,
-    Object? type = freezed,
-    Object? region = freezed,
     Object? socials = freezed,
     Object? seenAt = null,
   }) {
@@ -1016,14 +1016,22 @@ class __$ActivismSourceCopyWithImpl<$Res>
           ? _self.link
           : link // ignore: cast_nullable_to_non_nullable
               as String,
-      categories: null == categories
-          ? _self._categories
-          : categories // ignore: cast_nullable_to_non_nullable
-              as List<ActivismCategory>,
-      paths: null == paths
-          ? _self._paths
-          : paths // ignore: cast_nullable_to_non_nullable
+      domains: null == domains
+          ? _self._domains
+          : domains // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      ways: null == ways
+          ? _self._ways
+          : ways // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      kind: null == kind
+          ? _self.kind
+          : kind // ignore: cast_nullable_to_non_nullable
+              as String,
+      region: null == region
+          ? _self.region
+          : region // ignore: cast_nullable_to_non_nullable
+              as String,
       by: freezed == by
           ? _self.by
           : by // ignore: cast_nullable_to_non_nullable
@@ -1031,14 +1039,6 @@ class __$ActivismSourceCopyWithImpl<$Res>
       organizer: freezed == organizer
           ? _self.organizer
           : organizer // ignore: cast_nullable_to_non_nullable
-              as String?,
-      type: freezed == type
-          ? _self.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      region: freezed == region
-          ? _self.region
-          : region // ignore: cast_nullable_to_non_nullable
               as String?,
       socials: freezed == socials
           ? _self._socials

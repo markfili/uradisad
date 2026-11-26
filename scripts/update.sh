@@ -14,7 +14,6 @@
 #   git config core.hooksPath scripts/hooks
 #
 # Preview the site locally:   .venv/bin/python build.py --serve
-# Reassign paths/categories:  ANTHROPIC_API_KEY=... .venv/bin/python suggest/suggest_assignments.py
 
 set -e
 

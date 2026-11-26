@@ -4,6 +4,17 @@
   <h1>{{ listing.title }}</h1>
   <img src="{{ card_image(listing) }}" alt="{{ listing.title }}" width="1200" height="750">
   <p>{{ listing.description }}</p>
+  <dl>
+    <dt>Tema</dt>
+    <dd>{% for d in listing.domains %}{{ domain_by_id[d].name }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    <dt>Želim</dt>
+    <dd>{% for w in listing.ways %}{{ way_by_id[w].imperative }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    <dt>Vrsta</dt>
+    <dd>{{ kind_by_id[listing.kind].name }}</dd>
+    <dt>Mjesto</dt>
+    <dd>{{ region_by_id[listing.region].name }}</dd>
+  </dl>
+  {% if listing.checked %}<p><small>Provjereno: {{ listing.checked | hr_date }}</small></p>{% endif %}
   {% if listing.organizer %}<p>Organizator: {{ listing.organizer }}</p>{% endif %}
   <p><a href="{{ listing.url }}" rel="noopener">Otvori stranicu ↗</a></p>
   {% if seen %}

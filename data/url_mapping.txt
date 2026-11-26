@@ -23,14 +23,11 @@ https://www.detektorimovine.hr/ -> assets/screenshots/5c51ea324ea7ad4828baae5f60
 https://www.sukobinteresa.hr/ -> assets/screenshots/a32635d0b84f664eeedf2427ce52f99d.jpg
 https://www.kartografija-otpora.org/hr/ -> assets/screenshots/fb8f10026d390324a10ecebdb9706a0b.jpg
 https://www.maz.hr/ -> assets/screenshots/10b6d37ff028754fa4d3a90a92b73c84.jpg
-https://gong.hr/2026/02/24/prijavi-se-na-prvu-gongovu-skolu-za-lokalne-aktiviste-u-sibeniku/ -> assets/screenshots/b17a6e64953e334d0afe4d650695af4c.jpg
 https://www.portal-ostro.hr/ -> assets/screenshots/0f36b7123185c1e7428b55aee5ca1e6d.jpg
 https://opencode.hr/ -> assets/screenshots/603ae1e9830ced9352b98c1a43ac10a5.jpg
 https://it-tool.opencode.hr/ -> assets/screenshots/2311f7bb954ed7952e02a05739b781f4.jpg
-http://dei.srce.hr/ -> assets/screenshots/978588198d74797faa98acc89e1d8947.jpg
 https://myth-code.com/ -> assets/screenshots/ea7f5cbde0767eb05b154a162d9dd47f.jpg
 https://bajs.informacija.hr/ -> assets/screenshots/b1a6d068d9309e70c6ff5b3b0a1ee434.jpg
-https://bajsanje.informacija.hr/ -> assets/screenshots/c844b6d41d0ff361c8a23459cf80267a.jpg
 https://sindikatbiciklista.hr/ -> assets/screenshots/1b53c41038d4c490366993cf4cb69223.jpg
 https://www.promet-info.hr/ -> assets/screenshots/1080d600427385d4cd02d260edb28eee.jpg
 https://www.poslovna.hr/ -> assets/screenshots/36db2046058c9647dbab1151ea8eff9c.jpg
@@ -46,3 +43,4 @@ https://znanostuprolazu.com.hr/ -> assets/screenshots/78a2e0353e53ca513749367343
 https://udruga-penkala.hr/ -> assets/screenshots/6548967b4367f092d0888dc0e58b6b25.jpg
 https://mrezapoint.mmh.hr/ -> assets/screenshots/874545b735d7db34aedb241c6ca3f114.jpg
 https://zagreen.listlabs.net/ -> assets/screenshots/9a8a55541c4bded9d6c7b3025de36b21.jpg
+https://www.srce.unizg.hr/ -> assets/screenshots/edb6e185d4aeaccc94a87fc9cce04771.jpg

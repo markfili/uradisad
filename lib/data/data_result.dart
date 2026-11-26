@@ -1,12 +1,12 @@
 import 'package:aktivizam/data/activism_source.dart';
-import 'package:aktivizam/data/activitsm_categories.dart';
 import 'package:aktivizam/data/note.dart';
+import 'package:aktivizam/data/vocabulary.dart';
 
 enum DataSource { remote, cache, asset }
 
 /// Everything the app needs to render, loaded together from one origin.
 class Catalog {
-  final List<ActivismCategory> categories;
+  final Vocabulary vocabulary;
   final List<ActivismSource> sources;
   final List<Series> series;
 
@@ -19,7 +19,7 @@ class Catalog {
   final bool isRefreshing;
 
   const Catalog({
-    required this.categories,
+    required this.vocabulary,
     required this.sources,
     this.series = const [],
     this.notes = const [],
@@ -45,7 +45,7 @@ class Catalog {
   }
 
   Catalog copyWith({bool? isRefreshing}) => Catalog(
-        categories: categories,
+        vocabulary: vocabulary,
         sources: sources,
         series: series,
         notes: notes,

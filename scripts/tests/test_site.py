@@ -109,3 +109,14 @@ def test_truncate():
     assert site.truncate("a" * 10) == "a" * 10
     t = site.truncate("word " * 100)
     assert t.endswith("…") and len(t) <= 201 and " …" not in t
+
+
+def test_listing_page_taxonomy_and_checked(out):
+    html = (out / "izvori/alpha/index.html").read_text()
+    assert "Novac i tvrtke" in html and "Prati odluke i novac" in html
+    assert "Alat" in html and "Hrvatska" in html
+    assert "Provjereno: 20. studenoga 2026." in html
+    beta = (out / "izvori/beta/index.html").read_text()
+    assert "Promet i mobilnost, Novac i tvrtke" in beta
+    assert "Izgradi nešto, Prati odluke i novac" in beta
+    assert "Provjereno" not in beta

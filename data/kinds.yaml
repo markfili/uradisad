@@ -1,0 +1,11 @@
+kinds:
+  - id: data
+    name: Podaci
+  - id: tool
+    name: Alat
+  - id: organisation
+    name: Organizacija
+  - id: community
+    name: Inicijativa
+  - id: reading
+    name: Za čitanje
