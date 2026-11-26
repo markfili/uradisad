@@ -313,5 +313,40 @@
     "image": "edb6e185d4aeaccc94a87fc9cce04771.jpg",
     "image_og": "",
     "site_name": ""
+  },
+  "https://eojn.hr/": {
+    "title": "",
+    "description": "",
+    "image": "3384206f9aa3449f6ec6ad653a82f79e.jpg",
+    "image_og": "",
+    "site_name": ""
+  },
+  "https://mfin.gov.hr/proracun-86/86": {
+    "title": "Proračun ",
+    "description": "Republika Hrvatska - ministarstvo financija republike hrvatske",
+    "image": "5fe551b67eaf39c72e66cc088eb7dc57.jpg",
+    "image_og": "http://iis3.globaldizajn.hr/mfin.gov.hr/img/govhr_logo.png",
+    "site_name": "mfin.gov.hr"
+  },
+  "https://sudreg.pravosudje.hr/": {
+    "title": "Sudski registar - Pretraga subjekata",
+    "description": "",
+    "image": "fab0908d6191f214617649e8c9d13264.jpg",
+    "image_og": "",
+    "site_name": ""
+  },
+  "https://www.zagreb.hr/proracun/113894": {
+    "title": "Proračun",
+    "description": "",
+    "image": "9e3ccf9f6a60e4fc2e5346276f32ebc4.jpg",
+    "image_og": "",
+    "site_name": ""
+  },
+  "https://www.drzavna-riznica.hr/trosenje_sredstava_DP/": {
+    "title": "Upit o trošenju sredstava DP",
+    "description": "",
+    "image": "a4e9218679563d8cf6a81ebd616f41c0.jpg",
+    "image_og": "",
+    "site_name": ""
   }
 }

@@ -277,14 +277,15 @@ sources:
     url: https://myth-code.com/
     by:
       name: Lada Kovjanić
-    description: Sustav koji obavještava tvrtke da su ponude za upis u Poslovni registar opcionalne, borba protiv obmanjujućih poslovnih praksi.
-    kind: tool
+    description: Blog s neovisnim istraživanjima internetskih prevara i društvenih tema, uz analize satelitskih snimki i interaktivne karte.
+    kind: reading
     region: croatia
     domains:
-      - novac
-      - pravo
+      - digitalno
+      - drustvo
     ways:
       - inform
+    checked: 2026-11-26
   - id: zagreb-smart-city
     title: Zagreb Smart City
     url: https://smart.zagreb.hr/
@@ -432,38 +433,119 @@ sources:
     url: https://www.poslovna.hr/
     by:
       name: Bisnode / Dun & Bradstreet
-    description: Najveća hrvatska baza poslovnih podataka s informacijama o svim trgovačkim društvima, obrtnicima i poslovnim subjektima.
+    description: Komercijalna baza podataka o hrvatskim tvrtkama, obrtnicima i poslovnim subjektima, dostupna uz prijavu.
     kind: tool
     region: croatia
     domains:
       - novac
     ways:
       - inform
+    checked: 2026-11-26
   - id: north-data
     title: North Data
     url: https://www.northdata.com/
     by:
       name: North Data GmbH
       url: https://www.northdata.com/
-    description: Europska platforma s javno dostupnim podacima o tvrtkama iz trgovačkih registara, godišnjih izvještaja i financijskih registara.
+    description: Tražilica europskih tvrtki i osoba koja objedinjuje podatke iz trgovačkih registara i objavljenih financijskih izvještaja.
     kind: tool
     region: eu
     domains:
       - novac
     ways:
       - watch
+    checked: 2026-11-26
   - id: usporedi-cijene
     title: Usporedi cijene
     url: https://usporedicijene.info/
     by:
       name: Neformalni autor
-    description: Platforma za pronalaženje i uspoređivanje cijena proizvoda u hrvatskim trgovinama, pomaže potrošačima u donošenju odluka.
+    description: Pretraživač cijena proizvoda u hrvatskim trgovinama, po naselju, s košaricom i mobilnim aplikacijama.
     kind: tool
     region: croatia
     domains:
       - novac
     ways:
       - inform
+    checked: 2026-11-26
+  - id: eojn
+    title: EOJN RH – Elektronički oglasnik javne nabave
+    url: https://eojn.hr/
+    by:
+      name: Ministarstvo gospodarstva
+      url: https://mingo.gov.hr/
+    description: Službeni portal javne nabave s natječajima, odlukama i sklopljenim ugovorima te preuzimanjem podataka o ugovorima.
+    kind: data
+    region: croatia
+    domains:
+      - novac
+      - vlast
+    ways:
+      - watch
+      - inform
+    checked: 2026-11-26
+  - id: drzavni-proracun
+    title: Državni proračun – Ministarstvo financija
+    url: https://mfin.gov.hr/proracun-86/86
+    by:
+      name: Ministarstvo financija
+      url: https://mfin.gov.hr/
+    description: Državni proračun, njegove izmjene i izvještaji o izvršenju na jednom mjestu, o planiranju i trošenju državnog novca.
+    kind: reading
+    region: croatia
+    domains:
+      - novac
+      - vlast
+    ways:
+      - inform
+      - learn
+    checked: 2026-11-26
+  - id: sudski-registar
+    title: Sudski registar
+    url: https://sudreg.pravosudje.hr/
+    by:
+      name: Ministarstvo pravosuđa, uprave i digitalne transformacije
+      url: https://mpudt.gov.hr/
+    description: Javni registar trgovačkih društava s osnivačima, zastupnicima i promjenama u tvrtkama te otvorenim API-jem za podatke.
+    kind: data
+    region: croatia
+    domains:
+      - novac
+    ways:
+      - watch
+      - build
+    checked: 2026-11-26
+  - id: proracun-zagreb
+    title: Proračun Grada Zagreba
+    url: https://www.zagreb.hr/proracun/113894
+    by:
+      name: Grad Zagreb
+      url: https://www.zagreb.hr/
+    description: Proračun Grada Zagreba s vodičima za građane i izvještajima o izvršenju te tablicama za preuzimanje na portalu otvorenih podataka.
+    kind: data
+    region: zagreb
+    domains:
+      - novac
+      - vlast
+    ways:
+      - inform
+      - watch
+    checked: 2026-11-26
+  - id: isplate-drzavnog-proracuna
+    title: Isplate iz državnog proračuna
+    url: https://www.drzavna-riznica.hr/trosenje_sredstava_DP/
+    by:
+      name: Ministarstvo financija
+      url: https://mfin.gov.hr/
+    description: Pretraga isplata iz državnog proračuna po primatelju i proračunskom korisniku, o tome komu država plaća i koliko.
+    kind: tool
+    region: croatia
+    domains:
+      - novac
+      - vlast
+    ways:
+      - watch
+    checked: 2026-11-26
   - id: arhium
     title: Arhium
     url: https://arhium.hr/
