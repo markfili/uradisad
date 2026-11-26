@@ -1,4 +1,4 @@
-# HR AKTIVIZAM
+# Uradi sad
 
 A curated directory of Croatian and EU open data, civic tech and activism resources, with short notes from events.
 

@@ -6,7 +6,7 @@ INPUTS = ["scripts/build.py", "scripts/catalog/x.py", "scripts/templates/a.html"
           "scripts/static/s.css", "data/sources.yaml", "assets/screenshots/a.jpg",
           "assets/fonts/f.ttf", "assets/icon/icon.png", "vercel.json",
           "scripts/requirements.txt", "scripts/package-lock.json"]
-OUTPUTS = ["assets/catalog.json", "site/index.html", "site/pagefind/x.js", "data/url_mapping.txt"]
+OUTPUTS = ["assets/catalog.json", "web_html/index.html", "web_html/pagefind/x.js", "data/url_mapping.txt"]
 
 
 @pytest.fixture

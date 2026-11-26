@@ -5,7 +5,7 @@
 # Steps:
 #   1. fetch_og_data.sh       — fetch OG metadata for any URLs not yet cached
 #   2. capture_screenshots.sh — capture screenshots for any URLs not yet cached
-#   3. build.py               — validate data/, write assets/catalog.json and site/,
+#   3. build.py               — validate data/, write assets/catalog.json and web_html/,
 #                               build the Pagefind search index, write the fingerprint
 #
 # First run creates scripts/.venv (Python) and scripts/node_modules (Pagefind).
@@ -38,8 +38,8 @@ echo "=== Step 2: Capture screenshots ==="
 ./capture_screenshots.sh
 
 echo ""
-echo "=== Step 3: Build catalog.json and site/ ==="
+echo "=== Step 3: Build catalog.json and web_html/ ==="
 .venv/bin/python build.py
 
 echo ""
-echo "All done. Commit data/, assets/catalog.json, assets/screenshots/ and site/."
+echo "All done. Commit data/, assets/catalog.json, assets/screenshots/ and web_html/."

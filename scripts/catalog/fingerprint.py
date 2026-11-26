@@ -1,4 +1,4 @@
-"""Hash of everything site/ and assets/catalog.json depend on."""
+"""Hash of everything web_html/ and assets/catalog.json depend on."""
 import hashlib
 from pathlib import Path
 
@@ -7,7 +7,8 @@ FILE_INPUTS = ["scripts/build.py", "vercel.json", "scripts/requirements.txt",
 DIR_INPUTS = ["scripts/catalog", "scripts/templates", "scripts/static", "data",
               "assets/screenshots", "assets/fonts"]
 EXCLUDED_NAMES = {".DS_Store", "url_mapping.txt"}
-FINGERPRINT_FILE = "site/.build-fingerprint"
+SITE_DIR = "web_html"
+FINGERPRINT_FILE = f"{SITE_DIR}/.build-fingerprint"
 
 
 def _files(root: Path):
