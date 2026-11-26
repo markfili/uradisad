@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T17:45:51Z",
+  "generatedAt": "2026-11-26T17:51:05Z",
   "domains": [
     {
       "id": "vlast",
@@ -179,7 +179,7 @@
       "id": "imamo-pravo-znati",
       "url": "https://imamopravoznati.org/",
       "title": "Imamo Pravo Znati",
-      "description": "Platforma za slanje zahtjeva za pristup informacijama javnim tijelima u Hrvatskoj, temeljena na WhatDoTheyKnow.",
+      "description": "Platforma za izradu i pretraživanje zahtjeva za pristup informacijama upućenih javnim tijelima u Hrvatskoj.",
       "image": "349cf3d450c3d131ecb422d0e85381aa.jpg",
       "image_og": "https://imamopravoznati.org/assets/logo-opengraph-7364e4f88fa3b9c60585896328afc549e121122d9e60b50dae573856772700f1.png",
       "site_name": "Imamo pravo znati",
@@ -192,6 +192,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "mySociety / lokalna adaptacija",
         "url": "https://www.mysociety.org/"
@@ -1177,7 +1178,7 @@
       "id": "imi",
       "url": "https://ec.europa.eu/internal_market/imi-net/index_en.htm",
       "title": "The Internal Market Information System (IMI)",
-      "description": "Sigurni višejezični online alat koji olakšava razmjenu informacija između javnih tijela u provedbi prava EU unutarnjeg tržišta.",
+      "description": "Sustav Europske komisije za razmjenu informacija među javnim tijelima država članica pri provedbi propisa unutarnjeg tržišta.",
       "image": "5d5329166ca564835922a3ca6fe1891f.jpg",
       "image_og": "",
       "site_name": "",
@@ -1189,6 +1190,7 @@
       ],
       "kind": "tool",
       "region": "eu",
+      "checked": "2026-11-26",
       "by": {
         "name": "Europska komisija",
         "url": "https://commission.europa.eu/"
@@ -1243,12 +1245,12 @@
     },
     {
       "id": "zg-legalbot",
-      "url": "https://sggz.augument.hr/",
+      "url": "https://sggz.augment.hr/",
       "title": "ZG LegalBot",
-      "description": "Pretraživač propisa i akata iz Službenog glasnika Grada Zagreba.",
-      "image": "",
+      "description": "Pretraživač propisa Grada Zagreba s odgovorima uz izvore iz Službenog glasnika, poviješću izmjena i obavijestima o novim aktima.",
+      "image": "c9266d2fb669b670086f880144108948.jpg",
       "image_og": "",
-      "site_name": "",
+      "site_name": "ZG Legalbot",
       "domains": [
         "pravo"
       ],
@@ -1257,9 +1259,10 @@
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
-        "name": "Augument",
-        "url": "https://augument.hr/"
+        "name": "Augment",
+        "url": "https://augment.hr/"
       },
       "seenAt": [
         "zgbit-12"
@@ -1339,7 +1342,7 @@
         },
         {
           "id": "zg-legalbot",
-          "blurb": "Pokazan je AI chat nad propisima koji je uvijek ažuran, MCP poslužitelj (mcp.sggz.augument.hr) za spajanje s vlastitim alatima i prijava bez lozinke. Namijenjen je pravnicima, tvrtkama, građanima i gradskim službama. Isti tim radi i eulex.ai, predstavljen na WebSummitu 2026."
+          "blurb": "Pokazan je AI chat nad propisima koji je uvijek ažuran, MCP poslužitelj (mcp.sggz.augment.hr) za spajanje s vlastitim alatima i prijava bez lozinke. Namijenjen je pravnicima, tvrtkama, građanima i gradskim službama. Isti tim radi i eulex.ai, predstavljen na WebSummitu 2026."
         },
         {
           "id": "mrezapoint",

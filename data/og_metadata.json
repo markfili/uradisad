@@ -286,13 +286,6 @@
     "image_og": "",
     "site_name": ""
   },
-  "https://sggz.augument.hr/": {
-    "title": "",
-    "description": "",
-    "image": "2223dd8e8598bbfc993999dffd050e24.jpg",
-    "image_og": "",
-    "site_name": ""
-  },
   "https://mrezapoint.mmh.hr/": {
     "title": "",
     "description": "",
@@ -348,5 +341,12 @@
     "image": "a4e9218679563d8cf6a81ebd616f41c0.jpg",
     "image_og": "",
     "site_name": ""
+  },
+  "https://sggz.augment.hr/": {
+    "title": "ZG Legalbot — Propisi Grada Zagreba",
+    "description": "Postavite pitanje o propisima Grada Zagreba i dobit ćete odgovor uz relevantne izvore iz Službenog glasnika koje možete otvoriti i provjeriti.",
+    "image": "c9266d2fb669b670086f880144108948.jpg",
+    "image_og": "",
+    "site_name": "ZG Legalbot"
   }
 }

@@ -20,7 +20,7 @@ sources:
     by:
       name: mySociety / lokalna adaptacija
       url: https://www.mysociety.org/
-    description: Platforma za slanje zahtjeva za pristup informacijama javnim tijelima u Hrvatskoj, temeljena na WhatDoTheyKnow.
+    description: Platforma za izradu i pretraživanje zahtjeva za pristup informacijama upućenih javnim tijelima u Hrvatskoj.
     kind: tool
     region: croatia
     domains:
@@ -28,6 +28,7 @@ sources:
       - vlast
     ways:
       - request
+    checked: 2026-11-26
   - id: mozaik-veza
     title: Mozaik Veza
     url: https://www.mozaikveza.hr/
@@ -629,13 +630,14 @@ sources:
     by:
       name: Europska komisija
       url: https://commission.europa.eu/
-    description: Sigurni višejezični online alat koji olakšava razmjenu informacija između javnih tijela u provedbi prava EU unutarnjeg tržišta.
+    description: Sustav Europske komisije za razmjenu informacija među javnim tijelima država članica pri provedbi propisa unutarnjeg tržišta.
     kind: tool
     region: eu
     domains:
       - pravo
     ways:
       - inform
+    checked: 2026-11-26
   - id: znanost-u-prolazu
     title: Znanost u prolazu
     url: https://znanostuprolazu.com.hr/
@@ -666,17 +668,18 @@ sources:
       - join
   - id: zg-legalbot
     title: ZG LegalBot
-    url: https://sggz.augument.hr/
+    url: https://sggz.augment.hr/
     by:
-      name: Augument
-      url: https://augument.hr/
-    description: Pretraživač propisa i akata iz Službenog glasnika Grada Zagreba.
+      name: Augment
+      url: https://augment.hr/
+    description: Pretraživač propisa Grada Zagreba s odgovorima uz izvore iz Službenog glasnika, poviješću izmjena i obavijestima o novim aktima.
     kind: tool
     region: zagreb
     domains:
       - pravo
     ways:
       - inform
+    checked: 2026-11-26
   - id: mrezapoint
     title: Mrežapoint
     url: https://mrezapoint.mmh.hr/

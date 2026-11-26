@@ -49,3 +49,4 @@ https://mfin.gov.hr/proracun-86/86 -> assets/screenshots/5fe551b67eaf39c72e66cc0
 https://sudreg.pravosudje.hr/ -> assets/screenshots/fab0908d6191f214617649e8c9d13264.jpg
 https://www.zagreb.hr/proracun/113894 -> assets/screenshots/9e3ccf9f6a60e4fc2e5346276f32ebc4.jpg
 https://www.drzavna-riznica.hr/trosenje_sredstava_DP/ -> assets/screenshots/a4e9218679563d8cf6a81ebd616f41c0.jpg
+https://sggz.augment.hr/ -> assets/screenshots/c9266d2fb669b670086f880144108948.jpg
