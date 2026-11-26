@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T17:51:05Z",
+  "generatedAt": "2026-11-26T18:16:59Z",
   "domains": [
     {
       "id": "vlast",
@@ -668,7 +668,7 @@
       "id": "grad-zagreb-geoportal",
       "url": "https://geoportal.zagreb.hr/",
       "title": "Grad Zagreb Geoportal",
-      "description": "Geoportal Grada Zagreba s interaktivnim kartama, prostornim podacima i GIS alatima za pregled gradskog teritorija.",
+      "description": "Geoportal Grada Zagreba, infrastruktura prostornih podataka s interaktivnim kartama i prostornim podacima grada.",
       "image": "493ee7b98d3d6afcf7c642c0b19c83f4.jpg",
       "image_og": "",
       "site_name": "",
@@ -680,6 +680,7 @@
       ],
       "kind": "data",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "Grad Zagreb",
         "url": "https://www.zagreb.hr/"
@@ -691,7 +692,7 @@
       "id": "geohub-zagreb",
       "url": "https://geohub-zagreb.hub.arcgis.com/",
       "title": "GeoHub Zagreb",
-      "description": "ArcGIS hub Grada Zagreba za objavu, pregled i preuzimanje prostornih podataka u otvorenom formatu.",
+      "description": "ArcGIS hub Grada Zagreba za pregled i preuzimanje prostornih podataka, karata i aplikacija s podacima o gradu.",
       "image": "18dd8a7ea4326d24dc2c424ff257a3b5.jpg",
       "image_og": "https://www.arcgis.com/sharing/rest/content/items/b6bb6b41d3f84cebb43b5d3884d172a8/info/thumbnail/thumbnail1662025492036.png?w=500",
       "site_name": "",
@@ -703,6 +704,7 @@
       ],
       "kind": "data",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "Grad Zagreb",
         "url": "https://www.zagreb.hr/"
@@ -714,7 +716,7 @@
       "id": "zagreb-3d-model",
       "url": "https://zagreb.gdi.net/zg3d/",
       "title": "Zagreb 3D Model",
-      "description": "Interaktivni 3D model Grada Zagreba koji prikazuje zgrade, infrastrukturu i prostorni razvoj grada.",
+      "description": "Interaktivni 3D model Grada Zagreba za pregled zgrada, infrastrukture i prostora grada.",
       "image": "83b5e916bf953aaea847819f64a57d88.jpg",
       "image_og": "",
       "site_name": "",
@@ -726,6 +728,7 @@
       ],
       "kind": "tool",
       "region": "zagreb",
+      "checked": "2026-11-26",
       "by": {
         "name": "GDi / Grad Zagreb",
         "url": "https://www.gdi.net/"
@@ -1066,7 +1069,7 @@
       "id": "arhium",
       "url": "https://arhium.hr/",
       "title": "Arhium",
-      "description": "Profesionalna platforma za automatsku analizu uvjeta gradnje za traženo zemljište, namijenjena arhitektima, agentima za nekretnine i investitorima.",
+      "description": "Alat koji iz prostornog plana izračunava što se smije graditi na čestici te omogućuje pretragu zemljišta po filterima.",
       "image": "d86f905956b8adcd36ab8c5a642f0207.jpg",
       "image_og": "https://www.arhium.hr/opengraph-image.png?opengraph-image.f9837fe4.png",
       "site_name": "Arhium",
@@ -1078,6 +1081,7 @@
       ],
       "kind": "tool",
       "region": "croatia",
+      "checked": "2026-11-26",
       "by": {
         "name": "crisp.hr",
         "url": "https://crisp.hr/"

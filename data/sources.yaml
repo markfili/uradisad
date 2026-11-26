@@ -320,13 +320,14 @@ sources:
       name: Grad Zagreb
       url: https://www.zagreb.hr/
     organizer: Grad Zagreb
-    description: Geoportal Grada Zagreba s interaktivnim kartama, prostornim podacima i GIS alatima za pregled gradskog teritorija.
+    description: Geoportal Grada Zagreba, infrastruktura prostornih podataka s interaktivnim kartama i prostornim podacima grada.
     kind: data
     region: zagreb
     domains:
       - prostor
     ways:
       - inform
+    checked: 2026-11-26
   - id: geohub-zagreb
     title: GeoHub Zagreb
     url: https://geohub-zagreb.hub.arcgis.com/
@@ -334,13 +335,14 @@ sources:
       name: Grad Zagreb
       url: https://www.zagreb.hr/
     organizer: Grad Zagreb
-    description: ArcGIS hub Grada Zagreba za objavu, pregled i preuzimanje prostornih podataka u otvorenom formatu.
+    description: ArcGIS hub Grada Zagreba za pregled i preuzimanje prostornih podataka, karata i aplikacija s podacima o gradu.
     kind: data
     region: zagreb
     domains:
       - prostor
     ways:
       - build
+    checked: 2026-11-26
   - id: zagreb-3d-model
     title: Zagreb 3D Model
     url: https://zagreb.gdi.net/zg3d/
@@ -348,13 +350,14 @@ sources:
       name: GDi / Grad Zagreb
       url: https://www.gdi.net/
     organizer: Grad Zagreb
-    description: Interaktivni 3D model Grada Zagreba koji prikazuje zgrade, infrastrukturu i prostorni razvoj grada.
+    description: Interaktivni 3D model Grada Zagreba za pregled zgrada, infrastrukture i prostora grada.
     kind: tool
     region: zagreb
     domains:
       - prostor
     ways:
       - inform
+    checked: 2026-11-26
   - id: bajs-statistika
     title: Bajs - statistika korištenja
     url: https://bajs.informacija.hr/
@@ -563,13 +566,14 @@ sources:
     by:
       name: crisp.hr
       url: https://crisp.hr/
-    description: Profesionalna platforma za automatsku analizu uvjeta gradnje za traženo zemljište, namijenjena arhitektima, agentima za nekretnine i investitorima.
+    description: Alat koji iz prostornog plana izračunava što se smije graditi na čestici te omogućuje pretragu zemljišta po filterima.
     kind: tool
     region: croatia
     domains:
       - prostor
     ways:
       - inform
+    checked: 2026-11-26
   - id: nema-dima
     title: Nema dima
     url: https://nemadima.hr/
