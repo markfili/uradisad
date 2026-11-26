@@ -1,0 +1,24 @@
+sources:
+  - id: alpha
+    title: Alpha
+    url: https://alpha.example/
+    description: Curated alpha text.
+    organizer: Udruga Alpha
+    type: organization
+    region: croatia
+    categories: [voting]
+    paths: [vlast]
+  - id: beta
+    title: Beta
+    url: https://beta.example/
+    description: ""
+    type: tool
+    region: eu
+    categories: [information]
+    paths: [digitalno, prava]
+  - id: gamma
+    title: Gamma
+    url: https://gamma.example/
+    description: Gamma text.
+    categories: []
+    paths: []

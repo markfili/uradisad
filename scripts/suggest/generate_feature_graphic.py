@@ -1,7 +1,7 @@
 """
 Generates a 1024x500 Play Store feature graphic.
 Run from project root:
-  scripts/suggest/.venv/bin/python scripts/suggest/generate_feature_graphic.py
+  scripts/.venv/bin/python scripts/suggest/generate_feature_graphic.py
 Output: screenshots/play_store/feature_graphic.png
 """
 

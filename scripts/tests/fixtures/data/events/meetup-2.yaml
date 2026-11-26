@@ -1,0 +1,11 @@
+id: meetup-2
+series: meetup
+title: Drugi susret
+date: 2026-11-12
+url: https://meetup.example/2
+summary: Sažetak drugog susreta.
+listings:
+  - id: alpha
+    blurb: Opet alpha.
+  - id: gamma
+    blurb: Gamma također.

@@ -26,6 +26,7 @@ abstract class ActivismSourceAuthor with _$ActivismSourceAuthor {
 @freezed
 abstract class ActivismSource with _$ActivismSource {
   const factory ActivismSource({
+    @Default('') String id,
     @Default('') String image,
     @Default('') String title,
     @Default('') String description,
@@ -33,9 +34,8 @@ abstract class ActivismSource with _$ActivismSource {
     @JsonKey(fromJson: _categoriesFromJson, toJson: _categoriesToJson) @Default([]) List<ActivismCategory> categories,
     @Default([]) List<String> paths,
     ActivismSourceAuthor? by,
-    String? group,
+    String? organizer,
     String? type,
-    String? language,
     String? region,
     Map<String, dynamic>? socials,
   }) = _ActivismSource;

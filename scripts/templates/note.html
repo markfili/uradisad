@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<article data-pagefind-body>
+  <h1>{{ note.title }}</h1>
+  <p><small>{% if note.series %}{{ series[note.series].title }} · {% endif %}{{ note.date | hr_date }}</small></p>
+  <p>{{ note.summary }}</p>
+  <p><a href="{{ note.url }}" rel="noopener">Stranica događanja ↗</a></p>
+  <div class="grid-cards">
+  {% for it in note.items %}
+    {% if it.listing_id %}
+      {% set l = listings[it.listing_id] %}{% set blurb = it.blurb %}
+      {% include "_listing_card.html" %}
+    {% else %}
+      <article class="card">
+        <h3><a href="{{ it.url }}" rel="noopener">{{ it.title }} ↗</a></h3>
+        <p>{{ it.blurb }}</p>
+      </article>
+    {% endif %}
+  {% endfor %}
+  </div>
+</article>
+{% endblock %}

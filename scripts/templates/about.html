@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div data-pagefind-body>
+<h1>O projektu</h1>
+<p>{{ site_name }} je imenik hrvatskih organizacija, alata, skupova podataka i događanja koji olakšavaju građansko sudjelovanje. Postoji i kao Android aplikacija.</p>
+<h2>Kome je namijenjen</h2>
+<ul>
+  <li>Građanima koji se žele uključiti, a ne znaju odakle početi.</li>
+  <li>Civic hackerima koji traže otvorene podatke i alate. Cijeli katalog dostupan je kao jedna JSON datoteka.</li>
+</ul>
+<h2>Kako biramo izvore</h2>
+<p>Izvore biramo ručno: uključujemo organizacije i alate koji su javni, aktivni i bave se građanskim sudjelovanjem. Opise pišemo sami; tekst s web-stranice koristimo samo kad ga nemamo.</p>
+<h2>Predloži izvor</h2>
+<p>Ako nešto nedostaje, javite nam na <a href="mailto:{{ suggest_email }}?subject=Prijedlog izvora">{{ suggest_email }}</a>.</p>
+<h2>Napomena</h2>
+<p>Ovo je neovisan projekt. Nije povezan ni s jednom državnom institucijom ni političkom strankom, a uključenost izvora u popis ne znači preporuku ni podršku.</p>
+</div>
+{% endblock %}

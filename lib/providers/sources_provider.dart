@@ -50,7 +50,7 @@ final isUsingFallbackProvider = Provider<bool>((ref) {
   return ref.watch(catalogProvider).value?.isStale ?? false;
 });
 
-/// Timestamp from the manifest of the data currently shown.
+/// `generatedAt` from catalog.json of the data currently shown.
 final dataGeneratedAtProvider = Provider<DateTime?>((ref) {
   return ref.watch(catalogProvider).value?.generatedAt;
 });

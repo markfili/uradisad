@@ -8,15 +8,7 @@ part 'activism_api.g.dart';
 abstract class ActivismApi {
   factory ActivismApi(Dio dio, {String baseUrl}) = _ActivismApi;
 
-  @GET('/assets/manifest.json')
+  @GET('/assets/catalog.json')
   @DioResponseType(ResponseType.plain)
-  Future<String> getManifest();
-
-  @GET('/assets/categories.json')
-  @DioResponseType(ResponseType.plain)
-  Future<String> getCategories();
-
-  @GET('/assets/sources.json')
-  @DioResponseType(ResponseType.plain)
-  Future<String> getSources();
+  Future<String> getCatalog();
 }

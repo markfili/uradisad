@@ -7,7 +7,7 @@ Afterwards, run suggest_assignments.py (with ANTHROPIC_API_KEY) to get
 AI-improved assignments that also cover currently unassigned sources.
 
 Usage:
-    python3 seed_paths.py
+    scripts/.venv/bin/python scripts/suggest/seed_paths.py
 """
 
 import os
@@ -71,7 +71,7 @@ def main():
 
     total = len(data["sources"])
     print(f"\nDone. {assigned}/{total} sources assigned to paths.")
-    print("Now run: cd .. && bash merge_sources.sh")
+    print("Now run: cd scripts && bash update.sh")
 
 
 if __name__ == "__main__":

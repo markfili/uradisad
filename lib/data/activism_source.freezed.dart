@@ -339,6 +339,7 @@ class __$ActivismSourceAuthorCopyWithImpl<$Res>
 
 /// @nodoc
 mixin _$ActivismSource {
+  String get id;
   String get image;
   String get title;
   String get description;
@@ -348,9 +349,8 @@ mixin _$ActivismSource {
   List<ActivismCategory> get categories;
   List<String> get paths;
   ActivismSourceAuthor? get by;
-  String? get group;
+  String? get organizer;
   String? get type;
-  String? get language;
   String? get region;
   Map<String, dynamic>? get socials;
 
@@ -371,6 +371,7 @@ mixin _$ActivismSource {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ActivismSource &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
             (identical(other.image, _this.image) ||
                 other.image == _this.image) &&
             (identical(other.title, _this.title) ||
@@ -382,11 +383,9 @@ mixin _$ActivismSource {
                 .equals(other.categories, _this.categories) &&
             const DeepCollectionEquality().equals(other.paths, _this.paths) &&
             (identical(other.by, _this.by) || other.by == _this.by) &&
-            (identical(other.group, _this.group) ||
-                other.group == _this.group) &&
+            (identical(other.organizer, _this.organizer) ||
+                other.organizer == _this.organizer) &&
             (identical(other.type, _this.type) || other.type == _this.type) &&
-            (identical(other.language, _this.language) ||
-                other.language == _this.language) &&
             (identical(other.region, _this.region) ||
                 other.region == _this.region) &&
             const DeepCollectionEquality()
@@ -399,6 +398,7 @@ mixin _$ActivismSource {
     final _this = this as ActivismSource;
     return Object.hash(
         runtimeType,
+        _this.id,
         _this.image,
         _this.title,
         _this.description,
@@ -406,9 +406,8 @@ mixin _$ActivismSource {
         const DeepCollectionEquality().hash(_this.categories),
         const DeepCollectionEquality().hash(_this.paths),
         _this.by,
-        _this.group,
+        _this.organizer,
         _this.type,
-        _this.language,
         _this.region,
         const DeepCollectionEquality().hash(_this.socials));
   }
@@ -416,7 +415,7 @@ mixin _$ActivismSource {
   @override
   String toString() {
     final _this = this as ActivismSource;
-    return 'ActivismSource(image: ${_this.image}, title: ${_this.title}, description: ${_this.description}, link: ${_this.link}, categories: ${_this.categories}, paths: ${_this.paths}, by: ${_this.by}, group: ${_this.group}, type: ${_this.type}, language: ${_this.language}, region: ${_this.region}, socials: ${_this.socials})';
+    return 'ActivismSource(id: ${_this.id}, image: ${_this.image}, title: ${_this.title}, description: ${_this.description}, link: ${_this.link}, categories: ${_this.categories}, paths: ${_this.paths}, by: ${_this.by}, organizer: ${_this.organizer}, type: ${_this.type}, region: ${_this.region}, socials: ${_this.socials})';
   }
 }
 
@@ -427,7 +426,8 @@ abstract mixin class $ActivismSourceCopyWith<$Res> {
       _$ActivismSourceCopyWithImpl;
   @useResult
   $Res call(
-      {String image,
+      {String id,
+      String image,
       String title,
       String description,
       @JsonKey(name: 'url') String link,
@@ -435,9 +435,8 @@ abstract mixin class $ActivismSourceCopyWith<$Res> {
       List<ActivismCategory> categories,
       List<String> paths,
       ActivismSourceAuthor? by,
-      String? group,
+      String? organizer,
       String? type,
-      String? language,
       String? region,
       Map<String, dynamic>? socials});
 
@@ -457,6 +456,7 @@ class _$ActivismSourceCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
     Object? image = null,
     Object? title = null,
     Object? description = null,
@@ -464,13 +464,16 @@ class _$ActivismSourceCopyWithImpl<$Res>
     Object? categories = null,
     Object? paths = null,
     Object? by = freezed,
-    Object? group = freezed,
+    Object? organizer = freezed,
     Object? type = freezed,
-    Object? language = freezed,
     Object? region = freezed,
     Object? socials = freezed,
   }) {
     return _then(ActivismSource(
+      id: null == id
+          ? _self.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
       image: null == image
           ? _self.image
           : image // ignore: cast_nullable_to_non_nullable
@@ -499,17 +502,13 @@ class _$ActivismSourceCopyWithImpl<$Res>
           ? _self.by
           : by // ignore: cast_nullable_to_non_nullable
               as ActivismSourceAuthor?,
-      group: freezed == group
-          ? _self.group
-          : group // ignore: cast_nullable_to_non_nullable
+      organizer: freezed == organizer
+          ? _self.organizer
+          : organizer // ignore: cast_nullable_to_non_nullable
               as String?,
       type: freezed == type
           ? _self.type
           : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      language: freezed == language
-          ? _self.language
-          : language // ignore: cast_nullable_to_non_nullable
               as String?,
       region: freezed == region
           ? _self.region
@@ -631,6 +630,7 @@ extension ActivismSourcePatterns on ActivismSource {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(
+            String id,
             String image,
             String title,
             String description,
@@ -639,9 +639,8 @@ extension ActivismSourcePatterns on ActivismSource {
             List<ActivismCategory> categories,
             List<String> paths,
             ActivismSourceAuthor? by,
-            String? group,
+            String? organizer,
             String? type,
-            String? language,
             String? region,
             Map<String, dynamic>? socials)?
         $default, {
@@ -651,6 +650,7 @@ extension ActivismSourcePatterns on ActivismSource {
     switch (_that) {
       case _ActivismSource() when $default != null:
         return $default(
+            _that.id,
             _that.image,
             _that.title,
             _that.description,
@@ -658,9 +658,8 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.categories,
             _that.paths,
             _that.by,
-            _that.group,
+            _that.organizer,
             _that.type,
-            _that.language,
             _that.region,
             _that.socials);
       case _:
@@ -684,6 +683,7 @@ extension ActivismSourcePatterns on ActivismSource {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(
+            String id,
             String image,
             String title,
             String description,
@@ -692,9 +692,8 @@ extension ActivismSourcePatterns on ActivismSource {
             List<ActivismCategory> categories,
             List<String> paths,
             ActivismSourceAuthor? by,
-            String? group,
+            String? organizer,
             String? type,
-            String? language,
             String? region,
             Map<String, dynamic>? socials)
         $default,
@@ -703,6 +702,7 @@ extension ActivismSourcePatterns on ActivismSource {
     switch (_that) {
       case _ActivismSource():
         return $default(
+            _that.id,
             _that.image,
             _that.title,
             _that.description,
@@ -710,9 +710,8 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.categories,
             _that.paths,
             _that.by,
-            _that.group,
+            _that.organizer,
             _that.type,
-            _that.language,
             _that.region,
             _that.socials);
       case _:
@@ -735,6 +734,7 @@ extension ActivismSourcePatterns on ActivismSource {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(
+            String id,
             String image,
             String title,
             String description,
@@ -743,9 +743,8 @@ extension ActivismSourcePatterns on ActivismSource {
             List<ActivismCategory> categories,
             List<String> paths,
             ActivismSourceAuthor? by,
-            String? group,
+            String? organizer,
             String? type,
-            String? language,
             String? region,
             Map<String, dynamic>? socials)?
         $default,
@@ -754,6 +753,7 @@ extension ActivismSourcePatterns on ActivismSource {
     switch (_that) {
       case _ActivismSource() when $default != null:
         return $default(
+            _that.id,
             _that.image,
             _that.title,
             _that.description,
@@ -761,9 +761,8 @@ extension ActivismSourcePatterns on ActivismSource {
             _that.categories,
             _that.paths,
             _that.by,
-            _that.group,
+            _that.organizer,
             _that.type,
-            _that.language,
             _that.region,
             _that.socials);
       case _:
@@ -776,7 +775,8 @@ extension ActivismSourcePatterns on ActivismSource {
 @JsonSerializable()
 class _ActivismSource implements ActivismSource {
   const _ActivismSource(
-      {this.image = '',
+      {this.id = '',
+      this.image = '',
       this.title = '',
       this.description = '',
       @JsonKey(name: 'url') this.link = '',
@@ -784,9 +784,8 @@ class _ActivismSource implements ActivismSource {
       List<ActivismCategory> categories = const [],
       List<String> paths = const [],
       this.by,
-      this.group,
+      this.organizer,
       this.type,
-      this.language,
       this.region,
       Map<String, dynamic>? socials})
       : _categories = categories,
@@ -795,6 +794,9 @@ class _ActivismSource implements ActivismSource {
   factory _ActivismSource.fromJson(Map<String, dynamic> json) =>
       _$ActivismSourceFromJson(json);
 
+  @override
+  @JsonKey()
+  final String id;
   @override
   @JsonKey()
   final String image;
@@ -828,11 +830,9 @@ class _ActivismSource implements ActivismSource {
   @override
   final ActivismSourceAuthor? by;
   @override
-  final String? group;
+  final String? organizer;
   @override
   final String? type;
-  @override
-  final String? language;
   @override
   final String? region;
   final Map<String, dynamic>? _socials;
@@ -865,6 +865,7 @@ class _ActivismSource implements ActivismSource {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _ActivismSource &&
+            (identical(other.id, id) || other.id == id) &&
             (identical(other.image, image) || other.image == image) &&
             (identical(other.title, title) || other.title == title) &&
             (identical(other.description, description) ||
@@ -874,10 +875,9 @@ class _ActivismSource implements ActivismSource {
                 .equals(other.categories, _categories) &&
             const DeepCollectionEquality().equals(other.paths, _paths) &&
             (identical(other.by, by) || other.by == by) &&
-            (identical(other.group, group) || other.group == group) &&
+            (identical(other.organizer, organizer) ||
+                other.organizer == organizer) &&
             (identical(other.type, type) || other.type == type) &&
-            (identical(other.language, language) ||
-                other.language == language) &&
             (identical(other.region, region) || other.region == region) &&
             const DeepCollectionEquality().equals(other.socials, _socials));
   }
@@ -887,6 +887,7 @@ class _ActivismSource implements ActivismSource {
   int get hashCode {
     return Object.hash(
         runtimeType,
+        id,
         image,
         title,
         description,
@@ -894,16 +895,15 @@ class _ActivismSource implements ActivismSource {
         const DeepCollectionEquality().hash(_categories),
         const DeepCollectionEquality().hash(_paths),
         by,
-        group,
+        organizer,
         type,
-        language,
         region,
         const DeepCollectionEquality().hash(_socials));
   }
 
   @override
   String toString() {
-    return 'ActivismSource(image: $image, title: $title, description: $description, link: $link, categories: $categories, paths: $paths, by: $by, group: $group, type: $type, language: $language, region: $region, socials: $socials)';
+    return 'ActivismSource(id: $id, image: $image, title: $title, description: $description, link: $link, categories: $categories, paths: $paths, by: $by, organizer: $organizer, type: $type, region: $region, socials: $socials)';
   }
 }
 
@@ -916,7 +916,8 @@ abstract mixin class _$ActivismSourceCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String image,
+      {String id,
+      String image,
       String title,
       String description,
       @JsonKey(name: 'url') String link,
@@ -924,9 +925,8 @@ abstract mixin class _$ActivismSourceCopyWith<$Res>
       List<ActivismCategory> categories,
       List<String> paths,
       ActivismSourceAuthor? by,
-      String? group,
+      String? organizer,
       String? type,
-      String? language,
       String? region,
       Map<String, dynamic>? socials});
 
@@ -947,6 +947,7 @@ class __$ActivismSourceCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
+    Object? id = null,
     Object? image = null,
     Object? title = null,
     Object? description = null,
@@ -954,13 +955,16 @@ class __$ActivismSourceCopyWithImpl<$Res>
     Object? categories = null,
     Object? paths = null,
     Object? by = freezed,
-    Object? group = freezed,
+    Object? organizer = freezed,
     Object? type = freezed,
-    Object? language = freezed,
     Object? region = freezed,
     Object? socials = freezed,
   }) {
     return _then(_ActivismSource(
+      id: null == id
+          ? _self.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
       image: null == image
           ? _self.image
           : image // ignore: cast_nullable_to_non_nullable
@@ -989,17 +993,13 @@ class __$ActivismSourceCopyWithImpl<$Res>
           ? _self.by
           : by // ignore: cast_nullable_to_non_nullable
               as ActivismSourceAuthor?,
-      group: freezed == group
-          ? _self.group
-          : group // ignore: cast_nullable_to_non_nullable
+      organizer: freezed == organizer
+          ? _self.organizer
+          : organizer // ignore: cast_nullable_to_non_nullable
               as String?,
       type: freezed == type
           ? _self.type
           : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      language: freezed == language
-          ? _self.language
-          : language // ignore: cast_nullable_to_non_nullable
               as String?,
       region: freezed == region
           ? _self.region

@@ -1,0 +1,12 @@
+id: meetup-1
+series: meetup
+title: Prvi susret
+date: 2026-03-05
+url: https://meetup.example/1
+summary: Sažetak prvog susreta.
+listings:
+  - id: alpha
+    blurb: Alpha je predstavljen.
+  - title: Vanjski projekt
+    url: https://external.example/
+    blurb: Nije u katalogu.

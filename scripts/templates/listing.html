@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<article data-pagefind-body>
+  <h1>{{ listing.title }}</h1>
+  <img src="{{ card_image(listing) }}" alt="{{ listing.title }}" width="1200" height="750">
+  <p>{{ listing.description }}</p>
+  {% if listing.organizer %}<p>Organizator: {{ listing.organizer }}</p>{% endif %}
+  <p><a href="{{ listing.url }}" rel="noopener">Otvori stranicu ↗</a></p>
+  {% if seen %}
+  <h2>Viđeno na</h2>
+  <ul>
+    {% for n in seen %}<li><a href="/biljeske/{{ n.id }}/">{{ n.title }} ({{ n.date | hr_date }})</a></li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endblock %}

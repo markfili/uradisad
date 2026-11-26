@@ -116,9 +116,9 @@ class LinkDetailBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (source.group != null)
+              if (source.organizer != null)
                 Text(
-                  source.group!.toUpperCase(),
+                  source.organizer!,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -126,7 +126,7 @@ class LinkDetailBody extends StatelessWidget {
                     letterSpacing: 0.8,
                   ),
                 ),
-              if (source.group != null) const SizedBox(height: 4),
+              if (source.organizer != null) const SizedBox(height: 4),
               Text(
                 source.title,
                 style: GoogleFonts.plusJakartaSans(

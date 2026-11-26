@@ -1,0 +1,5 @@
+<article class="note-card">
+  <h3><a href="/biljeske/{{ n.id }}/">{{ n.title }}</a></h3>
+  <p><small>{% if n.series %}{{ series[n.series].title }} · {% endif %}{{ n.date | hr_date }}</small></p>
+  <p>{{ n.summary }}</p>
+</article>

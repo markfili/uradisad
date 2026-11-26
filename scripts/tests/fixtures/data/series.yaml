@@ -1,0 +1,5 @@
+series:
+  - id: meetup
+    title: Meetup serija
+    url: https://meetup.example/
+    description: Opis serije.

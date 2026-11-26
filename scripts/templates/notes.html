@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bilješke</h1>
+{% for year, notes in years %}
+<h2>{{ year }}.</h2>
+{% for n in notes %}{% include "_note_card.html" %}{% endfor %}
+{% else %}
+<p>Još nema bilježaka.</p>
+{% endfor %}
+{% endblock %}

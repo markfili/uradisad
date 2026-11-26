@@ -1,0 +1,50 @@
+/* Brand colour comes from the app icon. */
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-display: swap; src: url("/static/fonts/PlusJakartaSans-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-display: swap; src: url("/static/fonts/PlusJakartaSans-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-display: swap; src: url("/static/fonts/PlusJakartaSans-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url("/static/fonts/PlusJakartaSans-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url("/static/fonts/PlusJakartaSans-ExtraBold.ttf") format("truetype"); }
+
+:root {
+  --pico-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --pico-primary: #2B4BEE;
+  --pico-primary-background: #2B4BEE;
+  --pico-primary-hover: #1f3bd0;
+  --pico-primary-hover-background: #1f3bd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pico-primary: #8da0ff;
+    --pico-primary-hover: #b3c0ff;
+  }
+}
+
+.brand { font-weight: 800; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--pico-background-color); padding: .5rem 1rem; }
+
+.grid-cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card, .note-card { margin: 0; }
+.card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.card h3 { font-size: 1.15rem; }
+.blurb { border-left: 3px solid var(--pico-primary); padding-left: .75rem; }
+
+.menu-mobile { display: none; }
+.menu-mobile ul { padding: 0; list-style: none; }
+@media (max-width: 575px) {
+  .menu-desktop { display: none; }
+  .menu-mobile { display: block; margin: 0; }
+}
+
+/* Phone menu: a vertical dropdown instead of Pico's horizontal nav list. */
+.menu-mobile { position: relative; }
+nav .menu-mobile summary { list-style: none; cursor: pointer; }
+nav .menu-mobile ul {
+  display: flex; flex-direction: column; align-items: stretch;
+  position: absolute; right: 0; top: 100%; z-index: 5; min-width: 12rem;
+  margin: 0; padding: .5rem 1rem;
+  background: var(--pico-card-background-color); border-radius: var(--pico-border-radius);
+  box-shadow: var(--pico-card-box-shadow);
+}
+nav .menu-mobile ul li { padding: .4rem 0; }
+#search { margin-bottom: 2rem; }

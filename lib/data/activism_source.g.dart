@@ -22,6 +22,7 @@ Map<String, dynamic> _$ActivismSourceAuthorToJson(
 
 _ActivismSource _$ActivismSourceFromJson(Map<String, dynamic> json) =>
     _ActivismSource(
+      id: json['id'] as String? ?? '',
       image: json['image'] as String? ?? '',
       title: json['title'] as String? ?? '',
       description: json['description'] as String? ?? '',
@@ -35,15 +36,15 @@ _ActivismSource _$ActivismSourceFromJson(Map<String, dynamic> json) =>
       by: json['by'] == null
           ? null
           : ActivismSourceAuthor.fromJson(json['by'] as Map<String, dynamic>),
-      group: json['group'] as String?,
+      organizer: json['organizer'] as String?,
       type: json['type'] as String?,
-      language: json['language'] as String?,
       region: json['region'] as String?,
       socials: json['socials'] as Map<String, dynamic>?,
     );
 
 Map<String, dynamic> _$ActivismSourceToJson(_ActivismSource instance) =>
     <String, dynamic>{
+      'id': instance.id,
       'image': instance.image,
       'title': instance.title,
       'description': instance.description,
@@ -51,9 +52,8 @@ Map<String, dynamic> _$ActivismSourceToJson(_ActivismSource instance) =>
       'categories': _categoriesToJson(instance.categories),
       'paths': instance.paths,
       'by': instance.by,
-      'group': instance.group,
+      'organizer': instance.organizer,
       'type': instance.type,
-      'language': instance.language,
       'region': instance.region,
       'socials': instance.socials,
     };

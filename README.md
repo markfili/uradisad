@@ -1,16 +1,8 @@
-# aktivizam
+# HR AKTIVIZAM
 
-A new Flutter project.
+A curated directory of Croatian and EU open data, civic tech and activism resources, with short notes from events.
 
-## Getting Started
+- **Website:** https://uradisad.vercel.app/ (static HTML generated from `data/`)
+- **App:** Flutter (Android), reading the same data from `assets/catalog.json`
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+How the data pipeline, website build and releases work: see [CLAUDE.md](CLAUDE.md). Design: [docs/designs/data-contract-and-static-site.md](docs/designs/data-contract-and-static-site.md).

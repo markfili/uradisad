@@ -1,26 +1,35 @@
 #!/bin/zsh
 
-# Full data update pipeline. Run this after adding new entries to sources.yaml.
+# Full data and website build. Run this after editing anything under data/.
 #
 # Steps:
-#   1. fetch_og_data.sh  — fetch OG metadata for any URLs not yet cached
+#   1. fetch_og_data.sh       — fetch OG metadata for any URLs not yet cached
 #   2. capture_screenshots.sh — capture screenshots for any URLs not yet cached
-#   3. merge_sources.sh  — regenerate sources.json from sources.yaml + og_metadata.json
+#   3. build.py               — validate data/, write assets/catalog.json and site/,
+#                               build the Pagefind search index, write the fingerprint
 #
-# All scripts are cache-aware: already-processed URLs are skipped.
+# First run creates scripts/.venv (Python) and scripts/node_modules (Pagefind).
 #
-# To refresh only descriptions (e.g. after editing sources.yaml or re-fetching OG data)
-# without rebuilding all other fields, run: ./update_descriptions.sh
+# One-time setup per clone, so pushes with a stale build are refused:
+#   git config core.hooksPath scripts/hooks
 #
-# To reassign paths and categories using Claude AI, run:
-#   python3 suggest_assignments.py
-# (requires: pip install anthropic pyyaml; ANTHROPIC_API_KEY env var)
-# Then review data/sources.yaml and re-run this script.
+# Preview the site locally:   .venv/bin/python build.py --serve
+# Reassign paths/categories:  ANTHROPIC_API_KEY=... .venv/bin/python suggest/suggest_assignments.py
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
+
+if [[ ! -x .venv/bin/python ]]; then
+  echo "=== Setup: Python venv ==="
+  python3 -m venv .venv
+  .venv/bin/pip install -q -r requirements.txt
+fi
+if [[ ! -d node_modules ]]; then
+  echo "=== Setup: npm ci ==="
+  npm ci --silent
+fi
 
 echo "=== Step 1: Fetch OG metadata ==="
 ./fetch_og_data.sh
@@ -30,8 +39,8 @@ echo "=== Step 2: Capture screenshots ==="
 ./capture_screenshots.sh
 
 echo ""
-echo "=== Step 3: Merge into sources.json ==="
-./merge_sources.sh
+echo "=== Step 3: Build catalog.json and site/ ==="
+.venv/bin/python build.py
 
 echo ""
-echo "All done. Commit data/sources.yaml, data/og_metadata.json, assets/screenshots/, and assets/sources.json."
+echo "All done. Commit data/, assets/catalog.json, assets/screenshots/ and site/."

@@ -21,37 +21,51 @@ flutter pub get
 flutter analyze
 ```
 
-## Data Pipeline Scripts
+## Data Pipeline and Website
 
-Shell scripts live in `scripts/` and data files in `data/`. Run scripts from within `scripts/`:
+Curated data lives in `data/`; one command turns it into the app's data file and the static website. Design: `docs/designs/data-contract-and-static-site.md`.
 
 ```bash
 cd scripts
-bash update.sh   # full pipeline: fetch OG → screenshots → merge
+bash update.sh   # fetch OG → screenshots → build.py (first run creates scripts/.venv and node_modules)
 ```
 
-Individual scripts:
-1. **`scripts/fetch_og_data.sh`** — Reads URLs from `data/sources.yaml`, fetches Open Graph metadata, writes `data/og_metadata.json`. Requires: `yq`, `curl`, `jq`.
-2. **`scripts/capture_screenshots.sh`** — Reads URLs from `data/og_metadata.json`, captures screenshots via Puppeteer (auto-installed), saves to `assets/screenshots/` with MD5-hashed filenames, writes `data/url_mapping.txt`. Requires: `jq`, `node`, `npm`, `md5`.
-3. **`scripts/merge_sources.sh`** — Merges `data/sources.yaml` + `data/og_metadata.json` into `assets/sources.json`. Requires: `yq`, `jq`.
+- **`scripts/fetch_og_data.sh`** — fetches Open Graph metadata for each `url` in `data/sources.yaml` into `data/og_metadata.json` (keyed by URL). Requires `yq`, `curl`, `jq`.
+- **`scripts/capture_screenshots.sh`** — Puppeteer screenshots into `assets/screenshots/<md5>.jpg`. The filename is stored in the OG cache's `image` field (MD5 of the URL plus a trailing newline); never recompute it.
+- **`scripts/build.py`** (Python, shared venv `scripts/.venv`, deps pinned in `scripts/requirements.txt`) — validates `data/`, writes `assets/catalog.json` and `site/`, runs Pagefind (pinned in `scripts/package.json`), writes `site/.build-fingerprint`. Paths resolve from the repo root, so it runs from anywhere.
+  - `--serve` builds and serves `site/` at http://localhost:8000 (search needs a server, not `file://`).
+  - `--no-search` skips Pagefind and the fingerprint (quick template work; a push afterwards is refused).
+  - `--check` exits 1 if the fingerprint does not match the inputs.
+- **Tests:** `scripts/.venv/bin/pytest` from the repo root (`pytest.ini` sets `pythonpath = scripts`).
+- **Pre-push hook:** enable once per clone with `git config core.hooksPath scripts/hooks`; it refuses pushes whose `site/` is stale.
+- **Suggest scripts** (`scripts/suggest/`) use the same venv, e.g. `ANTHROPIC_API_KEY=... scripts/.venv/bin/python scripts/suggest/suggest_assignments.py`.
 
 ## Architecture
 
-This is a single-screen Flutter app ("HR AKTIVIZAM") — a directory of Croatian civic activism organizations and resources.
+This is a Flutter app ("HR AKTIVIZAM", Android) plus a static website, both generated from the same curated data — a directory of Croatian and EU open data, civic tech and activism resources.
 
 **Data flow:**
-- `data/sources.yaml` — curated list of source URLs (human-edited master list)
-- `data/og_metadata.json` — auto-fetched Open Graph metadata cache
-- `assets/sources.json` — app data file loaded at runtime; each entry has `url`, `title`, `description`, `image` (MD5 filename), `image_og`, `site_name`, `categories` (array of category IDs)
-- `assets/categories.json` — predefined category definitions
-- `assets/screenshots/` — website screenshots named by MD5 hash of the URL
+- `data/sources.yaml` — listings (the code calls them sources). Each has a curator-written slug `id` (never changed once published; it is part of `/izvori/<id>/` URLs), `title`, `url`, `description`, `by`, `organizer`, `type`, `region`, `categories`, `paths`, `socials`.
+- `data/series.yaml` — event series (e.g. `zgbit`); `data/events/<id>.yaml` — one event note per file (`listings` reference listing IDs with a `blurb`, or inline `{title, url, blurb}` items). Note images go in `data/events/img/`.
+- `data/categories.json` — category definitions.
+- **Description rule:** the curated `description`/`title` always wins; OG text fills only empty fields.
+- `assets/catalog.json` — generated single data file (`schemaVersion` 2; `categories`, `listings` with derived `seenAt`, `series`, `events`). Incompatible format changes increment `schemaVersion`.
+- `site/` — generated static website, committed; Vercel serves it with no build step.
 
 **Key data models (`lib/data/`):**
-- `ActivismSource` — represents one activism resource
-- `ActivismCategory` / `ActivismCategories` — category definitions
-- `SourceRepository` — stale-while-revalidate: `loadLocal()` returns the last download cached in `shared_preferences` (or bundled `assets/*.json` on first launch / when newer), `fetchRemote()` downloads from GitHub raw and caches; `catalogProvider` emits local first, then remote
+- `ActivismSource` — one listing; `ActivismCategory` / `ActivismCategories` — categories.
+- `SourceRepository` — stale-while-revalidate over one file: `loadLocal()` returns the cached `catalog.json` from `shared_preferences` (or the bundled `assets/catalog.json` when it is newer by `generatedAt`), `fetchRemote()` downloads it from GitHub raw; a higher `schemaVersion` than the app supports is ignored.
 
-**Adding a new source:** Add the URL to `data/sources.yaml`, run `cd scripts && bash update.sh` to populate metadata/screenshots and regenerate `assets/sources.json`.
+**Adding a new source:** add an entry with a new `id` and `url` to `data/sources.yaml`, run `cd scripts && bash update.sh`, check with `build.py --serve`, commit `data/`, `assets/` and `site/`.
+
+**Adding an event note:** paste the raw event notes into an LLM session to draft `data/events/<id>.yaml` (and any new listings), review and edit it, then run the build as above. Listings get "Viđeno na" back-links automatically.
+
+## Website
+
+- Hosted on the existing Vercel project (https://uradisad.vercel.app/); `vercel.json` has no build command and serves `site/` with clean URLs and trailing slashes.
+- `SITE_URL` and `SITE_NAME` (environment, defaults `https://uradisad.vercel.app` and `HR AKTIVIZAM`) feed canonical URLs and link previews; change them when the subdomain and name are settled.
+- Cookie-free Vercel Web Analytics is enabled in the Vercel dashboard and loaded by `base.html`.
+- Templates: `scripts/templates/`; static files (vendored Pico CSS, `site.css`, `og-default.png`): `scripts/static/`.
 
 ## Publishing (Google Play)
 

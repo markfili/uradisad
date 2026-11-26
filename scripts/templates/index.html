@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block head %}
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+  <script src="/pagefind/pagefind-ui.js"></script>
+{% endblock %}
+{% block content %}
+<h1>{{ site_name }}</h1>
+<p>Imenik hrvatskih organizacija, alata i izvora za građanski aktivizam.</p>
+<div id="search" data-pagefind-ignore></div>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.PagefindUI) new PagefindUI({ element: "#search", showImages: false });
+  });
+</script>
+{% if latest %}
+<section data-pagefind-ignore>
+  <h2>Iz bilježaka</h2>
+  {% for n in latest %}{% include "_note_card.html" %}{% endfor %}
+  <p><a href="/biljeske/">Sve bilješke</a></p>
+</section>
+{% endif %}
+<section data-pagefind-ignore>
+  <h2>Katalog</h2>
+  <div class="grid-cards">
+    {% for l in listings %}{% include "_listing_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endblock %}

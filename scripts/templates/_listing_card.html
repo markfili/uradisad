@@ -1,0 +1,8 @@
+<article class="card">
+  <img src="{{ card_image(l) }}" alt="{{ l.title }}" loading="lazy" width="1200" height="750">
+  <h3><a href="/izvori/{{ l.id }}/">{{ l.title }}</a></h3>
+  <p>{{ l.description }}</p>
+  {% if l.organizer %}<p><small>{{ l.organizer }}</small></p>{% endif %}
+  <p><a href="{{ l.url }}" rel="noopener">Otvori stranicu ↗</a></p>
+  {% if blurb %}<p class="blurb">{{ blurb }}</p>{% endif %}
+</article>

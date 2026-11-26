@@ -51,3 +51,9 @@ app.*.map.json
 android/key.properties
 *.jks
 *.keystore
+
+# Python / Node tooling for the data and site build
+scripts/.venv/
+scripts/node_modules/
+__pycache__/
+.pytest_cache/

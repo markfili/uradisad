@@ -1,0 +1,4 @@
+{
+  "https://alpha.example/": {"title": "OG Alpha", "description": "OG alpha text.", "image": "aaaa.jpg", "image_og": "https://alpha.example/og.png", "site_name": "Alpha Site"},
+  "https://beta.example/": {"title": "OG Beta", "description": "OG beta text.", "image": "missing.jpg", "image_og": "", "site_name": ""}
+}

@@ -1,0 +1,35 @@
+id: zgbit-12
+series: zgbit
+title: "ZGBit #12"
+date: 2026-11-12
+url: https://www.meetup.com/zg-bit-zagreba%C4%8Dki-tehnolo%C5%A1ki-susreti/events/317267611/
+summary: >-
+  Pet kratkih predstavljanja projekata koji koriste javne podatke o Zagrebu:
+  od Službenog glasnika kao AI chata, preko info točke za mlade i karte
+  toplinskih otoka, do analize biciklističke infrastrukture iz otvorenih podataka.
+listings:
+  - title: BizRadar
+    url: https://bizradar.hr/
+    blurb: >-
+      Poduzetnički radar Zagreba: indeksi zasićenosti tržišta po djelatnostima,
+      sa stručnom interpretacijom i vodičima za pokretanje posla.
+  - id: zg-legalbot
+    blurb: >-
+      Propisi i akti iz Službenog glasnika Grada Zagreba, uvijek ažurni, kroz AI
+      chat i MCP poslužitelj (mcp.sggz.augument.hr). Namijenjeno pravnicima,
+      tvrtkama, građanima i gradskim službama.
+  - id: mrezapoint
+    blurb: >-
+      Mreža mladih Hrvatske predstavila je info točku za mlade u Zagrebu, od
+      praktičnih stvari poput radnog vremena menze naviše, uz poruku da
+      informacije ne smiju biti privilegija.
+  - id: zagreen
+    blurb: >-
+      Toplinski otoci i valovi iz lidarskih, satelitskih i katastarskih
+      podataka, uz Destination Earth, GeoPortal i GeoHub. Najzeleniji otok u
+      gradu je bolnica Blato, zbog krova i raslinja oko zgrade.
+  - title: Otvoreni podaci o biciklističkoj infrastrukturi
+    url: https://www.nipp.hr/
+    blurb: >-
+      Analiza biciklističke infrastrukture Zagreba iz podataka Nacionalne
+      infrastrukture prostornih podataka (nipp.hr), obrađenih u ClickHouseu i R-u.
