@@ -21,6 +21,8 @@ flutter pub get
 flutter analyze
 ```
 
+Flutter is pinned with fvm (`.fvmrc`): use `fvm flutter …`, change versions with `fvm use <ver>`, never `flutter upgrade`.
+
 ## Data Pipeline and Website
 
 Curated data lives in `data/`; one command turns it into the app's data file and the static website. Design: `docs/designs/data-contract-and-static-site.md`.
