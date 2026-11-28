@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-26T19:44:08Z",
+  "generatedAt": "2026-11-28T12:12:46Z",
   "domains": [
     {
       "id": "vlast",
@@ -76,42 +76,60 @@
       "chip": "Informacije",
       "imperative": "Saznaj",
       "firstPerson": "Tražim informacije",
-      "headline": "saznati"
+      "headline": "saznati",
+      "color": "#1E50A0",
+      "onColor": "#FFFFFF",
+      "icon": "eye"
     },
     {
       "id": "watch",
       "chip": "Transparentnost",
       "imperative": "Prati odluke i novac",
       "firstPerson": "Pratim odluke i novac",
-      "headline": "pratiti odluke i novac"
+      "headline": "pratiti odluke i novac",
+      "color": "#FFC20E",
+      "onColor": "#000000",
+      "icon": "magnifier-coin"
     },
     {
       "id": "request",
       "chip": "Zahtjevi i prijave",
       "imperative": "Zatraži i prijavi",
       "firstPerson": "Tražim odgovor",
-      "headline": "zatražiti odgovor"
+      "headline": "zatražiti odgovor",
+      "color": "#D52B1E",
+      "onColor": "#FFFFFF",
+      "icon": "document-arrow"
     },
     {
       "id": "join",
       "chip": "Zajednica",
       "imperative": "Uključi se",
       "firstPerson": "Pridružujem se",
-      "headline": "se uključiti"
+      "headline": "se uključiti",
+      "color": "#00843D",
+      "onColor": "#FFFFFF",
+      "icon": "people"
     },
     {
       "id": "learn",
       "chip": "Edukacija",
       "imperative": "Nauči",
       "firstPerson": "Učim",
-      "headline": "naučiti"
+      "headline": "naučiti",
+      "color": "#E87722",
+      "onColor": "#000000",
+      "icon": "book"
     },
     {
       "id": "build",
       "chip": "Gradnja",
       "imperative": "Izgradi nešto",
       "firstPerson": "Radim projekt",
-      "headline": "nešto izgraditi"
+      "headline": "nešto izgraditi",
+      "color": "#6A3D9A",
+      "onColor": "#FFFFFF",
+      "icon": "wrench"
     }
   ],
   "kinds": [
