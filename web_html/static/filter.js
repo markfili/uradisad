@@ -1,4 +1,4 @@
-// Home page filters: way chips, topic checkboxes, search and the "Želim ..." headline.
+// Home page filters: way badges, topic checkboxes, search and the "Želim ..." board.
 // State lives in the URL query: zelim, tema, vrsta, mjesto (comma-separated), q.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -62,7 +62,7 @@ function apply() {
   $("#result-count").textContent = `Prikazano ${shown} od ${cards.length}`;
   $("#no-results").hidden = shown > 0;
   const n = GROUPS.reduce((a, g) => a + s[g].length, 0);
-  $("#filter-count").textContent = n ? `(${n})` : "";
+  $("#filter-count").textContent = n ? String(n) : "";
   writeUrl(s);
   headline.sync(s.zelim);
 }
@@ -130,64 +130,53 @@ q.addEventListener("input", () => {
   timer = setTimeout(search, 300);
 });
 
-// ---------- headline ----------
+// ---------- board ----------
+// The destination cycles through the ways until one is picked, then holds on it.
+// The line square takes the colour and pictogram from that way's badge.
 const headline = (() => {
-  const btn = $("#want");
-  const prefix = $("#want-prefix");
-  const voices = JSON.parse(btn.dataset.voices);
+  const dest = $("#want");
+  const line = $("#board-line");
+  const board = line.closest(".board");
+  const voices = JSON.parse(dest.dataset.voices);
   const mq = matchMedia("(prefers-reduced-motion: reduce)");
-  let idx = 0, hold = 0, pressIdx = null, tick = null, selected = "";
-  const line = btn.closest(".want");
+  let idx = 0, tick = null, selected = "", hover = false;
+  const h1 = dest.closest("h1");
 
-  // Reserve the height of the longest voice, so the cards below do not jump
-  // when a voice wraps to another line.
+  // Reserve the height of the longest destination so the page below does not jump.
   const reserve = () => {
-    const reduced = mq.matches;
-    line.style.minHeight = "";
+    h1.style.minHeight = "";
+    const keep = dest.textContent;
     let max = 0;
     for (const v of voices) {
-      btn.textContent = reduced ? v.firstPerson : v.headline;
-      max = Math.max(max, line.offsetHeight);
+      dest.textContent = v.headline;
+      max = Math.max(max, h1.offsetHeight);
     }
-    line.style.minHeight = max + "px";
+    dest.textContent = keep;
+    h1.style.minHeight = max + "px";
   };
 
   const render = () => {
     const v = voices[idx];
-    const reduced = mq.matches;
-    prefix.hidden = reduced;
-    btn.textContent = reduced ? v.firstPerson : v.headline;
-    btn.setAttribute("aria-label", reduced ? v.firstPerson : "Želim " + v.headline);
+    dest.textContent = v.headline;
+    const sq = $(`label[for="zelim-${v.id}"] .sq`);
+    if (sq) {
+      line.style.background = sq.style.background;
+      line.replaceChildren(...[...sq.childNodes].map((n) => n.cloneNode(true)));
+    }
   };
   const schedule = () => {
     clearTimeout(tick);
-    if (mq.matches || selected || hold) return;
+    if (mq.matches || selected || hover) return;
     tick = setTimeout(() => { idx = (idx + 1) % voices.length; render(); schedule(); }, 3000);
   };
-  const holdOn = () => { hold++; schedule(); };
-  const holdOff = () => { hold = Math.max(0, hold - 1); schedule(); };
 
-  btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") holdOn(); });
-  btn.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") holdOff(); });
-  btn.addEventListener("focus", holdOn);
-  btn.addEventListener("blur", holdOff);
-  btn.addEventListener("pointerdown", () => { pressIdx = idx; holdOn(); });
-  btn.addEventListener("pointerup", () => { if (pressIdx !== null) holdOff(); });
-  btn.addEventListener("pointercancel", () => {
-    if (pressIdx !== null) holdOff();
-    pressIdx = null;
-  });
-  btn.addEventListener("click", () => {
-    const v = voices[pressIdx ?? idx];
-    pressIdx = null;
-    const r = radios.find((x) => x.value === v.id);
-    if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
-  });
-  mq.addEventListener("change", () => { reserve(); render(); schedule(); });
+  board.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; schedule(); } });
+  board.addEventListener("pointerleave", () => { hover = false; schedule(); });
+  mq.addEventListener("change", () => { if (mq.matches && !selected) { idx = 0; render(); } schedule(); });
   let resizeTimer = null;
   addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { reserve(); render(); }, 150);
+    resizeTimer = setTimeout(reserve, 150);
   });
 
   return {

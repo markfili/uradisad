@@ -1,27 +1,32 @@
 {% extends "base.html" %}
+{% from "_icons.html" import way_icon, arrow %}
 {% block content %}
-<article data-pagefind-body>
+<article class="read" data-pagefind-body>
+  <div class="sign">
+    {% for w in listing.ways %}{% set way = way_by_id[w] %}<a href="/?zelim={{ w }}"><span class="sq" style="background:{{ way.color }}">{{ way_icon(way, 26) }}</span>{{ way.imperative }}</a>
+    {% endfor %}
+  </div>
   <h1>{{ listing.title }}</h1>
-  <img src="{{ card_image(listing) }}" alt="{{ listing.title }}" width="1200" height="750">
-  <p>{{ listing.description }}</p>
-  <dl>
+  <p class="lede">{{ listing.description }}</p>
+  <p><a class="go" href="{{ listing.url }}" rel="noopener">Otvori stranicu <span class="sr-only">(vanjska stranica)</span>{{ arrow() }}</a></p>
+  <dl class="facts">
     <dt>Tema</dt>
     <dd>{% for d in listing.domains %}<a href="/?tema={{ d }}">{{ domain_by_id[d].name }}</a>{{ ", " if not loop.last }}{% endfor %}</dd>
-    <dt>Želim</dt>
-    <dd>{% for w in listing.ways %}<a href="/?zelim={{ w }}">{{ way_by_id[w].imperative }}</a>{{ ", " if not loop.last }}{% endfor %}</dd>
     <dt>Vrsta</dt>
     <dd>{{ kind_by_id[listing.kind].name }}</dd>
     <dt>Mjesto</dt>
     <dd>{{ region_by_id[listing.region].name }}</dd>
+    {% if listing.organizer %}<dt>Organizator</dt>
+    <dd>{{ listing.organizer }}</dd>{% endif %}
+    {% if listing.checked %}<dt>Provjereno</dt>
+    <dd>{{ listing.checked | hr_date }}</dd>{% endif %}
   </dl>
-  {% if listing.checked %}<p><small>Provjereno: {{ listing.checked | hr_date }}</small></p>{% endif %}
-  {% if listing.organizer %}<p>Organizator: {{ listing.organizer }}</p>{% endif %}
-  <p><a href="{{ listing.url }}" rel="noopener">Otvori stranicu ↗</a></p>
   {% if seen %}
   <h2>Viđeno na</h2>
-  <ul>
-    {% for n in seen %}<li><a href="/biljeske/{{ n.id }}/">{{ n.title }} ({{ n.date | hr_date }})</a></li>{% endfor %}
+  <ul class="seen">
+    {% for n in seen %}<li><a href="/biljeske/{{ n.id }}/">{{ n.title }}</a> <span>{{ n.date | hr_date }}</span></li>{% endfor %}
   </ul>
   {% endif %}
+  <img class="shot" src="{{ card_image(listing) }}"{% if listing_srcset(listing) %} srcset="{{ listing_srcset(listing) }}" sizes="(max-width: 520px) 100vw, 480px"{% endif %} alt="" width="1200" height="750">
 </article>
 {% endblock %}

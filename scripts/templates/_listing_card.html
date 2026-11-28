@@ -1,8 +1,11 @@
+{% from "_icons.html" import mini_badges with context %}
 <article class="card" data-id="{{ l.id }}" data-ways="{{ l.ways | join(' ') }}" data-domains="{{ l.domains | join(' ') }}" data-kind="{{ l.kind }}" data-region="{{ l.region }}">
-  <img src="{{ card_image(l) }}" alt="{{ l.title }}" loading="lazy" width="1200" height="750">
-  <h3><a href="/izvori/{{ l.id }}/">{{ l.title }}</a></h3>
-  <p>{{ l.description }}</p>
-  <p><small>{{ kind_by_id[l.kind].name }}{% if l.organizer %} · {{ l.organizer }}{% endif %}</small></p>
-  <p><a href="{{ l.url }}" rel="noopener">Otvori stranicu ↗</a></p>
-  {% if blurb %}<p class="blurb">{{ blurb }}</p>{% endif %}
+  <img src="{{ card_image(l) }}"{% if card_srcset(l) %} srcset="{{ card_srcset(l) }}" sizes="(max-width: 36rem) 88px, 120px"{% endif %} alt="" loading="lazy" width="1200" height="750">
+  <div class="stop-body">
+    {{ mini_badges(l) }}
+    <h2><a href="/izvori/{{ l.id }}/">{{ l.title }}</a></h2>
+    <p>{{ l.description }}</p>
+    {% if blurb %}<p class="blurb">{{ blurb }}</p>{% endif %}
+  </div>
+  <p class="meta"><b>{{ kind_by_id[l.kind].name }}</b> <span>{{ region_by_id[l.region].name }}</span></p>
 </article>

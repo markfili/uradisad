@@ -191,6 +191,9 @@ def render_site(catalog, out_dir, site_url, site_name) -> None:
     shutil.copytree(SCRIPTS / "static", out / "static")
     fonts = out / "static" / "fonts"
     fonts.mkdir()
-    for ttf in sorted((catalog.assets_dir / "fonts").glob("PlusJakartaSans-*.ttf")):
-        shutil.copy(ttf, fonts / ttf.name)
+    web_fonts = catalog.assets_dir / "fonts" / "web"
+    for font in sorted(web_fonts.glob("*.woff2")):
+        shutil.copy(font, fonts / font.name)
+    for licence in sorted((catalog.assets_dir / "fonts").glob("*-OFL.txt")):
+        shutil.copy(licence, fonts / licence.name)
     _icons(catalog.assets_dir / "icon" / "icon.png", out, site_name)

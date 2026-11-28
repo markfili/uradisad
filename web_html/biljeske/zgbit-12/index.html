@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hr">
 <head>
@@ -20,6 +21,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/static/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/pico.min.css">
   <link rel="stylesheet" href="/static/site.css">
   
@@ -27,87 +30,101 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Preskoči na sadržaj</a>
-  <header class="container" data-pagefind-ignore>
-    <nav>
-      <ul><li><a class="brand" href="/">Uradi sad</a></li></ul>
-      <ul class="menu-desktop">
-        <li><a href="/">Katalog</a></li>
-        <li><a href="/biljeske/">Bilješke</a></li>
-        <li><a href="/o-projektu/">O projektu</a></li>
-        <li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li>
-      </ul>
+  <header class="top" data-pagefind-ignore>
+    <a class="mark" href="/">Uradi sad</a>
+    <nav aria-label="Glavna navigacija">
+      <ul class="menu-desktop"><li><a href="/">Katalog</a></li>
+<li><a href="/biljeske/" aria-current="page">Bilješke</a></li>
+<li><a href="/o-projektu/">O projektu</a></li>
+<li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li></ul>
       <details class="menu-mobile">
         <summary>Izbornik</summary>
-        <ul>
-          <li><a href="/">Katalog</a></li>
-          <li><a href="/biljeske/">Bilješke</a></li>
-          <li><a href="/o-projektu/">O projektu</a></li>
-          <li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li>
-        </ul>
+        <ul><li><a href="/">Katalog</a></li>
+<li><a href="/biljeske/" aria-current="page">Bilješke</a></li>
+<li><a href="/o-projektu/">O projektu</a></li>
+<li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li></ul>
       </details>
     </nav>
   </header>
-  <main id="main" class="container">
+  <main id="main">
     
-<article data-pagefind-body>
+<article class="read" data-pagefind-body>
   <h1>ZGBit #12</h1>
-  <p><small>ZG Bit – zagrebački tehnološki susreti · 12. studenoga 2026.</small></p>
-  <p>Pet kratkih predstavljanja projekata koji koriste javne podatke o Zagrebu: od Službenog glasnika kao AI chata, preko info točke za mlade i karte toplinskih otoka, do analize biciklističke infrastrukture iz otvorenih podataka.</p>
-  <p><a href="https://www.meetup.com/zg-bit-zagreba%C4%8Dki-tehnolo%C5%A1ki-susreti/events/317267611/" rel="noopener">Stranica događanja ↗</a></p>
-  <div class="grid-cards">
+  <p class="meta"><b>ZG Bit – zagrebački tehnološki susreti</b> <span>12. studenoga 2026.</span></p>
+  <p class="lede">Pet kratkih predstavljanja projekata koji koriste javne podatke o Zagrebu: od Službenog glasnika kao AI chata, preko info točke za mlade i karte toplinskih otoka, do analize biciklističke infrastrukture iz otvorenih podataka.</p>
+  <p><a class="go" href="https://www.meetup.com/zg-bit-zagreba%C4%8Dki-tehnolo%C5%A1ki-susreti/events/317267611/" rel="noopener">Stranica događanja <span class="sr-only">(vanjska stranica)</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+  <div class="stops">
   
     
       
-      <article class="card" data-id="bizradar" data-ways="inform" data-domains="novac" data-kind="tool" data-region="zagreb">
-  <img src="/img/4a6c1c2d1e0678606dfc6b358915b2f0.jpg" alt="BizRadar – Poduzetnički radar Zagreb" loading="lazy" width="1200" height="750">
-  <h3><a href="/izvori/bizradar/">BizRadar – Poduzetnički radar Zagreb</a></h3>
-  <p>Analitika otvorenih podataka Grada Zagreba za male poduzetnike, s indeksima zasićenosti tržišta po djelatnostima i lokacijama.</p>
-  <p><small>Alat</small></p>
-  <p><a href="https://bizradar.hr/" rel="noopener">Otvori stranicu ↗</a></p>
-  <p class="blurb">Poduzetnički radar Zagreba: indeksi zasićenosti tržišta po djelatnostima, sa stručnom interpretacijom i vodičima za pokretanje posla.</p>
+      
+<article class="card" data-id="bizradar" data-ways="inform" data-domains="novac" data-kind="tool" data-region="zagreb">
+  <img src="/img/4a6c1c2d1e0678606dfc6b358915b2f0.jpg" srcset="/img/4a6c1c2d1e0678606dfc6b358915b2f0-240.webp 240w, /img/4a6c1c2d1e0678606dfc6b358915b2f0-480.webp 480w" sizes="(max-width: 36rem) 88px, 120px" alt="" loading="lazy" width="1200" height="750">
+  <div class="stop-body">
+    
+<span class="badges" role="img" aria-label="Saznaj"><i style="background:#1E50A0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg></i></span>
+    <h2><a href="/izvori/bizradar/">BizRadar – Poduzetnički radar Zagreb</a></h2>
+    <p>Analitika otvorenih podataka Grada Zagreba za male poduzetnike, s indeksima zasićenosti tržišta po djelatnostima i lokacijama.</p>
+    <p class="blurb">Poduzetnički radar Zagreba: indeksi zasićenosti tržišta po djelatnostima, sa stručnom interpretacijom i vodičima za pokretanje posla.</p>
+  </div>
+  <p class="meta"><b>Alat</b> <span>Zagreb</span></p>
 </article>
     
   
     
       
-      <article class="card" data-id="zg-legalbot" data-ways="inform" data-domains="pravo" data-kind="tool" data-region="zagreb">
-  <img src="/img/c9266d2fb669b670086f880144108948.jpg" alt="ZG LegalBot" loading="lazy" width="1200" height="750">
-  <h3><a href="/izvori/zg-legalbot/">ZG LegalBot</a></h3>
-  <p>Pretraživač propisa Grada Zagreba s odgovorima uz izvore iz Službenog glasnika, poviješću izmjena i obavijestima o novim aktima.</p>
-  <p><small>Alat</small></p>
-  <p><a href="https://sggz.augment.hr/" rel="noopener">Otvori stranicu ↗</a></p>
-  <p class="blurb">Pokazan je AI chat nad propisima koji je uvijek ažuran, MCP poslužitelj (mcp.sggz.augment.hr) za spajanje s vlastitim alatima i prijava bez lozinke. Namijenjen je pravnicima, tvrtkama, građanima i gradskim službama. Isti tim radi i eulex.ai, predstavljen na WebSummitu 2026.</p>
+      
+<article class="card" data-id="zg-legalbot" data-ways="inform" data-domains="pravo" data-kind="tool" data-region="zagreb">
+  <img src="/img/c9266d2fb669b670086f880144108948.jpg" srcset="/img/c9266d2fb669b670086f880144108948-240.webp 240w, /img/c9266d2fb669b670086f880144108948-480.webp 480w" sizes="(max-width: 36rem) 88px, 120px" alt="" loading="lazy" width="1200" height="750">
+  <div class="stop-body">
+    
+<span class="badges" role="img" aria-label="Saznaj"><i style="background:#1E50A0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg></i></span>
+    <h2><a href="/izvori/zg-legalbot/">ZG LegalBot</a></h2>
+    <p>Pretraživač propisa Grada Zagreba s odgovorima uz izvore iz Službenog glasnika, poviješću izmjena i obavijestima o novim aktima.</p>
+    <p class="blurb">Pokazan je AI chat nad propisima koji je uvijek ažuran, MCP poslužitelj (mcp.sggz.augment.hr) za spajanje s vlastitim alatima i prijava bez lozinke. Namijenjen je pravnicima, tvrtkama, građanima i gradskim službama. Isti tim radi i eulex.ai, predstavljen na WebSummitu 2026.</p>
+  </div>
+  <p class="meta"><b>Alat</b> <span>Zagreb</span></p>
 </article>
     
   
     
       
-      <article class="card" data-id="mrezapoint" data-ways="inform" data-domains="drustvo" data-kind="tool" data-region="zagreb">
-  <img src="/img/874545b735d7db34aedb241c6ca3f114.jpg" alt="Mrežapoint" loading="lazy" width="1200" height="750">
-  <h3><a href="/izvori/mrezapoint/">Mrežapoint</a></h3>
-  <p>Info točka Mreže mladih Hrvatske za mlade u Zagrebu s temama upisa, smještaja, stipendija te učeničkog i studentskog rada.</p>
-  <p><small>Alat</small></p>
-  <p><a href="https://mrezapoint.mmh.hr/" rel="noopener">Otvori stranicu ↗</a></p>
-  <p class="blurb">Sadržaj je pisan za mlade i pokriva i praktične stvari poput radnog vremena menze. Poruka predstavljanja: informacije ne smiju biti privilegija.</p>
+      
+<article class="card" data-id="mrezapoint" data-ways="inform" data-domains="drustvo" data-kind="tool" data-region="zagreb">
+  <img src="/img/874545b735d7db34aedb241c6ca3f114.jpg" srcset="/img/874545b735d7db34aedb241c6ca3f114-240.webp 240w, /img/874545b735d7db34aedb241c6ca3f114-480.webp 480w" sizes="(max-width: 36rem) 88px, 120px" alt="" loading="lazy" width="1200" height="750">
+  <div class="stop-body">
+    
+<span class="badges" role="img" aria-label="Saznaj"><i style="background:#1E50A0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg></i></span>
+    <h2><a href="/izvori/mrezapoint/">Mrežapoint</a></h2>
+    <p>Info točka Mreže mladih Hrvatske za mlade u Zagrebu s temama upisa, smještaja, stipendija te učeničkog i studentskog rada.</p>
+    <p class="blurb">Sadržaj je pisan za mlade i pokriva i praktične stvari poput radnog vremena menze. Poruka predstavljanja: informacije ne smiju biti privilegija.</p>
+  </div>
+  <p class="meta"><b>Alat</b> <span>Zagreb</span></p>
 </article>
     
   
     
       
-      <article class="card" data-id="zagreen" data-ways="inform" data-domains="okolis prostor" data-kind="tool" data-region="zagreb">
-  <img src="/img/9a8a55541c4bded9d6c7b3025de36b21.jpg" alt="ZaGreen" loading="lazy" width="1200" height="750">
-  <h3><a href="/izvori/zagreen/">ZaGreen</a></h3>
-  <p>Karta toplinskih otoka Zagreba izračunatih iz lidarskih i satelitskih podataka, s ravnim krovovima pogodnim za ozelenjavanje.</p>
-  <p><small>Alat</small></p>
-  <p><a href="https://zagreen.listlabs.net/" rel="noopener">Otvori stranicu ↗</a></p>
-  <p class="blurb">Toplinski otoci i valovi izračunati su iz lidarskih, satelitskih i katastarskih podataka, uz Destination Earth, gradski GeoPortal i GeoHub. Za svaku zgradu prikazuje se okruženje i ravni krovovi pogodni za ozelenjavanje. Najzeleniji otok u gradu je bolnica Blato, zbog krova i raslinja oko zgrade.</p>
+      
+<article class="card" data-id="zagreen" data-ways="inform" data-domains="okolis prostor" data-kind="tool" data-region="zagreb">
+  <img src="/img/9a8a55541c4bded9d6c7b3025de36b21.jpg" srcset="/img/9a8a55541c4bded9d6c7b3025de36b21-240.webp 240w, /img/9a8a55541c4bded9d6c7b3025de36b21-480.webp 480w" sizes="(max-width: 36rem) 88px, 120px" alt="" loading="lazy" width="1200" height="750">
+  <div class="stop-body">
+    
+<span class="badges" role="img" aria-label="Saznaj"><i style="background:#1E50A0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/></svg></i></span>
+    <h2><a href="/izvori/zagreen/">ZaGreen</a></h2>
+    <p>Karta toplinskih otoka Zagreba izračunatih iz lidarskih i satelitskih podataka, s ravnim krovovima pogodnim za ozelenjavanje.</p>
+    <p class="blurb">Toplinski otoci i valovi izračunati su iz lidarskih, satelitskih i katastarskih podataka, uz Destination Earth, gradski GeoPortal i GeoHub. Za svaku zgradu prikazuje se okruženje i ravni krovovi pogodni za ozelenjavanje. Najzeleniji otok u gradu je bolnica Blato, zbog krova i raslinja oko zgrade.</p>
+  </div>
+  <p class="meta"><b>Alat</b> <span>Zagreb</span></p>
 </article>
     
   
     
-      <article class="card">
-        <h3>Otvoreni podaci o biciklističkoj infrastrukturi</h3>
-        <p>Analiza biciklističke infrastrukture Zagreba iz podataka Nacionalne infrastrukture prostornih podataka (nipp.hr), obrađenih u ClickHouseu i R-u.</p>
+      <article class="card plain">
+        <div class="stop-body">
+          <h2>Otvoreni podaci o biciklističkoj infrastrukturi</h2>
+          <p>Analiza biciklističke infrastrukture Zagreba iz podataka Nacionalne infrastrukture prostornih podataka (nipp.hr), obrađenih u ClickHouseu i R-u.</p>
+        </div>
       </article>
     
   
@@ -115,14 +132,14 @@
 </article>
 
   </main>
-  <footer class="container" data-pagefind-ignore>
-    <p><small>Ovo je neovisan projekt i nije povezan ni s jednom državnom institucijom ni političkom strankom.</small></p>
-    <p><small>
-      <a href="/o-projektu/">O projektu</a> ·
-      <a href="/privatnost/">Privatnost</a> ·
-      <a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a>
-    </small></p>
-    <p><small>© 2026 Marko Filipović</small></p>
+  <footer data-pagefind-ignore>
+    <p>Ovo je neovisan projekt i nije povezan ni s jednom državnom institucijom ni političkom strankom.</p>
+    <ul>
+      <li><a href="/o-projektu/">O projektu</a></li>
+      <li><a href="/privatnost/">Privatnost</a></li>
+      <li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li>
+    </ul>
+    <p>© 2026 Marko Filipović</p>
   </footer>
 </body>
 </html>

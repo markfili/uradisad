@@ -1,19 +1,23 @@
 {% extends "base.html" %}
+{% from "_icons.html" import arrow %}
+{% set nav = "notes" %}
 {% block content %}
-<article data-pagefind-body>
+<article class="read" data-pagefind-body>
   <h1>{{ note.title }}</h1>
-  <p><small>{% if note.series %}{{ series[note.series].title }} · {% endif %}{{ note.date | hr_date }}</small></p>
-  <p>{{ note.summary }}</p>
-  <p><a href="{{ note.url }}" rel="noopener">Stranica događanja ↗</a></p>
-  <div class="grid-cards">
+  <p class="meta">{% if note.series %}<b>{{ series[note.series].title }}</b> {% endif %}<span>{{ note.date | hr_date }}</span></p>
+  <p class="lede">{{ note.summary }}</p>
+  <p><a class="go" href="{{ note.url }}" rel="noopener">Stranica događanja <span class="sr-only">(vanjska stranica)</span>{{ arrow() }}</a></p>
+  <div class="stops">
   {% for it in note.items %}
     {% if it.listing_id %}
       {% set l = listings[it.listing_id] %}{% set blurb = it.blurb %}
       {% include "_listing_card.html" %}
     {% else %}
-      <article class="card">
-        <h3>{% if it.url %}<a href="{{ it.url }}" rel="noopener">{{ it.title }} ↗</a>{% else %}{{ it.title }}{% endif %}</h3>
-        <p>{{ it.blurb }}</p>
+      <article class="card plain">
+        <div class="stop-body">
+          <h2>{% if it.url %}<a href="{{ it.url }}" rel="noopener">{{ it.title }}<span class="sr-only"> (vanjska stranica)</span></a>{% else %}{{ it.title }}{% endif %}</h2>
+          <p>{{ it.blurb }}</p>
+        </div>
       </article>
     {% endif %}
   {% endfor %}

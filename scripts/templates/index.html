@@ -1,23 +1,29 @@
 {% extends "base.html" %}
+{% from "_icons.html" import way_icon %}
+{% set nav = "catalog" %}
 {% block content %}
-<h1>{{ site_name }}</h1>
-<p>Imenik hrvatskih organizacija, alata i izvora za građanski aktivizam.</p>
+{% set first = ways[0] %}
+{% set voices = [] %}{% for w in ways %}{% set _ = voices.append({"id": w.id, "headline": w.headline, "firstPerson": w.first_person}) %}{% endfor %}
+<div class="board" data-pagefind-ignore>
+  <div class="line" id="board-line" style="background:{{ first.color }}">{{ way_icon(first, 48) }}</div>
+  <h1><span class="lead">Želim</span> <span class="dest" id="want" data-voices='{{ voices | tojson }}'>{{ first.headline }}</span></h1>
+</div>
 <div id="filters" hidden data-pagefind-ignore>
-  {% set voices = [] %}{% for w in ways %}{% set _ = voices.append({"id": w.id, "headline": w.headline, "firstPerson": w.first_person}) %}{% endfor %}
-  <p class="want"><span id="want-prefix">Želim </span><button type="button" id="want" data-voices='{{ voices | tojson }}'>{{ ways[0].headline }}</button></p>
-  <input type="search" id="q" aria-label="Pretraži katalog" placeholder="Pretraži katalog">
+  <fieldset class="lines">
+    <legend class="sr-only">Želim</legend>
+    <input type="radio" name="zelim" id="zelim-all" value="" checked><label class="all" for="zelim-all">Sve</label>
+    {% for w in ways %}<input type="radio" name="zelim" id="zelim-{{ w.id }}" value="{{ w.id }}"><label for="zelim-{{ w.id }}"><span class="sq" style="background:{{ w.color }}">{{ way_icon(w, 26) }}</span>{{ w.imperative }}</label>
+    {% endfor %}
+  </fieldset>
+  <div class="find">
+    <input type="search" id="q" aria-label="Pretraži katalog" placeholder="Pretraži katalog">
+    <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filteri <span id="filter-count"></span></button>
+  </div>
   <p id="search-status" role="status"></p>
   <div id="note-hits-box" hidden>
     <h2>Također u bilješkama</h2>
     <ul id="note-hits"></ul>
   </div>
-  <fieldset class="ways">
-    <legend class="sr-only">Želim</legend>
-    <input type="radio" name="zelim" id="zelim-all" value="" checked><label for="zelim-all">Sve</label>
-    {% for w in ways %}<input type="radio" name="zelim" id="zelim-{{ w.id }}" value="{{ w.id }}"><label for="zelim-{{ w.id }}">{{ w.chip }}</label>
-    {% endfor %}
-  </fieldset>
-  <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filteri <span id="filter-count"></span></button>
 </div>
 <div id="catalog-layout">
   <aside id="filter-panel" hidden data-pagefind-ignore>
@@ -40,19 +46,16 @@
   <div id="catalog-main">
     <p id="result-count" role="status"></p>
     <p id="no-results" role="status" hidden>Nema rezultata. <button type="button" id="clear">Očisti filtre</button></p>
+    <section class="stops" aria-label="Katalog" data-pagefind-ignore>
+      {% for l in listings %}{% include "_listing_card.html" %}{% endfor %}
+    </section>
     {% if latest %}
-    <section data-pagefind-ignore>
+    <section class="latest" data-pagefind-ignore>
       <h2>Iz bilježaka</h2>
-      {% for n in latest %}{% include "_note_card.html" %}{% endfor %}
+      <div class="notes">{% for n in latest %}{% include "_note_card.html" %}{% endfor %}</div>
       <p><a href="/biljeske/">Sve bilješke</a></p>
     </section>
     {% endif %}
-    <section data-pagefind-ignore>
-      <h2>Katalog</h2>
-      <div class="grid-cards">
-        {% for l in listings %}{% include "_listing_card.html" %}{% endfor %}
-      </div>
-    </section>
   </div>
 </div>
 <script type="module" src="/static/filter.js"></script>

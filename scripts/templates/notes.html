@@ -1,10 +1,13 @@
 {% extends "base.html" %}
+{% set nav = "notes" %}
 {% block content %}
+<div class="read">
 <h1>Bilješke</h1>
 {% for year, notes in years %}
 <h2>{{ year }}.</h2>
-{% for n in notes %}{% include "_note_card.html" %}{% endfor %}
+<div class="notes">{% for n in notes %}{% include "_note_card.html" %}{% endfor %}</div>
 {% else %}
 <p>Još nema bilježaka.</p>
 {% endfor %}
+</div>
 {% endblock %}

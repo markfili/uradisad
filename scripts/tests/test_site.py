@@ -57,7 +57,7 @@ def test_note_meta(out):
 def test_listing_page_seen_at_and_default_image(out):
     html = (out / "izvori/alpha/index.html").read_text()
     assert "<h2>Viđeno na</h2>" in html
-    assert "Drugi susret (12. studenoga 2026.)" in html
+    assert "Drugi susret</a> <span>12. studenoga 2026.</span>" in html
     beta = (out / "izvori/beta/index.html").read_text()
     assert "Viđeno na" not in beta
     assert f'content="{URL}/static/og-default.png"' in beta
@@ -125,10 +125,11 @@ def test_listing_page_taxonomy_and_checked(out):
     html = (out / "izvori/alpha/index.html").read_text()
     assert "Novac i tvrtke" in html and "Prati odluke i novac" in html
     assert "Alat" in html and "Hrvatska" in html
-    assert "Provjereno: 20. studenoga 2026." in html
+    assert "<dt>Provjereno</dt>\n    <dd>20. studenoga 2026.</dd>" in html
     beta = (out / "izvori/beta/index.html").read_text()
     assert "Promet i mobilnost</a>, <a" in beta and "Novac i tvrtke</a>" in beta
-    assert "Izgradi nešto</a>, <a" in beta and "Prati odluke i novac</a>" in beta
+    assert 'href="/?zelim=build"' in beta and 'href="/?zelim=watch"' in beta
+    assert "Izgradi nešto</a>" in beta and "Prati odluke i novac</a>" in beta
     assert "Provjereno" not in beta
 
 

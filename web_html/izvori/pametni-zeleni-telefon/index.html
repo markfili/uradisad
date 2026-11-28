@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hr">
 <head>
@@ -20,6 +21,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/static/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/pico.min.css">
   <link rel="stylesheet" href="/static/site.css">
   
@@ -27,57 +30,56 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Preskoči na sadržaj</a>
-  <header class="container" data-pagefind-ignore>
-    <nav>
-      <ul><li><a class="brand" href="/">Uradi sad</a></li></ul>
-      <ul class="menu-desktop">
-        <li><a href="/">Katalog</a></li>
-        <li><a href="/biljeske/">Bilješke</a></li>
-        <li><a href="/o-projektu/">O projektu</a></li>
-        <li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li>
-      </ul>
+  <header class="top" data-pagefind-ignore>
+    <a class="mark" href="/">Uradi sad</a>
+    <nav aria-label="Glavna navigacija">
+      <ul class="menu-desktop"><li><a href="/">Katalog</a></li>
+<li><a href="/biljeske/">Bilješke</a></li>
+<li><a href="/o-projektu/">O projektu</a></li>
+<li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li></ul>
       <details class="menu-mobile">
         <summary>Izbornik</summary>
-        <ul>
-          <li><a href="/">Katalog</a></li>
-          <li><a href="/biljeske/">Bilješke</a></li>
-          <li><a href="/o-projektu/">O projektu</a></li>
-          <li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li>
-        </ul>
+        <ul><li><a href="/">Katalog</a></li>
+<li><a href="/biljeske/">Bilješke</a></li>
+<li><a href="/o-projektu/">O projektu</a></li>
+<li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li></ul>
       </details>
     </nav>
   </header>
-  <main id="main" class="container">
+  <main id="main">
     
-<article data-pagefind-body>
+<article class="read" data-pagefind-body>
+  <div class="sign">
+    <a href="/?zelim=request"><span class="sq" style="background:#D52B1E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 14h6M12 11l3 3-3 3"/></svg></span>Zatraži i prijavi</a>
+    
+  </div>
   <h1>Pametni Zeleni Telefon</h1>
-  <img src="/img/fbb94d1ce9d64f2722448b25fa70ac10.jpg" alt="Pametni Zeleni Telefon" width="1200" height="750">
-  <p>Mobilna aplikacija Zelene akcije za prijavu onečišćenja okoliša, uz kartu i otvorene podatke o zaprimljenim prijavama.</p>
-  <dl>
+  <p class="lede">Mobilna aplikacija Zelene akcije za prijavu onečišćenja okoliša, uz kartu i otvorene podatke o zaprimljenim prijavama.</p>
+  <p><a class="go" href="https://zelena-akcija.hr/hr/pametni-zeleni-telefon" rel="noopener">Otvori stranicu <span class="sr-only">(vanjska stranica)</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+  <dl class="facts">
     <dt>Tema</dt>
     <dd><a href="/?tema=okolis">Okoliš i klima</a></dd>
-    <dt>Želim</dt>
-    <dd><a href="/?zelim=request">Zatraži i prijavi</a></dd>
     <dt>Vrsta</dt>
     <dd>Alat</dd>
     <dt>Mjesto</dt>
     <dd>Hrvatska</dd>
+    
+    <dt>Provjereno</dt>
+    <dd>26. studenoga 2026.</dd>
   </dl>
-  <p><small>Provjereno: 26. studenoga 2026.</small></p>
   
-  <p><a href="https://zelena-akcija.hr/hr/pametni-zeleni-telefon" rel="noopener">Otvori stranicu ↗</a></p>
-  
+  <img class="shot" src="/img/fbb94d1ce9d64f2722448b25fa70ac10.jpg" srcset="/img/fbb94d1ce9d64f2722448b25fa70ac10-480.webp 480w, /img/fbb94d1ce9d64f2722448b25fa70ac10-960.webp 960w" sizes="(max-width: 520px) 100vw, 480px" alt="" width="1200" height="750">
 </article>
 
   </main>
-  <footer class="container" data-pagefind-ignore>
-    <p><small>Ovo je neovisan projekt i nije povezan ni s jednom državnom institucijom ni političkom strankom.</small></p>
-    <p><small>
-      <a href="/o-projektu/">O projektu</a> ·
-      <a href="/privatnost/">Privatnost</a> ·
-      <a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a>
-    </small></p>
-    <p><small>© 2026 Marko Filipović</small></p>
+  <footer data-pagefind-ignore>
+    <p>Ovo je neovisan projekt i nije povezan ni s jednom državnom institucijom ni političkom strankom.</p>
+    <ul>
+      <li><a href="/o-projektu/">O projektu</a></li>
+      <li><a href="/privatnost/">Privatnost</a></li>
+      <li><a href="mailto:arilus.hr@gmail.com?subject=Prijedlog izvora">Predloži izvor</a></li>
+    </ul>
+    <p>© 2026 Marko Filipović</p>
   </footer>
 </body>
 </html>
