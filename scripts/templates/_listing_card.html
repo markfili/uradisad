@@ -2,10 +2,12 @@
 <article class="card" data-id="{{ l.id }}" data-ways="{{ l.ways | join(' ') }}" data-domains="{{ l.domains | join(' ') }}" data-kind="{{ l.kind }}" data-region="{{ l.region }}">
   <img src="{{ card_image(l) }}"{% if card_srcset(l) %} srcset="{{ card_srcset(l) }}" sizes="(max-width: 36rem) 88px, 120px"{% endif %} alt="" loading="lazy" width="1200" height="750">
   <div class="stop-body">
-    {{ mini_badges(l) }}
+    <div class="stop-head">
+      {{ mini_badges(l) }}
+      <p class="meta"><b>{{ kind_by_id[l.kind].name }}</b> <span>{{ region_by_id[l.region].name }}</span></p>
+    </div>
     <h2><a href="/izvori/{{ l.id }}/">{{ l.title }}</a></h2>
     <p>{{ l.description }}</p>
     {% if blurb %}<p class="blurb">{{ blurb }}</p>{% endif %}
   </div>
-  <p class="meta"><b>{{ kind_by_id[l.kind].name }}</b> <span>{{ region_by_id[l.region].name }}</span></p>
 </article>

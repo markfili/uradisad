@@ -100,6 +100,9 @@ body > footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .board .lead { display: block; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 600; color: var(--board-lead); margin-bottom: .15em; }
 .board .dest { display: block; font-size: clamp(2.5rem, 7vw, 5.75rem); letter-spacing: -.005em; }
 @media (prefers-reduced-motion: reduce) { .board .line { transition: none; } }
+/* With JS the chips are the board's control: flush under it. */
+.js-on .board { margin-bottom: 0; }
+.js-on .lines { margin: 0 0 1rem; padding: .75rem 0 0; }
 
 /* Way badges */
 .lines { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; max-width: 100%; }
@@ -128,11 +131,18 @@ body > footer a { display: inline-flex; align-items: center; min-height: 44px; }
 #filter-panel { margin-bottom: 1.5rem; }
 #filter-panel fieldset { border: 0; padding: 0 0 1rem; margin: 0; }
 #filter-panel legend { font: 800 1.35rem/1 var(--display); padding: 0 0 .5rem; margin: 0; }
+#filter-panel details { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 0 0 .5rem; }
+#filter-panel details > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; padding: 0; font: 800 1.35rem/1 var(--display); color: var(--text); cursor: pointer; }
+#filter-panel details > summary:focus-visible { outline-offset: 0 !important; }
+#filter-panel details[open] > summary { margin-bottom: .25rem; }
 #filter-panel label { display: flex; gap: .6rem; align-items: center; min-height: 44px; margin: 0; font-size: .95rem; cursor: pointer; }
 #filter-panel label input[type=checkbox] { appearance: auto; -webkit-appearance: checkbox; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--text); background: none; border-radius: 0; flex: none; }
 #result-count { font-weight: 600; color: var(--grey); margin: 0 0 .5rem; }
-#no-results { margin: 0 0 1rem; }
-#clear { display: inline-flex; width: auto; align-items: center; min-height: 44px; margin: 0; padding: 0 .5rem; background: none; border: 0; color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; font: inherit; font-weight: 600; cursor: pointer; }
+#no-results { margin: 0 0 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+#no-results[hidden] { display: none; }
+#no-results p { margin: 0 0 .5rem; max-width: 50ch; }
+#clear { display: inline-flex; width: auto; align-items: center; min-height: 48px; margin: 0; padding: 0 1.1rem; background: var(--page); border: 2px solid var(--text); border-radius: 0; color: var(--text); font: 600 1rem/1 var(--body); cursor: pointer; }
+#clear:hover { background: var(--page); color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; }
 @media (min-width: 1024px) {
   #catalog-layout { display: grid; grid-template-columns: 14rem 1fr; gap: 2.5rem; }
   #filter-panel { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
@@ -140,34 +150,35 @@ body > footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .js #filter-panel[hidden] { display: block !important; }
 }
 @media (max-width: 700px) {
-  .lines { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * clamp(1rem, 4vw, 3rem)); padding: 6px 6px 6px 0; scrollbar-width: none; }
-  .lines label { white-space: nowrap; }
+  /* All seven chips at once: two columns, "Sve" across both, long names wrap. */
+  .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lines label { width: 100%; min-height: 52px; line-height: 1.15; padding: 2px .4rem 2px 0; gap: .45rem; font-size: .95rem; }
+  .lines label.all { padding-left: .9rem; }
+  .lines label.all { grid-column: 1 / -1; }
 }
+#catalog-main { scroll-margin-top: 1rem; }
 
 /* Stops (the catalog) */
 .stops { container-type: inline-size; border-top: 2px solid var(--text); }
-.stops .card { display: grid; grid-template-columns: 7.5rem 1fr 9rem; gap: 1.25rem; align-items: start;
+.stops .card { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem; align-items: start;
   margin: 0; padding: 1.1rem 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none; }
 .stops .card[hidden] { display: none; }
 .stops .card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); display: block; border: 1px solid var(--rule); }
 .stops .card:hover img { filter: none; }
 .stop-body { min-width: 0; }
-.badges { display: flex; gap: 4px; margin-bottom: .5rem; }
-.badges i { width: 22px; height: 22px; display: grid; place-items: center; }
+.stop-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-bottom: .5rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .9rem; font-weight: 600; line-height: 22px; }
+.badges .wy { display: inline-flex; align-items: center; gap: .4rem; }
+.badges i { width: 22px; height: 22px; display: grid; place-items: center; flex: none; }
 .stops h2 { margin: 0 0 .25rem; font: 800 1.6rem/1.05 var(--display); }
 .stops h2 a { text-decoration: none; }
 .stops h2 a:hover { text-decoration: underline; }
 .stops p { margin: 0; max-width: 50ch; color: var(--soft); }
 .stops p.blurb { margin-top: .5rem; padding-left: .75rem; border-left: 3px solid var(--text); }
-.stops .meta { text-align: right; font-size: .95rem; line-height: 1.45; color: var(--grey); }
-.stops .meta b { display: block; color: var(--text); font-weight: 600; }
 .stops .card.plain { grid-template-columns: 1fr; }
 @container (max-width: 36rem) {
   .stops .card { grid-template-columns: 5.5rem 1fr; gap: .9rem; }
   .stops .card.plain { grid-template-columns: 1fr; }
-  .stops .meta { grid-column: 2; text-align: left; }
-  .stops .meta b { display: inline; }
-  .stops .meta b::after { content: ","; }
   .stops h2 { font-size: 1.4rem; }
 }
 
@@ -212,8 +223,6 @@ p.meta span { white-space: nowrap; }
 p.meta { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
 p.meta b { margin-right: 0; }
 
-/* Stop meta: kind over region on wide screens, one line on phones. */
-.stops p.meta { flex-direction: column; align-items: flex-end; gap: 0; }
-@container (max-width: 36rem) {
-  .stops p.meta { flex-direction: row; align-items: baseline; gap: 0 .35rem; }
-}
+/* Stop meta: kind and region on the badge line. */
+.stops .stop-head p.meta { margin: 0; padding-left: 1rem; border-left: 1px solid var(--rule); flex-direction: row; font-size: .9rem; line-height: 22px; color: var(--grey); }
+.stops .stop-head p.meta b { color: var(--text); font-weight: 600; }

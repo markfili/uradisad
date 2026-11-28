@@ -27,6 +27,8 @@ function readUrl() {
     for (const b of boxes[g]) b.checked = want.has(b.value);
   }
   q.value = p.get("q") || "";
+  // Fold-outs that hold a filter from the URL start open.
+  for (const d of $$("#filter-panel details")) if ($$("input:checked", d).length) d.open = true;
 }
 
 function state() {
@@ -61,6 +63,9 @@ function apply() {
   }
   $("#result-count").textContent = `Prikazano ${shown} od ${cards.length}`;
   $("#no-results").hidden = shown > 0;
+  $("#no-results-hint").textContent = s.q
+    ? `Nijedan zapis ne odgovara izrazu „${s.q}”. Probaj kraći izraz ili makni neki filtar.`
+    : "Makni neki filtar da vidiš više.";
   const n = GROUPS.reduce((a, g) => a + s[g].length, 0);
   $("#filter-count").textContent = n ? String(n) : "";
   writeUrl(s);
@@ -193,7 +198,20 @@ const headline = (() => {
 })();
 
 // ---------- controls ----------
-filters.addEventListener("change", apply);
+// After a user pick of a way, bring the results into view (never on load or URL restore).
+function toResults() {
+  const main = $("#catalog-main");
+  const top = main.getBoundingClientRect().top;
+  if (top > 0 && top < innerHeight * 0.5) return;
+  main.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
+filters.addEventListener("change", (e) => {
+  apply();
+  if (e.target.name === "zelim") toResults();
+});
 panel.addEventListener("change", apply);
 $("#filter-toggle").addEventListener("click", (e) => {
   const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
@@ -210,6 +228,7 @@ $("#clear").addEventListener("click", () => {
 // ---------- startup ----------
 filters.hidden = false;
 layout.classList.add("js");
+document.documentElement.classList.add("js-on");
 headline.reserve();
 readUrl();
 apply();

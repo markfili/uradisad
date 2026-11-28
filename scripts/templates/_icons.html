@@ -15,10 +15,9 @@
 <svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
 {%- endmacro %}
 
-{# Mini badges for a listing: one 22px square per way, labelled as a group. #}
+{# Mini badges for a listing: a 22px square and the way's name, one pair per way. #}
 {% macro mini_badges(l) -%}
-{% set names = [] %}{% for w in l.ways %}{% set _ = names.append(way_by_id[w].imperative) %}{% endfor %}
-<span class="badges" role="img" aria-label="{{ names | join(', ') }}">
-{%- for w in l.ways %}{% set way = way_by_id[w] %}<i style="background:{{ way.color }}">{{ way_icon(way, 16) }}</i>{% endfor -%}
+<span class="badges">
+{%- for w in l.ways %}{% set way = way_by_id[w] %}<span class="wy" title="{{ way.imperative }}"><i style="background:{{ way.color }}">{{ way_icon(way, 16) }}</i>{{ way.imperative }}</span>{% endfor -%}
 </span>
 {%- endmacro %}

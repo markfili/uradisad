@@ -32,20 +32,23 @@
       {% for d in domains %}<label><input type="checkbox" name="tema" value="{{ d.id }}"> {{ d.name }}</label>
       {% endfor %}
     </fieldset>
-    <fieldset>
-      <legend>Vrsta</legend>
+    <details>
+      <summary>Vrsta</summary>
       {% for k in kinds %}<label><input type="checkbox" name="vrsta" value="{{ k.id }}"> {{ k.name }}</label>
       {% endfor %}
-    </fieldset>
-    <fieldset>
-      <legend>Mjesto</legend>
+    </details>
+    <details>
+      <summary>Mjesto</summary>
       {% for r in regions %}<label><input type="checkbox" name="mjesto" value="{{ r.id }}"> {{ r.name }}</label>
       {% endfor %}
-    </fieldset>
+    </details>
   </aside>
   <div id="catalog-main">
     <p id="result-count" role="status"></p>
-    <p id="no-results" role="status" hidden>Nema rezultata. <button type="button" id="clear">Očisti filtre</button></p>
+    <div id="no-results" role="status" hidden>
+      <p><strong>Nema rezultata.</strong> <span id="no-results-hint">Makni neki filtar ili probaj kraći izraz.</span></p>
+      <button type="button" id="clear">Očisti sve filtre</button>
+    </div>
     <section class="stops" aria-label="Katalog" data-pagefind-ignore>
       {% for l in listings %}{% include "_listing_card.html" %}{% endfor %}
     </section>
