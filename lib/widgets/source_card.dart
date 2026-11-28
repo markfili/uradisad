@@ -1,8 +1,10 @@
 import 'package:aktivizam/config.dart';
 import 'package:aktivizam/data/activism_source.dart';
 import 'package:aktivizam/data/vocabulary.dart';
+import 'package:aktivizam/providers/filter_provider.dart';
 import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/theme.dart';
+import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/signage.dart';
 import 'package:aktivizam/widgets/suggest_form.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,6 +129,12 @@ class _StopBody extends ConsumerWidget {
     final kind = source.kind.isNotEmpty ? vocab.kindName(source.kind) : '';
     final region = source.region.isNotEmpty ? vocab.regionName(source.region) : '';
     final metaStyle = theme.textTheme.labelMedium;
+    // Topics are tappable: one tap filters the catalog by that topic.
+    final activeDomains = ref.watch(filterProvider.select((f) => f.domains));
+    final domains = [
+      for (final id in source.domains)
+        if (vocab.domain(id) != null) vocab.domain(id)!,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -156,6 +164,18 @@ class _StopBody extends ConsumerWidget {
           maxLines: descriptionLines,
           overflow: TextOverflow.ellipsis,
         ),
+        if (domains.isNotEmpty)
+          Wrap(
+            spacing: Space.sm,
+            children: [
+              for (final d in domains)
+                CategoryChip(
+                  label: d.name,
+                  selected: activeDomains.contains(d.id),
+                  onTap: () => ref.read(filterProvider.notifier).toggleDomain(d.id),
+                ),
+            ],
+          ),
       ],
     );
   }

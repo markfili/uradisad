@@ -105,24 +105,32 @@ class CategoryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    // A small square tag (2px rule, ink when ticked) inside a 48dp hit area.
     final chip = Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm + 2, vertical: Space.xs + 2),
       decoration: BoxDecoration(
-        color: selected ? scheme.primaryContainer : scheme.surfaceContainer,
+        color: selected ? scheme.onSurface : null,
+        border: Border.all(color: selected ? scheme.onSurface : context.signage.rule, width: 2),
       ),
       child: Text(
         label,
-        style: theme.textTheme.labelSmall!.copyWith(color: scheme.onSurface),
+        style: theme.textTheme.labelMedium!.copyWith(color: selected ? scheme.surface : scheme.onSurface),
       ),
     );
     if (onTap == null) return chip;
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: 'Tema: $label',
       excludeSemantics: true,
       onTap: onTap,
-      child: InkWell(onTap: onTap, child: chip),
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: minTarget),
+          child: Align(widthFactor: 1, child: chip),
+        ),
+      ),
     );
   }
 }
