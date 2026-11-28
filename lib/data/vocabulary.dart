@@ -30,12 +30,24 @@ class Way {
   final String firstPerson;
   final String headline;
 
+  /// Line colour and the pictogram colour on it, as `#RRGGBB`; empty when
+  /// the catalog predates them.
+  final String color;
+  final String onColor;
+
+  /// Pictogram ID (`eye`, `magnifier-coin`, `document-arrow`, `people`,
+  /// `book`, `wrench`).
+  final String icon;
+
   const Way({
     required this.id,
     required this.chip,
     required this.imperative,
     required this.firstPerson,
     required this.headline,
+    this.color = '',
+    this.onColor = '',
+    this.icon = '',
   });
 
   factory Way.fromJson(Map<String, dynamic> json) => Way(
@@ -44,6 +56,9 @@ class Way {
         imperative: json['imperative'] as String,
         firstPerson: json['firstPerson'] as String,
         headline: json['headline'] as String,
+        color: (json['color'] as String?) ?? '',
+        onColor: (json['onColor'] as String?) ?? '',
+        icon: (json['icon'] as String?) ?? '',
       );
 }
 
