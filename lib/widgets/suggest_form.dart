@@ -1,6 +1,5 @@
 import 'package:aktivizam/theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SuggestSheet extends StatelessWidget {
@@ -11,29 +10,10 @@ class SuggestSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottomPadding = MediaQuery.of(context).padding.bottom;
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: const Color(0xFFD1D5DB),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          SuggestForm(bottomPadding: bottomPadding, initialUrl: initialUrl, initialSubject: initialSubject),
-        ],
-      ),
+    return SuggestForm(
+      bottomPadding: MediaQuery.of(context).padding.bottom,
+      initialUrl: initialUrl,
+      initialSubject: initialSubject,
     );
   }
 }
@@ -47,7 +27,6 @@ class SuggestDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480),
@@ -87,9 +66,16 @@ class _SuggestFormState extends State<SuggestForm> {
     super.dispose();
   }
 
-  void _submit() {
+  /// Shown under the URL field; entered text is never cleared on an error.
+  String? _urlError;
+
+  Future<void> _submit() async {
     final url = _urlCtrl.text.trim();
-    if (url.isEmpty) return;
+    if (url.isEmpty) {
+      setState(() => _urlError = 'Upiši adresu stranice.');
+      return;
+    }
+    setState(() => _urlError = null);
     final title = _titleCtrl.text.trim();
     final desc = _descCtrl.text.trim();
 
@@ -104,74 +90,72 @@ class _SuggestFormState extends State<SuggestForm> {
     ];
     final body = Uri.encodeComponent(bodyLines.join());
 
-    launchUrl(
-      Uri.parse('mailto:arilus.hr@gmail.com?subject=$subject&body=$body'),
-      mode: LaunchMode.externalApplication,
-    );
-    Navigator.of(context).pop();
+    bool opened;
+    try {
+      opened = await launchUrl(
+        Uri.parse('mailto:arilus.hr@gmail.com?subject=$subject&body=$body'),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+    if (!mounted) return;
+    if (opened) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => _urlError = 'Nije moguće otvoriti email klijent. Prijedlog je sačuvan, pokušaj ponovno.');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(24, 20, 24, 24 + widget.bottomPadding),
+      padding: EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.lg + widget.bottomPadding + inset),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          Semantics(header: true, child: Text('Predloži resurs', style: text.headlineSmall)),
+          const SizedBox(height: Space.sm),
           Text(
-            'Predloži resurs',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: textPrimary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          const Text(
             'Poznaješ dobar alat ili organizaciju? Pošalji prijedlog — uredit ćemo i dodati.',
-            style: TextStyle(fontSize: 14, color: textSecondary, height: 1.5),
+            style: text.bodyMedium,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: Space.lg),
           SuggestField(
             controller: _urlCtrl,
             label: 'URL *',
             hint: 'https://...',
             keyboardType: TextInputType.url,
+            errorText: _urlError,
+            onChanged: (_) {
+              if (_urlError != null) setState(() => _urlError = null);
+            },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: Space.md),
           SuggestField(
             controller: _titleCtrl,
             label: 'Naziv (opcionalno)',
             hint: 'Npr. Popravi.to',
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: Space.md),
           SuggestField(
             controller: _descCtrl,
             label: 'Kratki opis (opcionalno)',
             hint: 'Što ova stranica radi?',
             maxLines: 3,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: Space.lg),
           Tooltip(
             message: 'Otvara email klijent (arilus.hr@gmail.com)',
             child: SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
                 onPressed: _submit,
-                icon: const Icon(Icons.open_in_new, size: 16),
+                icon: const Icon(Icons.mail_outline),
                 label: const Text('Pošalji email'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  textStyle: GoogleFonts.plusJakartaSans(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
               ),
             ),
           ),
@@ -181,12 +165,15 @@ class _SuggestFormState extends State<SuggestForm> {
   }
 }
 
+/// A labelled field using the theme's square, ink-edged decoration.
 class SuggestField extends StatelessWidget {
   final TextEditingController controller;
   final String label;
   final String hint;
   final int maxLines;
   final TextInputType? keyboardType;
+  final String? errorText;
+  final ValueChanged<String>? onChanged;
 
   const SuggestField({
     super.key,
@@ -195,44 +182,25 @@ class SuggestField extends StatelessWidget {
     required this.hint,
     this.maxLines = 1,
     this.keyboardType,
+    this.errorText,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: textPrimary,
-          ),
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          maxLines: maxLines,
-          keyboardType: keyboardType,
-          style: const TextStyle(fontSize: 14),
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: const TextStyle(color: textSecondary, fontSize: 14),
-            filled: true,
-            fillColor: chipBgColor,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: primaryColor, width: 1.5),
-            ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          ),
-        ),
-      ],
+    return TextField(
+      controller: controller,
+      maxLines: maxLines,
+      keyboardType: keyboardType,
+      onChanged: onChanged,
+      style: Theme.of(context).textTheme.bodyMedium,
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hint,
+        errorText: errorText,
+        errorMaxLines: 3,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+      ),
     );
   }
 }

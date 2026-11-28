@@ -3,7 +3,6 @@ import 'package:aktivizam/widgets/common.dart';
 import 'package:aktivizam/widgets/data_freshness_banner.dart';
 import 'package:aktivizam/widgets/filter_panel.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class DesktopSidebar extends StatelessWidget {
   final VoidCallback onSuggest;
@@ -18,53 +17,44 @@ class DesktopSidebar extends StatelessWidget {
     return Container(
       width: 260,
       height: double.infinity,
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(right: BorderSide(color: cardBorderColor)),
+      decoration: BoxDecoration(
+        border: Border(right: BorderSide(color: context.signage.rule)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+              padding: const EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.lg, Space.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 12),
+                  const SizedBox(height: Space.sm),
                   const Logo(),
-                  const SizedBox(height: 28),
-
+                  const SizedBox(height: Space.lg),
                   const FilterPanel(),
                 ],
               ),
             ),
           ),
           const Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
+            padding: EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, 0),
             child: DisclaimerNote(),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.md),
             child: SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
                 onPressed: onSuggest,
-                icon: const Icon(Icons.add, size: 16),
+                icon: const Icon(Icons.add, size: 20),
                 label: const Text('Predloži novi resurs'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: primaryColor,
-                  side: const BorderSide(color: primaryColor),
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  textStyle: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600),
-                ),
               ),
             ),
           ),
           const DataFreshnessBanner(),
           const Padding(
-            padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
+            padding: EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.md),
             child: AppVersion(),
           ),
         ],
@@ -87,51 +77,20 @@ class DesktopHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.xl, vertical: Space.md),
       child: Row(
         children: [
-          Expanded(
-            child: TextField(
-              controller: searchController,
-              onChanged: onSearchChanged,
-              decoration: InputDecoration(
-                hintText: 'Pretraži resurse…',
-                hintStyle: const TextStyle(color: textSecondary, fontSize: 14),
-                prefixIcon: const Icon(Icons.search, color: textSecondary, size: 20),
-                suffixIcon: ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: searchController,
-                  builder: (_, value, __) => value.text.isEmpty
-                      ? const SizedBox.shrink()
-                      : IconButton(
-                          icon: const Icon(Icons.close, size: 18, color: textSecondary),
-                          onPressed: () {
-                            searchController.clear();
-                            onSearchChanged('');
-                          },
-                        ),
-                ),
-                filled: true,
-                fillColor: chipBgColor,
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide.none,
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(color: primaryColor),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 16),
+          Expanded(child: SearchField(controller: searchController, onChanged: onSearchChanged)),
+          const SizedBox(width: Space.md),
           Semantics(
             liveRegion: true,
             child: Text(
               '$count resursa',
-              style: const TextStyle(fontSize: 14, color: textSecondary),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium!
+                  .copyWith(color: context.signage.greyText),
             ),
           ),
         ],

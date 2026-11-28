@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:aktivizam/data/vocabulary.dart';
 import 'package:aktivizam/providers/filter_provider.dart';
 import 'package:aktivizam/providers/sources_provider.dart';
+import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/want_headline.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,7 @@ Future<ProviderContainer> _pump(
         data: MediaQuery.of(context).copyWith(disableAnimations: reduced),
         child: child!,
       ),
+      theme: buildTheme(Brightness.light),
       home: const Scaffold(body: WantHeadline()),
     ),
   ));
@@ -46,24 +48,24 @@ Future<void> _end(WidgetTester tester) async {
 void main() {
   testWidgets('rotates through the ways and back to the first', (tester) async {
     await _pump(tester);
-    expect(find.text('Želim saznati'), findsOneWidget);
+    expect(find.text('saznati'), findsOneWidget);
     await _step(tester);
-    expect(find.text('Želim pratiti'), findsOneWidget);
+    expect(find.text('pratiti'), findsOneWidget);
     await _step(tester);
-    expect(find.text('Želim se uključiti'), findsOneWidget);
+    expect(find.text('se uključiti'), findsOneWidget);
     await _step(tester);
-    expect(find.text('Želim saznati'), findsOneWidget);
+    expect(find.text('saznati'), findsOneWidget);
     await _end(tester);
   });
 
   testWidgets('a press in progress pauses the rotation', (tester) async {
     await _pump(tester);
-    final gesture = await tester.startGesture(tester.getCenter(find.text('Želim saznati')));
+    final gesture = await tester.startGesture(tester.getCenter(find.text('saznati')));
     await tester.pump(const Duration(seconds: 6));
-    expect(find.text('Želim saznati'), findsOneWidget);
+    expect(find.text('saznati'), findsOneWidget);
     await gesture.cancel();
     await _step(tester);
-    expect(find.text('Želim pratiti'), findsOneWidget);
+    expect(find.text('pratiti'), findsOneWidget);
     await _end(tester);
   });
 
@@ -72,18 +74,18 @@ void main() {
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: Offset.zero);
     addTearDown(mouse.removePointer);
-    await mouse.moveTo(tester.getCenter(find.text('Želim saznati')));
+    await mouse.moveTo(tester.getCenter(find.text('saznati')));
     await tester.pump(const Duration(seconds: 6));
-    expect(find.text('Želim saznati'), findsOneWidget);
+    expect(find.text('saznati'), findsOneWidget);
     await mouse.moveTo(const Offset(700, 500));
     await _step(tester);
-    expect(find.text('Želim pratiti'), findsOneWidget);
+    expect(find.text('pratiti'), findsOneWidget);
     await _end(tester);
   });
 
   testWidgets('keeps one height while the voices rotate', (tester) async {
     // Narrow enough that the longer voices wrap to a second line.
-    await tester.binding.setSurfaceSize(const Size(200, 600));
+    await tester.binding.setSurfaceSize(const Size(360, 600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await _pump(tester);
     final heights = <double>{tester.getSize(find.byType(WantHeadline)).height};
@@ -98,17 +100,17 @@ void main() {
   testWidgets('tapping selects the way shown and stops the rotation', (tester) async {
     final container = await _pump(tester);
     await _step(tester);
-    await tester.tap(find.text('Želim pratiti'));
+    await tester.tap(find.text('pratiti'));
     await tester.pump();
     expect(container.read(filterProvider).way, 'watch');
     await tester.pump(const Duration(seconds: 6));
-    expect(find.text('Želim pratiti'), findsOneWidget);
+    expect(find.text('pratiti'), findsOneWidget);
 
     container.read(filterProvider.notifier).selectWay(null);
     await tester.pump();
-    expect(find.text('Želim saznati'), findsOneWidget);
+    expect(find.text('saznati'), findsOneWidget);
     await _step(tester);
-    expect(find.text('Želim pratiti'), findsOneWidget);
+    expect(find.text('pratiti'), findsOneWidget);
     await _end(tester);
   });
 

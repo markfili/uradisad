@@ -6,10 +6,10 @@ import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:aktivizam/widgets/signage.dart';
 
-/// "Želim" plus a rotating way: every 3 s the underlined part changes to the next
-/// way's headline voice. Tapping it selects the way shown. Rotation pauses
+/// The departure board: a line square of the current way beside "Želim" and
+/// the way's headline voice, which changes to the next way every 3 s. Tapping it selects the way shown. Rotation pauses
 /// while a way is selected and on hover, focus or press; with reduced motion
 /// it does not rotate at all. Its height is that of the longest voice, so the
 /// rotation never moves the content below it.
@@ -65,7 +65,14 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
     final way = ways[shownIndex];
     final text = reduced ? way.firstPerson : way.headline;
     final sentence = reduced ? text : 'Želim $text';
-    final style = GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: textPrimary);
+    final theme = Theme.of(context);
+    final board = context.signage;
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    final leadStyle = theme.textTheme.headlineSmall!.copyWith(color: board.boardLead);
+    final destStyle = (wide ? theme.textTheme.displayMedium! : theme.textTheme.displaySmall!)
+        .copyWith(color: board.boardForeground);
+    final squareSize = wide ? 88.0 : 64.0;
+    const gap = Space.md;
 
     final headline = Semantics(
       button: true,
@@ -93,27 +100,41 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final scaler = MediaQuery.textScalerOf(context);
-                  var height = 0.0;
+                  final textWidth = constraints.maxWidth - squareSize - gap;
+                  var height = squareSize;
                   for (final w in ways) {
                     final painter = TextPainter(
-                      text: _span(reduced ? w.firstPerson : w.headline, reduced, style),
+                      text: _span(reduced ? w.firstPerson : w.headline, reduced, leadStyle, destStyle),
                       textDirection: TextDirection.ltr,
                       textScaler: scaler,
-                    )..layout(maxWidth: constraints.maxWidth);
+                    )..layout(maxWidth: textWidth);
                     if (painter.height > height) height = painter.height;
                     painter.dispose();
                   }
                   return SizedBox(
                     height: height,
-                    child: Align(
-                      alignment: Alignment.topLeft,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
-                        layoutBuilder: (current, previous) => Stack(
-                          alignment: Alignment.topLeft,
-                          children: [...previous, if (current != null) current],
-                        ),
-                        child: Text.rich(key: ValueKey(text), _span(text, reduced, style)),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.centerLeft,
+                        children: [...previous, if (current != null) current],
+                      ),
+                      child: Row(
+                        key: ValueKey(text),
+                        children: [
+                          LineSquare(way: way, size: squareSize),
+                          const SizedBox(width: gap),
+                          Expanded(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (!reduced) Text('Želim', style: leadStyle),
+                                Text(text, style: destStyle),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   );
@@ -126,21 +147,21 @@ class _WantHeadlineState extends ConsumerState<WantHeadline> {
     );
 
     return Container(
-      color: Colors.white,
+      color: board.boardBackground,
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: EdgeInsets.symmetric(
+        horizontal: wide ? Space.xl : Space.lg - 4,
+        vertical: wide ? Space.lg : Space.md + 4,
+      ),
       child: headline,
     );
   }
 
-  static TextSpan _span(String text, bool reduced, TextStyle style) => TextSpan(
-        style: style,
+  /// Both lines as one span, for measuring: the lead line, then the destination.
+  static TextSpan _span(String text, bool reduced, TextStyle lead, TextStyle dest) => TextSpan(
         children: [
-          if (!reduced) const TextSpan(text: 'Želim '),
-          TextSpan(
-            text: text,
-            style: const TextStyle(decoration: TextDecoration.underline, color: primaryColor),
-          ),
+          if (!reduced) TextSpan(text: 'Želim\n', style: lead),
+          TextSpan(text: text, style: dest),
         ],
       );
 }

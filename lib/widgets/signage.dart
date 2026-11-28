@@ -25,7 +25,7 @@ class LineSquare extends StatelessWidget {
   }
 }
 
-/// A small line badge for a listing: square plus the way's chip name, so
+/// A small line badge for a listing: square plus the way's name (imperative, as on the web), so
 /// colour never carries the meaning alone (web: `mini_badges`).
 class WayBadge extends StatelessWidget {
   const WayBadge({super.key, required this.way});
@@ -40,7 +40,7 @@ class WayBadge extends StatelessWidget {
       children: [
         LineSquare(way: way, size: 22),
         const SizedBox(width: Space.xs + 2),
-        Flexible(child: Text(way.chip, style: style)),
+        Flexible(child: Text(way.imperative, style: style)),
       ],
     );
   }

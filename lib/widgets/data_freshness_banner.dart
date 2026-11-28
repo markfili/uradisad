@@ -1,4 +1,5 @@
 import 'package:aktivizam/providers/sources_provider.dart';
+import 'package:aktivizam/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,19 +15,26 @@ class DataFreshnessBanner extends ConsumerWidget {
     final label = generatedAt != null
         ? 'Prikazuju se pohranjeni podaci (${_formatDate(generatedAt)})'
         : 'Prikazuju se pohranjeni podaci';
+    final scheme = Theme.of(context).colorScheme;
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      color: const Color(0xFFFFF3CD),
+      padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm + 2),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        border: Border(bottom: BorderSide(color: context.signage.rule)),
+      ),
       child: Row(
         children: [
-          const Icon(Icons.cloud_off_outlined, size: 14, color: Color(0xFF856404)),
-          const SizedBox(width: 8),
+          Icon(Icons.cloud_off_outlined, size: 18, color: scheme.onSurface),
+          const SizedBox(width: Space.sm),
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF856404)),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelSmall!
+                  .copyWith(color: scheme.onSurface),
             ),
           ),
         ],

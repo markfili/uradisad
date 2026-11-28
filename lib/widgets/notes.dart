@@ -6,7 +6,6 @@ import 'package:aktivizam/widgets/source_card.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 void openNote(BuildContext context, String noteId) {
@@ -26,20 +25,7 @@ void _launch(String url) {
   launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 }
 
-TextStyle _heading(double size) => GoogleFonts.plusJakartaSans(
-      fontSize: size,
-      fontWeight: FontWeight.w800,
-      color: textPrimary,
-      height: 1.2,
-    );
-
-BoxDecoration _cardDecoration() => BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: cardBorderColor),
-    );
-
-/// "ZG Bit – … · 12. studenoga 2026." — the series (if any) and the date.
+/// "ZG Bit – …, 12. studenoga 2026." — the series (if any) and the date.
 class NoteMetaLine extends ConsumerWidget {
   final Note note;
 
@@ -48,8 +34,8 @@ class NoteMetaLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final series = ref.watch(currentCatalogProvider)?.seriesById(note.series);
-    final text = [if (series != null) series.title, hrDate(note.date)].join(' · ');
-    return Text(text, style: const TextStyle(fontSize: 12, color: textSecondary));
+    final text = [if (series != null) series.title, hrDate(note.date)].join(', ');
+    return Text(text, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: context.signage.greyText));
   }
 }
 
@@ -60,33 +46,41 @@ class NoteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => openNote(context, note.id),
-        borderRadius: BorderRadius.circular(12),
-        child: Ink(
-          padding: const EdgeInsets.all(14),
-          decoration: _cardDecoration(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(note.title, style: _heading(16)),
-              const SizedBox(height: 4),
-              NoteMetaLine(note: note),
-              if (note.summary.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text(
-                  note.summary,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, color: textSecondary, height: 1.4),
-                ),
-              ],
+    final text = Theme.of(context).textTheme;
+    return InkWell(
+      onTap: () => openNote(context, note.id),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            NoteMetaLine(note: note),
+            const SizedBox(height: Space.xs),
+            Text(note.title, style: text.titleLarge),
+            if (note.summary.isNotEmpty) ...[
+              const SizedBox(height: Space.xs),
+              Text(note.summary, maxLines: 3, overflow: TextOverflow.ellipsis, style: text.bodyMedium),
             ],
-          ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+/// A stack of rows with a heavy rule on top and a hairline under each.
+class _Stops extends StatelessWidget {
+  final List<Widget> rows;
+
+  const _Stops(this.rows);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Divider(thickness: 2, color: Theme.of(context).colorScheme.onSurface),
+        for (final row in rows) ...[row, const Divider()],
+      ],
     );
   }
 }
@@ -100,44 +94,22 @@ class NotesTeaser extends ConsumerWidget {
     final notes = ref.watch(latestNotesProvider);
     if (notes.isEmpty) return const SizedBox.shrink();
 
-    return LayoutBuilder(builder: (context, constraints) {
-      final wide = constraints.maxWidth >= 700;
-      final cards = notes.map((n) => NoteCard(note: n)).toList();
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Iz bilježaka', style: _heading(18)),
-            const SizedBox(height: 10),
-            if (wide)
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < cards.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 12),
-                      Expanded(child: cards[i]),
-                    ],
-                    for (var i = cards.length; i < 3; i++) ...[
-                      const SizedBox(width: 12),
-                      const Expanded(child: SizedBox()),
-                    ],
-                  ],
-                ),
-              )
-            else
-              for (final card in cards)
-                Padding(padding: const EdgeInsets.only(bottom: 10), child: card),
-            TextButton(
-              onPressed: () => openNotesList(context),
-              style: TextButton.styleFrom(foregroundColor: primaryColor, padding: EdgeInsets.zero),
-              child: const Text('Sve bilješke →'),
-            ),
-          ],
-        ),
-      );
-    });
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(header: true, child: Text('Iz bilježaka', style: text.titleMedium)),
+          const SizedBox(height: Space.sm),
+          _Stops([for (final n in notes) NoteCard(note: n)]),
+          TextButton(
+            onPressed: () => openNotesList(context),
+            child: const Text('Sve bilješke'),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -148,23 +120,32 @@ class NotesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notes = ref.watch(notesProvider);
+    final theme = Theme.of(context);
     final children = <Widget>[];
     int? year;
+    var rows = <Widget>[];
+    void flush() {
+      if (rows.isNotEmpty) children.add(_Stops(rows));
+      rows = [];
+    }
+
     for (final note in notes) {
       if (note.date.year != year) {
+        flush();
         year = note.date.year;
         children.add(Padding(
-          padding: EdgeInsets.only(top: children.isEmpty ? 0 : 16, bottom: 10),
-          child: Text('$year.', style: _heading(18)),
+          padding: EdgeInsets.only(top: children.isEmpty ? 0 : Space.lg, bottom: Space.sm),
+          child: Semantics(header: true, child: Text('$year.', style: theme.textTheme.titleMedium)),
         ));
       }
-      children.add(Padding(padding: const EdgeInsets.only(bottom: 10), child: NoteCard(note: note)));
+      rows.add(NoteCard(note: note));
     }
+    flush();
 
     return _Page(
       title: 'Bilješke',
       children: notes.isEmpty
-          ? const [Text('Još nema bilježaka.', style: TextStyle(color: textSecondary))]
+          ? [Text('Još nema bilježaka.', style: theme.textTheme.bodyLarge)]
           : children,
     );
   }
@@ -181,12 +162,13 @@ class NoteScreen extends ConsumerWidget {
     final catalog = ref.watch(currentCatalogProvider);
     final note = catalog?.noteById(noteId);
     if (note == null) {
-      return const _Page(
+      return _Page(
         title: 'Bilješka',
-        children: [Text('Bilješka nije pronađena.', style: TextStyle(color: textSecondary))],
+        children: [Text('Bilješka nije pronađena.', style: Theme.of(context).textTheme.bodyLarge)],
       );
     }
 
+    final text = Theme.of(context).textTheme;
     final items = <Widget>[];
     for (final item in note.items) {
       final listing = item.isListing ? catalog!.listingById(item.id!) : null;
@@ -195,30 +177,29 @@ class NoteScreen extends ConsumerWidget {
           : item.title != null
               ? NoteExternalCard(item: item)
               : null;
-      if (card != null) items.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: card));
+      if (card != null) items.add(card);
     }
 
     return _Page(
       title: 'Bilješka',
       children: [
-        Text(note.title, style: _heading(24)),
-        const SizedBox(height: 6),
+        Semantics(header: true, child: Text(note.title, style: text.headlineMedium)),
+        const SizedBox(height: Space.sm),
         NoteMetaLine(note: note),
         if (note.summary.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(note.summary, style: const TextStyle(fontSize: 15, color: textSecondary, height: 1.6)),
+          const SizedBox(height: Space.md),
+          Text(note.summary, style: text.bodyLarge),
         ],
         if (note.url.isNotEmpty)
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () => _launch(note.url),
-              style: TextButton.styleFrom(foregroundColor: primaryColor, padding: EdgeInsets.zero),
               child: const Text('Stranica događanja ↗'),
             ),
           ),
-        const SizedBox(height: 12),
-        ...items,
+        const SizedBox(height: Space.md),
+        if (items.isNotEmpty) _Stops(items),
       ],
     );
   }
@@ -233,50 +214,48 @@ class NoteListingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => openSourceDetail(context, source),
-        borderRadius: BorderRadius.circular(12),
-        child: Ink(
-          padding: const EdgeInsets.all(12),
-          decoration: _cardDecoration(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: SizedBox(width: 64, height: 64, child: SourceImage(source: source)),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(source.title, style: _heading(15)),
-                        if (source.organizer != null) ...[
-                          const SizedBox(height: 2),
-                          Text(source.organizer!, style: const TextStyle(fontSize: 12, color: textSecondary)),
-                        ],
-                        const SizedBox(height: 4),
+    final text = Theme.of(context).textTheme;
+    return InkWell(
+      onTap: () => openSourceDetail(context, source),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 88,
+                  child: AspectRatio(aspectRatio: 16 / 10, child: SourceImage(source: source)),
+                ),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(source.title, style: text.titleMedium),
+                      if (source.organizer != null) ...[
+                        const SizedBox(height: Space.xs),
                         Text(
-                          source.description,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13, color: textSecondary, height: 1.4),
+                          source.organizer!,
+                          style: text.labelMedium?.copyWith(color: context.signage.greyText),
                         ),
                       ],
-                    ),
+                      const SizedBox(height: Space.xs),
+                      Text(
+                        source.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodyMedium,
+                      ),
+                    ],
                   ),
-                  const Icon(Icons.chevron_right, color: textSecondary, size: 20),
-                ],
-              ),
-              if (blurb.isNotEmpty) _Blurb(blurb),
-            ],
-          ),
+                ),
+              ],
+            ),
+            if (blurb.isNotEmpty) _Blurb(blurb),
+          ],
         ),
       ),
     );
@@ -292,19 +271,19 @@ class NoteExternalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = item.url ?? '';
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: url.isEmpty ? null : () => _launch(url),
-        borderRadius: BorderRadius.circular(12),
-        child: Ink(
+    return InkWell(
+      onTap: url.isEmpty ? null : () => _launch(url),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.md),
+        child: SizedBox(
           width: double.infinity,
-          padding: const EdgeInsets.all(12),
-          decoration: _cardDecoration(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(url.isEmpty ? item.title! : '${item.title} ↗', style: _heading(15)),
+              Text(
+                url.isEmpty ? item.title! : '${item.title} ↗',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               if (item.blurb.isNotEmpty) _Blurb(item.blurb),
             ],
           ),
@@ -314,6 +293,7 @@ class NoteExternalCard extends StatelessWidget {
   }
 }
 
+/// The note's remark on a project, marked by a bar like the website's `.blurb`.
 class _Blurb extends StatelessWidget {
   final String text;
 
@@ -321,12 +301,15 @@ class _Blurb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: chipBgColor, borderRadius: BorderRadius.circular(8)),
-      child: Text(text, style: const TextStyle(fontSize: 13, color: textPrimary, height: 1.5)),
+      margin: const EdgeInsets.only(top: Space.sm + 2),
+      padding: const EdgeInsets.only(left: Space.md - 4),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: theme.colorScheme.onSurface, width: 3)),
+      ),
+      child: Text(text, style: theme.textTheme.bodyMedium),
     );
   }
 }
@@ -341,28 +324,31 @@ class SeenAtSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notes = ref.watch(currentCatalogProvider)?.notesFor(source) ?? const <Note>[];
     if (notes.isEmpty) return const SizedBox.shrink();
+    final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
+      padding: const EdgeInsets.only(top: Space.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Viđeno na', style: _heading(14)),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final note in notes)
-                ActionChip(
-                  label: Text('${note.title} · ${hrDate(note.date)}'),
-                  labelStyle: const TextStyle(fontSize: 12, color: primaryColor, fontWeight: FontWeight.w600),
-                  backgroundColor: chipBgColor,
-                  side: BorderSide.none,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                  onPressed: () => openNote(context, note.id),
+          Semantics(header: true, child: Text('Viđeno na', style: text.titleMedium)),
+          const SizedBox(height: Space.xs),
+          for (final note in notes)
+            InkWell(
+              onTap: () => openNote(context, note.id),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: minTarget),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '${note.title}, ${hrDate(note.date)}',
+                    style: weighted(text.bodyMedium!, FontWeight.w600).copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
                 ),
-            ],
-          ),
+              ),
+            ),
         ],
       ),
     );
@@ -379,21 +365,19 @@ class _Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bgColor,
       appBar: AppBar(
-        title: Text(title, style: _heading(18)),
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        foregroundColor: textPrimary,
-        elevation: 0,
-        shape: const Border(bottom: BorderSide(color: cardBorderColor)),
+        title: Text(title),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(2),
+          child: Divider(thickness: 2, color: Theme.of(context).colorScheme.onSurface),
+        ),
       ),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
           child: ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(Space.md + 4),
             children: children,
           ),
         ),

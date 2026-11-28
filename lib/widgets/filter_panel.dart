@@ -3,7 +3,6 @@ import 'package:aktivizam/providers/sources_provider.dart';
 import 'package:aktivizam/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Tema, Vrsta and Mjesto as three checkbox groups. Changes apply at once.
 class FilterPanel extends ConsumerWidget {
@@ -19,17 +18,17 @@ class FilterPanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _group('TEMA', [
+        _group(context, 'TEMA', [
           for (final d in vocab.domains)
-            _tile(d.name, filter.domains.contains(d.id), () => notifier.toggleDomain(d.id)),
+            _tile(context, d.name, filter.domains.contains(d.id), () => notifier.toggleDomain(d.id)),
         ]),
-        _group('VRSTA', [
+        _group(context, 'VRSTA', [
           for (final k in vocab.kinds)
-            _tile(k.name, filter.kinds.contains(k.id), () => notifier.toggleKind(k.id)),
+            _tile(context, k.name, filter.kinds.contains(k.id), () => notifier.toggleKind(k.id)),
         ]),
-        _group('MJESTO', [
+        _group(context, 'MJESTO', [
           for (final r in vocab.regions)
-            _tile(r.name, filter.regions.contains(r.id), () => notifier.toggleRegion(r.id)),
+            _tile(context, r.name, filter.regions.contains(r.id), () => notifier.toggleRegion(r.id)),
         ]),
         Align(
           alignment: Alignment.centerLeft,
@@ -42,19 +41,23 @@ class FilterPanel extends ConsumerWidget {
     );
   }
 
-  Widget _group(String label, List<Widget> tiles) {
+  Widget _group(BuildContext context, String label, List<Widget> tiles) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 4),
-          child: Text(
-            label,
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: textSecondary,
-              letterSpacing: 1.0,
+          padding: const EdgeInsets.only(top: Space.md, bottom: Space.xs),
+          child: Semantics(
+            header: true,
+            child: Text(
+              label,
+              style: weighted(
+                Theme.of(context).textTheme.labelMedium!.copyWith(
+                      color: context.signage.greyText,
+                      letterSpacing: 1.0,
+                    ),
+                FontWeight.w700,
+              ),
             ),
           ),
         ),
@@ -63,13 +66,12 @@ class FilterPanel extends ConsumerWidget {
     );
   }
 
-  Widget _tile(String title, bool value, VoidCallback onToggle) {
+  Widget _tile(BuildContext context, String title, bool value, VoidCallback onToggle) {
     return CheckboxListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
       controlAffinity: ListTileControlAffinity.leading,
-      visualDensity: VisualDensity.compact,
-      title: Text(title, style: const TextStyle(fontSize: 14, color: textPrimary)),
+      title: Text(title, style: Theme.of(context).textTheme.bodyMedium),
       value: value,
       onChanged: (_) => onToggle(),
     );
@@ -81,6 +83,7 @@ void showFilterSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     builder: (_) => const _FilterSheet(),
   );
 }
@@ -97,12 +100,12 @@ class _FilterSheet extends ConsumerWidget {
         children: [
           Flexible(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+              padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.sm),
               child: const FilterPanel(),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.md),
             child: SizedBox(
               width: double.infinity,
               child: Semantics(

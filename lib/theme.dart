@@ -350,22 +350,6 @@ Color? parseHexColor(String? hex) {
   return Color(0xFF000000 | int.parse(hex.substring(1), radix: 16));
 }
 
-// ---------------------------------------------------------------------------
-// Legacy constants from the previous look. Being removed widget by widget;
-// do not use in new code.
-@Deprecated('Use Theme.of(context).colorScheme.primary')
-const primaryColor = Palette.brand;
-@Deprecated('Use Theme.of(context).colorScheme.surface')
-const bgColor = Palette.white;
-@Deprecated('Use context.signage.rule')
-const cardBorderColor = Palette.rule;
-@Deprecated('Use Theme.of(context).colorScheme.surfaceContainer')
-const chipBgColor = Color(0xFFF0F0F0);
-@Deprecated('Use Theme.of(context).colorScheme.onSurface')
-const textPrimary = Palette.ink;
-@Deprecated('Use context.signage.greyText')
-const textSecondary = Palette.greyText;
-
 /// A way's line colours and pictogram, read from catalog data.
 extension WayLine on Way {
   Color get lineColor => parseHexColor(color) ?? fallbackLineColor;

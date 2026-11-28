@@ -16,14 +16,14 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   // Fonts are bundled in assets/fonts/ — never download them from Google at runtime.
-  GoogleFonts.config.allowRuntimeFetching = false;
   LicenseRegistry.addLicense(() async* {
-    final license = await rootBundle.loadString('assets/fonts/OFL.txt');
-    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+    for (final name in ['BigShoulders', 'AtkinsonHyperlegibleNext']) {
+      final license = await rootBundle.loadString('assets/fonts/$name-OFL.txt');
+      yield LicenseEntryWithLineBreaks([name], license);
+    }
   });
   runApp(const ProviderScope(child: MyApp()));
 }
@@ -86,11 +86,13 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
   Widget build(BuildContext context) {
     final filtered = ref.watch(filteredSourcesProvider);
     final width = MediaQuery.sizeOf(context).width;
-    final isDesktop = width >= 1024;
 
     return Scaffold(
-      backgroundColor: bgColor,
-      body: isDesktop ? _buildDesktop(filtered) : _buildMobile(context, filtered),
+      body: SafeArea(
+        child: width >= 1024
+            ? _buildDesktop(filtered)
+            : _buildPhone(context, filtered, medium: width >= 600),
+      ),
     );
   }
 
@@ -107,12 +109,13 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const WantHeadline(),
+              const WayChipRow(wrap: true, inset: Space.xl),
               DesktopHeader(
                 count: filtered.length,
                 searchController: _searchCtrl,
                 onSearchChanged: notifier.setSearchQuery,
               ),
-              const WayChipRow(wrap: true),
+              const Divider(),
               Expanded(
                 child: SourceGrid(
                   sources: filtered,
@@ -129,26 +132,42 @@ class _MyHomePageState extends ConsumerState<MyHomePage> {
     );
   }
 
-  // ── Mobile ───────────────────────────────────────────────────────────────
+  // ── Phone (under 600) and medium (600–1023: two columns of cards) ────────
 
-  Widget _buildMobile(BuildContext context, List<ActivismSource> filtered) {
+  Widget _buildPhone(BuildContext context, List<ActivismSource> filtered, {required bool medium}) {
     final notifier = ref.read(filterProvider.notifier);
+    final inset = medium ? Space.lg : Space.md;
     return Column(
       children: [
         MobileHeader(onSuggest: () => _openSuggest(context)),
+        const Divider(),
         const DataFreshnessBanner(),
         const WantHeadline(),
-        MobileSearchBar(
-          controller: _searchCtrl,
-          onChanged: notifier.setSearchQuery,
+        // Only the chips and search scroll away together with the list on
+        // short windows; the grid below keeps the list in its own scroller.
+        Flexible(
+          flex: 0,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                WayChipRow(wrap: medium, inset: inset),
+                MobileSearchBar(
+                  controller: _searchCtrl,
+                  onChanged: notifier.setSearchQuery,
+                  inset: inset,
+                ),
+                const SizedBox(height: Space.sm + 2),
+                MobileFilterButton(inset: inset),
+              ],
+            ),
+          ),
         ),
-        const WayChipRow(),
-        const MobileFilterButton(),
-        const Divider(height: 1, color: cardBorderColor),
+        const Divider(),
         Expanded(
           child: SourceGrid(
             sources: filtered,
-            crossAxisCount: 1,
+            crossAxisCount: medium ? 2 : 1,
             onClearFilters: _clearAll,
             onTap: (s) => _openDetail(context, s),
             header: const Column(

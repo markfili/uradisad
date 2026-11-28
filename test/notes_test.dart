@@ -7,6 +7,7 @@ import 'package:aktivizam/data/note.dart';
 import 'package:aktivizam/data/source_repository.dart';
 import 'package:aktivizam/data/vocabulary.dart';
 import 'package:aktivizam/providers/notes_provider.dart';
+import 'package:aktivizam/theme.dart';
 import 'package:aktivizam/widgets/notes.dart';
 import 'package:aktivizam/widgets/source_detail.dart';
 import 'package:material_ui/material_ui.dart';
@@ -177,7 +178,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(ProviderScope(
         overrides: [currentCatalogProvider.overrideWithValue(catalog)],
-        child: const MaterialApp(home: NoteScreen(noteId: 'zgbit-12')),
+        child: MaterialApp(theme: buildTheme(Brightness.light), home: const NoteScreen(noteId: 'zgbit-12')),
       ));
     }
 
@@ -186,7 +187,7 @@ void main() {
       await pump(tester, catalog!);
 
       expect(find.text('Event zgbit-12'), findsOneWidget);
-      expect(find.text('ZG Bit · 12. studenoga 2026.'), findsOneWidget);
+      expect(find.text('ZG Bit, 12. studenoga 2026.'), findsOneWidget);
       expect(find.text('Summary of zgbit-12'), findsOneWidget);
       expect(find.text('Stranica događanja ↗'), findsOneWidget);
 
@@ -208,7 +209,7 @@ void main() {
 
       expect(find.byType(LinkDetailSheet), findsOneWidget);
       expect(find.text('Viđeno na'), findsOneWidget);
-      expect(find.text('Event zgbit-12 · 12. studenoga 2026.'), findsOneWidget);
+      expect(find.text('Event zgbit-12, 12. studenoga 2026.'), findsOneWidget);
     });
 
     testWidgets('an unknown note ID shows a message instead of crashing', (tester) async {
