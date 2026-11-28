@@ -4,8 +4,14 @@ ways:
     imperative: Prati odluke i novac
     first_person: Pratim odluke i novac
     headline: pratiti odluke i novac
+    color: "#FFC20E"
+    on_color: "#000000"
+    icon: magnifier-coin
   - id: build
     chip: Gradnja
     imperative: Izgradi nešto
     first_person: Radim projekt
     headline: nešto izgraditi
+    color: "#6A3D9A"
+    on_color: "#FFFFFF"
+    icon: wrench

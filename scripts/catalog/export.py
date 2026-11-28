@@ -56,7 +56,8 @@ def to_dict(catalog, generated_at=None) -> dict:
         "domains": [{"id": d.id, "name": d.name, "description": d.description, "dcat": d.dcat}
                     for d in catalog.domains],
         "ways": [{"id": w.id, "chip": w.chip, "imperative": w.imperative,
-                  "firstPerson": w.first_person, "headline": w.headline} for w in catalog.ways],
+                  "firstPerson": w.first_person, "headline": w.headline, "color": w.color, "onColor": w.on_color,
+                  "icon": w.icon} for w in catalog.ways],
         "kinds": [{"id": k.id, "name": k.name} for k in catalog.kinds],
         "regions": [{"id": r.id, "name": r.name} for r in catalog.regions],
         "listings": [_listing(l) for l in catalog.listings],

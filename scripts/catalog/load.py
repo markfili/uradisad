@@ -68,7 +68,8 @@ def load(data_dir, assets_dir=None) -> Catalog:
         r.get("dcat") if r.get("dcat") is not None else []), vocab_errors)
     ways = _vocab(data_dir, "ways", lambda r: Way(
         _s(r.get("id")), _s(r.get("chip")), _s(r.get("imperative")),
-        _s(r.get("first_person")), _s(r.get("headline"))), vocab_errors)
+        _s(r.get("first_person")), _s(r.get("headline")),
+        _s(r.get("color")), _s(r.get("on_color")), _s(r.get("icon"))), vocab_errors)
     kinds = _vocab(data_dir, "kinds", lambda r: Term(_s(r.get("id")), _s(r.get("name"))),
                    vocab_errors)
     regions = _vocab(data_dir, "regions", lambda r: Term(_s(r.get("id")), _s(r.get("name"))),

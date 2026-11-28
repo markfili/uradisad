@@ -4,28 +4,46 @@ ways:
     imperative: Saznaj
     first_person: Tražim informacije
     headline: saznati
+    color: "#1E50A0"
+    on_color: "#FFFFFF"
+    icon: eye
   - id: watch
     chip: Transparentnost
     imperative: Prati odluke i novac
     first_person: Pratim odluke i novac
     headline: pratiti odluke i novac
+    color: "#FFC20E"
+    on_color: "#000000"
+    icon: magnifier-coin
   - id: request
     chip: Zahtjevi i prijave
     imperative: Zatraži i prijavi
     first_person: Tražim odgovor
     headline: zatražiti odgovor
+    color: "#D52B1E"
+    on_color: "#FFFFFF"
+    icon: document-arrow
   - id: join
     chip: Zajednica
     imperative: Uključi se
     first_person: Pridružujem se
     headline: se uključiti
+    color: "#00843D"
+    on_color: "#FFFFFF"
+    icon: people
   - id: learn
     chip: Edukacija
     imperative: Nauči
     first_person: Učim
     headline: naučiti
+    color: "#E87722"
+    on_color: "#000000"
+    icon: book
   - id: build
     chip: Gradnja
     imperative: Izgradi nešto
     first_person: Radim projekt
     headline: nešto izgraditi
+    color: "#6A3D9A"
+    on_color: "#FFFFFF"
+    icon: wrench

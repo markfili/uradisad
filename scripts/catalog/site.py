@@ -42,6 +42,25 @@ def _resize(src: Path, dst: Path, size=None, max_width=None) -> tuple:
         return im.size
 
 
+WEBP_WIDTHS = (240, 480, 960)
+
+
+def _webp_set(src: Path, out_img: Path) -> None:
+    """Write <stem>-<w>.webp for each width, 1200x750 aspect ratio."""
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        for w in WEBP_WIDTHS:
+            im.resize((w, round(w * 750 / 1200)), Image.LANCZOS).save(
+                out_img / f"{src.stem}-{w}.webp", "WEBP", quality=70, method=6)
+
+
+def _srcset(l, widths) -> str:
+    if not l.image:
+        return ""
+    stem = Path(l.image).stem
+    return ", ".join(f"/img/{stem}-{w}.webp {w}w" for w in widths)
+
+
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -98,6 +117,7 @@ def render_site(catalog, out_dir, site_url, site_name) -> None:
         if l.image and l.image not in shots:
             shots[l.image] = _resize(catalog.assets_dir / "screenshots" / l.image,
                                      out / "img" / l.image, size=(1200, 750))
+            _webp_set(out / "img" / l.image, out / "img")
     note_imgs = {}
     for e in events:
         if e.image:
@@ -116,6 +136,9 @@ def render_site(catalog, out_dir, site_url, site_name) -> None:
         return DEFAULT_IMAGE
 
     env.globals["card_image"] = lambda l: listing_image(l)[0]
+
+    env.globals["card_srcset"] = lambda l: _srcset(l, (240, 480))
+    env.globals["listing_srcset"] = lambda l: _srcset(l, (480, 960))
     pages = []  # URL paths of every rendered page, for the sitemap
 
     def page(path, template, title, description, image=DEFAULT_IMAGE, og_type="website",

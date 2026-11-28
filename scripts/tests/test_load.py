@@ -40,6 +40,8 @@ def test_vocabularies_keep_file_order(catalog):
     assert [k.id for k in catalog.kinds] == ["data", "tool"]
     assert [r.id for r in catalog.regions] == ["zagreb", "croatia"]
     assert catalog.ways[0].first_person == "Pratim odluke i novac"
+    assert (catalog.ways[0].color, catalog.ways[0].on_color, catalog.ways[0].icon) == (
+        "#FFC20E", "#000000", "magnifier-coin")
     assert catalog.domains[0].dcat == ["ECON"]
 
 

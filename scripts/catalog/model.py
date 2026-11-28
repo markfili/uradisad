@@ -18,6 +18,9 @@ class Way:
     imperative: str
     first_person: str
     headline: str
+    color: str = ""
+    on_color: str = ""
+    icon: str = ""
 
 
 @dataclass

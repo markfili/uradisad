@@ -18,7 +18,8 @@ def test_shape_and_version(catalog, tmp_path):
     assert d["ways"][0] == {"id": "watch", "chip": "Transparentnost",
                             "imperative": "Prati odluke i novac",
                             "firstPerson": "Pratim odluke i novac",
-                            "headline": "pratiti odluke i novac"}
+                            "headline": "pratiti odluke i novac",
+                            "color": "#FFC20E", "onColor": "#000000", "icon": "magnifier-coin"}
     assert d["kinds"][1] == {"id": "tool", "name": "Alat"}
     assert d["regions"][0] == {"id": "zagreb", "name": "Zagreb"}
     alpha = d["listings"][0]

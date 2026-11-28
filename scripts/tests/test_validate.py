@@ -187,6 +187,17 @@ def test_vocabulary_entry_not_a_mapping(root):
     one(cat, "kinds.yaml", "#0", "kinds")
 
 
+def test_way_bad_colour_or_icon(catalog):
+    catalog.ways[0].color = "#FFF"
+    one(catalog, "ways.yaml", "watch", "color")
+    catalog.ways[0].color = "#FFC20E"
+    catalog.ways[0].on_color = "black"
+    one(catalog, "ways.yaml", "watch", "on_color")
+    catalog.ways[0].on_color = "#000000"
+    catalog.ways[0].icon = ""
+    one(catalog, "ways.yaml", "watch", "icon")
+
+
 def test_way_with_empty_voice(catalog):
     catalog.ways[0].headline = ""
     one(catalog, "ways.yaml", "watch", "headline")

@@ -58,6 +58,9 @@ def _check_list(l, ref, field, value, known, errors):
         seen.add(v if isinstance(v, str) else repr(v))
 
 
+HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
 def _check_single(ref, field, value, known, errors):
     if not isinstance(value, str):
         errors.append(Error("sources.yaml", ref, field, "must be a string"))
@@ -79,6 +82,12 @@ def validate(catalog) -> list:
             errors.append(Error("domains.yaml", d.id or f"#{pos}", "dcat", "must be a list"))
     _vocab_fields(catalog.ways, "ways.yaml",
                   ("chip", "imperative", "first_person", "headline"), errors)
+    _vocab_fields(catalog.ways, "ways.yaml", ("icon",), errors)
+    for pos, w in enumerate(catalog.ways):
+        for name in ("color", "on_color"):
+            if not HEX_RE.match(getattr(w, name)):
+                errors.append(Error("ways.yaml", w.id or f"#{pos}", name,
+                                    "must be a 6-digit hex colour like #1E50A0"))
     _vocab_fields(catalog.kinds, "kinds.yaml", ("name",), errors)
     _vocab_fields(catalog.regions, "regions.yaml", ("name",), errors)
     _check_ids(catalog.listings, "sources.yaml", errors)

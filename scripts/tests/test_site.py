@@ -30,6 +30,16 @@ def test_expected_files(out):
         assert (out / f).is_file(), f
 
 
+def test_webp_variants_and_srcset(catalog, out):
+    for w in (240, 480, 960):
+        with Image.open(out / "img" / f"aaaa-{w}.webp") as im:
+            assert im.width == w
+    l = catalog.listings[0]
+    assert site._srcset(l, (240, 480)) == "/img/aaaa-240.webp 240w, /img/aaaa-480.webp 480w"
+    assert site._srcset(catalog.listings[1], (240, 480)) == ""
+    assert (out / "img/aaaa.jpg").is_file()
+
+
 def test_note_meta(out):
     html = (out / "biljeske/meetup-1/index.html").read_text()
     assert '<meta property="og:title" content="Prvi susret">' in html
